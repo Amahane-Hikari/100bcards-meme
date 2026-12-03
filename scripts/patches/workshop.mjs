@@ -429,7 +429,7 @@ function replaceSave(raw,{custom,language}={}){
     if(cards.length!==custom.cards.length)throw badBackup();
     registry=new Map(cards.map(card=>[card.id,card]));
     if(copy.keys.some(key=>!validKey(key,registry)))throw badBackup();
-    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,nextCustomId)})]);
+    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom.nextId??nextCustomId)})]);
   }
   if(language!==undefined){
     if(!LANGS.some(([code])=>code===language))throw badBackup();
@@ -534,6 +534,20 @@ function publicStats(){
   stats.meme=memes.size;
   return stats;
 }
+const customSnapshotData=()=>structuredClone({v:1,cards:[...customCards.values()],nextId:nextCustomId});
+function exportBackup(){
+  const created=new Date().toISOString();
+  const data={v:1,created,save,custom:customSnapshotData(),language:LANG};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='100b-backup-'+created.slice(0,10)+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function summarizeSave(raw){
+  const keys=Array.isArray(raw?.keys)?raw.keys.filter(key=>typeof key==='string'):[];
+  const memes=new Set(keys.map(idFromKey).filter(id=>MEME_IDS.has(id)));
+  return {cards:keys.length,level:raw?.level?.lv??1,meme:memes.size};
+}
 Object.assign(I18N.en.words,{
   '＋ 自制卡牌':'+ Custom card','自制':'Custom','编辑':'Edit',
   '分享自制卡代码':'Share custom card code','存档备份':'Save backup',
@@ -543,14 +557,14 @@ byId('allTab').parentElement.insertAdjacentHTML('beforeend','<button type="butto
 byId('hb-custom-tab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=true;binderPage=0;renderBinder();});
 shareButton.insertAdjacentHTML('afterend','<button type="button" id="hb-edit-card" class="share-button" hidden>编辑</button><button type="button" id="hb-share-card" class="share-button" hidden>分享自制卡代码</button>');
 window.HB=Object.freeze({
-  version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,
+  version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,exportBackup,summarizeSave,
   onSave(cb){
     if(typeof cb!=='function')throw new TypeError('onSave requires a function');
     saveListeners.add(cb);
     return ()=>saveListeners.delete(cb);
   },
   custom:Object.freeze({
-    list:()=>structuredClone([...customCards.values()]),get:id=>structuredClone(customCards.get(id)??null),
+    list:()=>structuredClone([...customCards.values()]),get:id=>structuredClone(customCards.get(id)??null),snapshot:customSnapshotData,
     upsert:upsertCustom,remove(id){if(!customCards.has(id))return false;commitCustom(id,null);return true;},
     exportCode:exportCustom,importCode:importCustom,shareImage:shareCustomImage,
   }),
@@ -587,9 +601,17 @@ export function inlineWorkshopAssets(html, replaceOnce) {
   // Preserve the native module sources for Node tests. In the offline page, the
   // editor gets the pixelate export from a private scope, as with the module import.
   const pixelate = readExtension('pixelate.js').replace(/^export (?=(const|function) )/gm, '');
-  const workshop = replaceOnce(readExtension('workshop.js'),
+  let workshop = replaceOnce(readExtension('workshop.js'),
     "import { pixelate } from './pixelate.js';\n", '', 'Workshop pixelation import');
+  workshop = replaceOnce(workshop,
+    `      const created = new Date().toISOString();
+      const data = {
+        v: 1, created, save: HB.getSave(), custom: { v: 1, cards: HB.custom.list() }, language: HB.language(),
+      };
+      download(\`100b-backup-\${created.slice(0, 10)}.json\`, new Blob([JSON.stringify(data)], { type: 'application/json' }));`,
+    '      HB.exportBackup();', 'Share the backup exporter with cloud restore');
   const editor = classicScript(`(() => {\nconst pixelate = (() => {\n${pixelate}\nreturn pixelate;\n})();\n${workshop}\n})();`);
-  return replaceOnce(html, '</script>\n</body>', `</script>\n${editor}\n</body>`, 'Inline workshop editor after HB');
+  const sync = classicScript(readExtension('sync.js'));
+  return replaceOnce(html, '</script>\n</body>', `</script>\n${editor}\n${sync}\n</body>`, 'Inline workshop editor and cloud sync after HB');
 }
 

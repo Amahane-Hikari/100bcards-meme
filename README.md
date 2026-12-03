@@ -9,7 +9,7 @@
 - 原游戏 **《1 in 100 Billion / 1000亿分之一》** 的代码、美术、文案、字体等版权**归原作者所有**，与本仓库维护者无关。本项目只是**在本地保存的一份副本上做修改**的爱好者版本（fan-made mod），**不对原始作品主张任何权利**。
 - **本仓库不附带任何开源/使用协议。** 你获得的一切权利仍受原始作品的著作权约束；本项目不授予任何商业使用许可，也没有从任何渠道获利（无广告、无收费、无捐赠）。
 - **侵权即删**：任何权利人（原作者、素材作者、被收录人物本人或其代理人）认为本仓库内容不妥，请通过 **Issue（标题注明「侵权」）** 或仓库主页邮箱联系，我会在收到通知后**尽快删除**相应文件或整个仓库，不作抗辩。
-- 本仓库**不含任何服务器、账号系统或数据收集**：游戏是纯静态 HTML，所有逻辑和存档都在浏览器本地（`localStorage`）。原始网页中的两个统计脚本（Google Tag Manager、Cloudflare Insights）在本版本中已被删除。
+- 直接打开离线单文件时，游戏不会发起网络请求，存档保存在浏览器本地（`localStorage`）。网页部署版提供可选账号，只保存用户名、密码哈希、可选显示名、云存档、排行榜统计，以及会话和限流运行记录。账号不收集邮箱。两个原版统计脚本（Google Tag Manager、Cloudflare Insights）已移除。
 - 卡牌中的“礼物码”是游戏自带的**本地加密字符串**，可离线生成与校验，不涉及任何在线验证或付费解锁。
 
 **English (short)** — This is an unofficial, offline fan modification of the web game *1 in 100 Billion* (100bcards.com). All rights to the original work remain with its authors. No license is granted. **Takedown on request**: open an issue tagged `takedown` or use the contact in the repo profile and the offending files (or the whole repository) will be removed promptly.
@@ -40,7 +40,7 @@
 
 ### 1. 离线化
 
-下载单个 HTML、删除 Google Tag Manager 与 Cloudflare 统计脚本、删除 canonical 链接。原版没有任何游戏逻辑依赖服务器（`fetch` / `XMLHttpRequest` / `WebSocket` 调用数均为 0），离线后功能完整。
+下载单个 HTML、删除 Google Tag Manager 与 Cloudflare 统计脚本、删除 canonical 链接。核心游戏与本地备份可完全离线使用，云同步脚本只在 HTTP(S) 页面启用，其网络请求限于同源 `/api/`。
 
 ### 2. 50 张网络迷因人物卡（`data/memes.json`）
 
@@ -82,7 +82,15 @@
 
 在图鉴点击「＋ 自制卡牌」，可编辑人物资料、属性、天赋和稀有度，裁剪本地图片并一键像素化。「自制」标签可单独查看这些卡牌，也可以用自制卡分享代码导出和导入单张卡。
 
-在「关于 → 存档备份」可以导出或恢复收藏与自制卡。自制卡保存在本地，不进入抽卡池、不产生礼物码，也不计入排行榜统计。
+在「关于 → 存档备份」可以导出或恢复收藏与自制卡。开启云同步后，自制卡也随存档备份。自制卡不进入抽卡池、不产生礼物码，也不计入排行榜统计。
+
+### 可选登录、云同步与排行榜
+
+在网页部署版点击顶栏云朵即可注册或登录。账号只用于云备份和排行榜，注册时可以取消参加排行榜，也可以之后在账号面板调整。无需邮箱，忘记密码无法找回，请定期下载本地备份。
+
+登录后，云端无存档时会上传当前存档。若本地和云端不同，请在账号面板比较两份存档后选择保留哪一份。选择使用云端时，游戏会先尝试下载本地 JSON 备份，再恢复云存档。云存档上限为 2 MiB，包含自制卡图片。超限时可继续本地游玩和导出备份。
+
+奖杯页和账号面板均有排行榜入口，提供收藏分、收藏数、等级和迷因图鉴四张榜。客户端统计排除礼物码领取的卡和自制卡。服务端检查同次上传的存档与统计是否自洽，存档内容和得分仍可由客户端伪造。排行榜仅供娱乐。
 
 ---
 
@@ -114,6 +122,21 @@ node scripts/validate.mjs
 node --test site/tests/
 node site/tools/check-inline.mjs
 ```
+
+### 本地联调与部署网页服务
+
+使用 Node.js 20 或更新版本。先在仓库根目录构建并安装站点依赖，再启动 PGlite 开发服务：
+
+```bash
+node scripts/build.mjs
+npm --prefix site ci
+node site/tools/dev-server.mjs
+# 打开 http://127.0.0.1:8787/；传 --data <目录> 可跨重启保留测试数据
+```
+
+部署前，将 Neon 的 Postgres 连接串设为目标 Vercel 环境的 `DATABASE_URL`，使用有权在目标数据库创建 `bcards` schema 和其中对象的角色。手工迁移时，在本地安全设置相同的 `DATABASE_URL`，然后从仓库根目录运行 `node site/tools/migrate.mjs`。迁移只涉及 `bcards` 中的 `users`、`sessions`、`saves`、`board`、`rate` 五张表，函数实例首次使用数据库时也会检查并创建缺失的表。
+
+生成 `site/index.html` 后，在 `site/` 目录运行 `vercel` 部署预览，通过注册、登录、同步和榜单联调后再执行 `vercel --prod`。各 API 路径由 `api/` 内独立的 Node.js Function 处理，区域为 `iad1`。若正式部署验证失败，可将 Vercel 回退到上一成功部署，`bcards` 中的账号和存档继续保留。
 
 ---
 

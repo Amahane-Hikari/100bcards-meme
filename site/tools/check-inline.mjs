@@ -14,7 +14,7 @@ for(const [i,page] of pages.entries()){
   assert.ok(!html.includes('./ext/'),`${page}: found an external workshop resource path`);
 
   const blocks=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
-  assert.equal(blocks.length,3,`${page}: expected registry core, game and workshop scripts`);
+  assert.equal(blocks.length,4,`${page}: expected registry core, game, workshop and sync scripts`);
   for(const block of blocks){
     const [,attrs,body]=block;
     assert.equal(attrs.trim(),'',`${page}: expected an inline classic script`);
@@ -25,7 +25,8 @@ for(const [i,page] of pages.entries()){
   assert.match(blocks[1][2],/window\.HB=Object\.freeze/);
   assert.match(blocks[2][2],/function pixelate\(/);
   assert.match(blocks[2][2],/const HB = window\.HB/);
-  console.log(`${page}: inline registry, game, editor, styles and favicon verified.`);
+  assert.match(blocks[3][2],/100b-auth-v1/);
+  console.log(`${page}: inline registry, game, editor, sync, styles and favicon verified.`);
 }
 
 assert.ok(contents[0].equals(contents[1]),'Offline and deployment pages must be byte-identical');

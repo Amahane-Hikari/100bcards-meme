@@ -39,13 +39,23 @@ console.log('Running 100bcards-meme validation suite...');
 // 1. Offline & tracker hygiene
 check('No third-party analytics/trackers in 100bcards.html', () => {
   assert.equal(/googletagmanager|cloudflareinsights|google-analytics/i.test(html), false);
-  assert.equal(/\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket/i.test(html), false);
 });
 
 // 2. Extract inline scripts and check JS syntax
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
-assert.equal(scripts.length, 3, 'Expected registry core, game and workshop scripts in order');
-const [coreScript, gameScript, workshopScript] = scripts;
+assert.equal(scripts.length, 4, 'Expected registry core, game, workshop and sync scripts in order');
+const [coreScript, gameScript, workshopScript, syncScript] = scripts;
+
+check('Offline sync exits before touching the DOM or network, online transport stays under /api/', () => {
+  const network = /\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket/gi;
+  assert.equal(scripts.slice(0, 3).concat(genHtml).join('\n').match(network), null);
+  assert.deepEqual(syncScript.match(network), ['fetch(']);
+  assert.match(syncScript, /fetch\('\/api\/' \+ path, \{[^}]*redirect: 'error'/);
+  for (const protocol of ['file:', 'data:', 'ftp:']) {
+    // An attempt to access any DOM, storage or network would fail in this context.
+    vm.runInNewContext(syncScript, { location: { protocol } });
+  }
+});
 
 const genScriptMatch = genHtml.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(genScriptMatch, 'Expected inline <script> in 礼物码生成器.html');

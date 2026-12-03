@@ -5,7 +5,7 @@ import {createContext,Script} from 'node:vm';
 
 const html=readFileSync(new URL('../../100bcards.html',import.meta.url),'utf8');
 const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-assert.equal(blocks.length,3);
+assert.equal(blocks.length,4);
 const core=new Script(blocks[0][1],{filename:'custom-core (inline)'});
 const body=blocks[1][1];
 const archiveStart=body.indexOf('const LEVEL_START=');
@@ -132,8 +132,9 @@ test('validates full backups before writes and restores three storage values bef
   assert.equal(seed.size,0);
   assert.equal(reloaded(),false);
   block(null);
-  archive.replaceSave({keys:[key]},{custom:{v:1,cards:[card]},language:'en'});
+  archive.replaceSave({keys:[key]},{custom:{v:1,cards:[card],nextId:ID+5},language:'en'});
   assert.equal(reloaded(),true);
   assert.equal(seed.get('archive-lang'),'en');
   assert.deepEqual(plain(openArchive(seed).archive.save().keys),[key]);
+  assert.equal(openArchive(seed).archive.upsertCustom(draft).id,ID+5);
 });

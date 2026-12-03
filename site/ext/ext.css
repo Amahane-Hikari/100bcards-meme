@@ -531,3 +531,65 @@
     min-height: 32px;
   }
 }
+.topbar:has(#hb-account) {
+  height: max(46px, env(safe-area-inset-top));
+}
+
+.topbar .tools:has(#hb-account) {
+  display: flex;
+  visibility: visible;
+}
+
+#hb-account,
+#hb-trophy-board {
+  min-height: 32px;
+  font-size: 12px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+#hb-account[data-state=clean] {
+  color: #365942;
+}
+
+#hb-account[data-state=conflict],
+#hb-account[data-state=offline] {
+  color: #923c2b;
+}
+
+.hb-cloud [aria-pressed=true] {
+  border-color: #a58e67;
+  background: #f0e8da;
+}
+
+.hb-cloud-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hb-cloud .hb-section p {
+  margin: 0;
+}
+
+.hb-board-list {
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-inline-start: 2em;
+}
+
+.hb-board-list li {
+  padding: 5px 6px 5px 0;
+  border-bottom: 1px solid var(--hb-line);
+  overflow-wrap: anywhere;
+}
+
+.hb-board-list strong {
+  float: inline-end;
+  margin-inline-start: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hb-cloud .hb-board-footnote {
+  font-size: 12px;
+}
