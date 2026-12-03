@@ -1,0 +1,4 @@
+// Entry point for the directory invocation used by the project's test command.
+import './custom-core.test.cjs';
+import './pixelate.test.js';
+import './archive-bridge.test.js';
