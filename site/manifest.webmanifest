@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "1000亿分之一 · 迷因版",
+  "short_name": "1000亿分之一",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#07070d",
+  "background_color": "#07070d",
+  "icons": [
+    { "src": "icons/card.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/card-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/card-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -11,8 +11,12 @@ const body=blocks[1][1];
 const archiveStart=body.indexOf('const LEVEL_START=');
 const bridgeStart=body.indexOf('// Workshop and backup bridge.');
 const bridgeEnd=body.indexOf('Object.assign(I18N.en.words,{',bridgeStart);
+const localeStart=body.indexOf('const localeBase=');
+const localeEnd=body.indexOf('function detectLang(){',localeStart);
+assert.ok(localeStart>=0&&localeEnd>localeStart);
 const program=new Script(`${body.slice(0,archiveStart)}
-  const LANG='en', LANGS=[['en'],['zh']], LANG_KEY='archive-lang';
+  const LANG='en', LANG_KEY='archive-lang';
+  ${body.slice(localeStart,localeEnd)}
   const binderStats=new Map(),screen='home',viewed=null;
   const counters=()=>{};
   const keyTier=key=>loadPerson(key).tier;
@@ -137,4 +141,13 @@ test('validates full backups before writes and restores three storage values bef
   assert.equal(seed.get('archive-lang'),'en');
   assert.deepEqual(plain(openArchive(seed).archive.save().keys),[key]);
   assert.equal(openArchive(seed).archive.upsertCustom(draft).id,ID+5);
+});
+
+test('restores legacy backup locales with English and simplified Chinese fallbacks',()=>{
+  for(const [language,expected] of [['ja','en'],['ru-RU','en'],['zh-TW','zh'],['zh-HK','zh'],['zh-Hant','zh']]){
+    const {archive,seed,reloaded}=openArchive();
+    archive.replaceSave({keys:[]},{language});
+    assert.equal(seed.get('archive-lang'),expected);
+    assert.equal(reloaded(),true);
+  }
 });

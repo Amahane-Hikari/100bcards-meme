@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { REMOVED_LOCALES } from './patches/strip-locales.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -66,6 +67,13 @@ check('Valid JavaScript syntax in 100bcards.html and 礼物码生成器.html', (
   new vm.Script(genScript, { filename: '礼物码生成器.html' });
 });
 
+check('No removed locale is directly referenced by the translation engine', () => {
+  const codes = REMOVED_LOCALES.join('|');
+  const access = `(?:\\?\\.)?\\s*\\[\\s*(['"])(?:${codes})\\1\\s*\\]|\\??\\.\\s*(?:${codes})\\b`;
+  assert.doesNotMatch(gameScript, new RegExp(`\\bI18N\\s*(?:${access})`));
+  assert.doesNotMatch(gameScript, /\b(?:i18nWishes|NL_LOCAL|NAME_LOCAL_CACHE)\b/);
+});
+
 // 3. Static dataset checks on data/memes.json
 check('50 unique meme cards with valid IDs, HTTPS URLs, and EN translations', () => {
   assert.equal(memes.length, 50);
@@ -95,6 +103,7 @@ function createSandbox() {
   const makeEl = (tag = 'div', id = '') => {
     const classes = new Set();
     const el = {
+      nodeType: 1,
       tagName: tag.toUpperCase(),
       id,
       dataset: {},
@@ -251,6 +260,7 @@ function createSandbox() {
   // Expose top-level const bindings we want to inspect/test via an appended bridge
   const exportTail = `\n;globalThis.__TEST__={
     HISTORICAL_ROWS,HISTORICAL_OCCUPATION_NAMES,HISTORICAL_OCCUPATIONS,HISTORICAL_PROFILES,
+    detectLang,setLang,paintLangButton,tr,storage:localStorage,document,navigator,
     MEME_IDS,MEME_FAME,MEME_SCORE,PACK_KINDS,I18N,LANGS,ABILITIES,PRESENT_MONTH,
     historicalFame,memeTierOf,identityOf,snapshot,famousWish,pxFigure,
     drawFiltered,drawFromPack,personKey,giftSeal,save,load,validPack,keyTier,isCustomKey,ownedHistoricalStages,
@@ -268,6 +278,36 @@ function createSandbox() {
 }
 
 const T = createSandbox();
+
+check('Language selection preserves bilingual output and normalizes legacy preferences', () => {
+  assert.deepEqual(Object.keys(T.I18N).sort(), ['en', 'zh-Hant']);
+  const key = 'archive-lang';
+  for (const legacy of REMOVED_LOCALES) {
+    T.storage.setItem(key, legacy);
+    assert.equal(T.detectLang(), 'en');
+  }
+  for (const legacy of ['zh-TW', 'zh-HK', 'zh-Hant', 'zh']) {
+    T.storage.setItem(key, legacy);
+    assert.equal(T.detectLang(), 'zh');
+  }
+  T.storage.removeItem(key);
+  T.navigator.languages = ['ja-JP', 'zh-TW'];
+  assert.equal(T.detectLang(), 'zh');
+  T.navigator.languages = ['ru-RU'];
+  assert.equal(T.detectLang(), 'en');
+  T.setLang('ja');
+  T.paintLangButton();
+  assert.equal(T.storage.getItem(key), 'en');
+  assert.equal(T.document.documentElement.lang, 'en');
+  assert.match(T.document.getElementById('langButton').innerHTML, /<span>English<\/span>/);
+  assert.equal(T.tr('基础包连抽'), 'Open all basic packs');
+  T.setLang('zh-HK');
+  T.paintLangButton();
+  assert.equal(T.storage.getItem(key), 'zh');
+  assert.equal(T.document.documentElement.lang, 'zh');
+  assert.match(T.document.getElementById('langButton').innerHTML, /<span>简体中文<\/span>/);
+  assert.equal(T.tr('基础包连抽'), '基础包连抽');
+});
 
 check('Runtime engine boots cleanly with 2032 historical rows and 50 meme IDs', () => {
   assert.equal(T.HISTORICAL_ROWS.length, 2032);

@@ -4,3 +4,5 @@ import './pixelate.test.js';
 import './archive-bridge.test.js';
 import './api.test.js';
 import './sync.test.js';
+import './strip-locales.test.mjs';
+import './sw.test.mjs';

@@ -23,6 +23,12 @@ const deps = {
   random: randomBytes,
 };
 
+const staticTypes = {
+  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8', webmanifest: 'application/manifest+json',
+  svg: 'image/svg+xml', png: 'image/png',
+};
+
 const server = createServer(async (incoming, outgoing) => {
   try {
     const url = new URL(incoming.url, 'http://127.0.0.1');
@@ -35,16 +41,20 @@ const server = createServer(async (incoming, outgoing) => {
         (Number(headers.get('Content-Length')) > 0 || headers.has('Transfer-Encoding'));
       const body = hasBody ? { body: Readable.toWeb(incoming), duplex: 'half' } : {};
       response = await handle(new Request(url, { method, headers, ...body }), deps);
-    } else if ((incoming.method === 'GET' || incoming.method === 'HEAD') &&
-      (url.pathname === '/' || url.pathname === '/index.html')) {
-      const page = await readFile(new URL('../index.html', import.meta.url));
-      response = new Response(incoming.method === 'HEAD' ? null : page, {
-        headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' },
-      });
     } else {
-      response = new Response('路径不存在。', { status: 404 });
+      const file = url.pathname === '/' ? '/index.html' : url.pathname;
+      if ((incoming.method === 'GET' || incoming.method === 'HEAD') &&
+          /^\/(?:index\.html|sw\.js|manifest\.webmanifest|icons\/[\w-]+\.(?:svg|png)|ext\/[\w-]+\.(?:js|css))$/.test(file)) {
+        const data = await readFile(new URL('..' + file, import.meta.url));
+        response = new Response(incoming.method === 'HEAD' ? null : data, {
+          headers: { 'Content-Type': staticTypes[file.split('.').at(-1)], 'X-Content-Type-Options': 'nosniff' },
+        });
+        if (file === '/sw.js') response.headers.set('Service-Worker-Allowed', '/');
+      } else {
+        response = new Response('路径不存在。', { status: 404 });
+      }
     }
-    response.headers.set('Cache-Control', 'no-store');
+    response.headers.set('Cache-Control', url.pathname === '/sw.js' ? 'no-cache' : 'no-store');
     outgoing.writeHead(response.status, Object.fromEntries(response.headers));
     if (response.body) await pipeline(Readable.fromWeb(response.body), outgoing);
     else outgoing.end();
@@ -56,7 +66,8 @@ const server = createServer(async (incoming, outgoing) => {
     }
     if (error.code === 'ENOENT') {
       outgoing.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      outgoing.end('缺少 site/index.html，请先运行 node scripts/build.mjs。');
+      outgoing.end(incoming.url === '/' || incoming.url?.startsWith('/index.html')
+        ? '缺少 site/index.html，请先运行 node scripts/build.mjs。' : '路径不存在。');
       return;
     }
     outgoing.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

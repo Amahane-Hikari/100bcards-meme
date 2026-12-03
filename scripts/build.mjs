@@ -3,7 +3,7 @@
  * Build script for 100bcards-meme.
  * Reads `100bcards-原版.html` and `data/memes.json`, then deterministically generates:
  *   - 100bcards.html       (single-file offline game with built-in free-pack mode switch)
- *   - site/index.html      (identical game for static deployment)
+ *   - site/index.html      (same game with PWA registration for static deployment)
  *   - 礼物码生成器.html     (offline gift-code generator synced with all 2032 characters)
  *   - 梗人物礼物码.txt      (ready-to-use gift codes for all 50 meme cards)
  */
@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripLocales } from './patches/strip-locales.mjs';
 import { inlineWorkshopAssets, patchWorkshop } from './patches/workshop.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -21,6 +22,12 @@ const GOLD_CLAIM_INTERVAL = 10;
 
 const origHtml = fs.readFileSync(path.join(ROOT, '100bcards-原版.html'), 'utf8').replace(/\r\n/g, '\n');
 const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
+
+function writeGiftOutput(file, content) {
+  const target = path.join(ROOT, file);
+  if (fs.existsSync(target) && fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') === content) return;
+  fs.writeFileSync(target, content, 'utf8');
+}
 
 // Exact same XOR de-obfuscator used by the original game
 const __u = i => {
@@ -220,9 +227,23 @@ out = replaceOnce(
 );
 out = replaceOnce(
   out,
-  `const code=base==='zh'&&['hant','tw','hk','mo'].includes(variant)?'zh-Hant':base;`,
-  `const code=base==='zh'?'zh':base;`,
-  'detectLang zh fallback'
+  'function detectLang(){',
+  "const localeBase=locale=>locale.toLowerCase().split(/[-_]/,1)[0];\n" +
+    "const supportedLang=locale=>localeBase(locale)==='zh'?'zh':'en';\nfunction detectLang(){",
+  'legacy locale normalization'
+);
+out = replaceOnce(out, 'if(supported(saved))return saved;', 'if(saved)return supportedLang(saved);', 'saved locale fallback');
+out = replaceOnce(
+  out,
+  "const [base,variant]=locale.toLowerCase().split(/[-_]/);\n    const code=base==='zh'&&['hant','tw','hk','mo'].includes(variant)?'zh-Hant':base;",
+  'const code=localeBase(locale);',
+  'browser locale fallback'
+);
+out = replaceOnce(
+  out,
+  'function setLang(code,save=true){',
+  'function setLang(code,save=true){\n  code=supportedLang(code);',
+  'selected locale fallback'
 );
 
 // 1n. filterAccepts + fixed drawFiltered (curated pool never spins 60k tries or falls back to base:1)
@@ -348,10 +369,33 @@ out = replaceOnce(
 
 // 1r. Install the workshop after the meme data, gameplay and translation patches.
 out = patchWorkshop(out, replaceOnce);
+out = replaceOnce(
+  out,
+  "if(!LANGS.some(([code])=>code===language))throw badBackup();\n    entries.push([LANG_KEY,language]);",
+  "if(typeof language!=='string'||!/^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(language))throw badBackup();\n    entries.push([LANG_KEY,supportedLang(language)]);",
+  'imported archive locale fallback'
+);
+const stripped = stripLocales(out);
+out = stripped.html;
+console.log(
+  `[locales] Removed ${stripped.statements} statements and ${stripped.entries} entries ` +
+  `(${stripped.characters} UTF-16 code units, ${stripped.bytes} UTF-8 bytes)`
+);
 out = inlineWorkshopAssets(out, replaceOnce);
-for (const page of ['100bcards.html', 'site/index.html']) {
-  fs.writeFileSync(path.join(ROOT, page), out, 'utf8');
-  console.log(`Built ${page} (${Buffer.byteLength(out, 'utf8')} bytes)`);
+const pwaHead = '<link rel="manifest" href="./manifest.webmanifest">\n<meta name="theme-color" content="#07070d">';
+const pwaRegistration = `<script>
+(() => {
+  if (!/^https?:$/.test(location.protocol) || !navigator.serviceWorker) return;
+  navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker registration failed:', error));
+})();
+</script>`;
+const sitePage = replaceOnce(
+  replaceOnce(out, '</head>', pwaHead + '\n</head>', 'PWA manifest'),
+  '</body>', pwaRegistration + '\n</body>', 'PWA service worker registration'
+);
+for (const [page, content] of [['100bcards.html', out], ['site/index.html', sitePage]]) {
+  fs.writeFileSync(path.join(ROOT, page), content, 'utf8');
+  console.log(`Built ${page} (${Buffer.byteLength(content, 'utf8')} bytes)`);
 }
 
 // ---------- 2. Extract all active historical people to generate 礼物码生成器.html & 梗人物礼物码.txt ----------
@@ -547,7 +591,7 @@ render();
 </html>
 `;
 
-fs.writeFileSync(path.join(ROOT, '礼物码生成器.html'), giftGenHtml, 'utf8');
+writeGiftOutput('礼物码生成器.html', giftGenHtml);
 console.log(`Built 礼物码生成器.html (${peopleList.length} people)`);
 
 // ---------- 3. Generate 梗人物礼物码.txt using exact giftSeal ----------
@@ -657,5 +701,5 @@ for (const [tier, list] of groups) {
   txtLines.push('');
 }
 
-fs.writeFileSync(path.join(ROOT, '梗人物礼物码.txt'), txtLines.join('\n'), 'utf8');
+writeGiftOutput('梗人物礼物码.txt', txtLines.join('\n'));
 console.log('Built 梗人物礼物码.txt (50 codes)');
