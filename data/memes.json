@@ -1,0 +1,3647 @@
+[
+  {
+    "rawId": 97700000001,
+    "id": 16733382624,
+    "qid": "MEME01",
+    "name": "蔡徐坤",
+    "enName": "Cai Xukun",
+    "title": "歌手",
+    "enTitle": "singer",
+    "score": 168,
+    "fameRank": 1580,
+    "occCode": 54,
+    "birthMonth": 23983,
+    "birthDetail": 8,
+    "birthDay": 2,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      118,
+      104,
+      112,
+      null,
+      146,
+      101
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "舞蹈",
+        106,
+        96
+      ],
+      [
+        "节奏感",
+        343,
+        84
+      ],
+      [
+        "感染力",
+        747,
+        120
+      ],
+      [
+        "歌唱",
+        2962,
+        60
+      ],
+      [
+        "篮球",
+        7189,
+        0
+      ],
+      [
+        "运动模仿",
+        19214,
+        72
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能一直站在有聚光灯的舞台上唱歌跳舞",
+        "I hope I can keep singing and dancing under the stage lights."
+      ],
+      [
+        192,
+        "希望下次上台，大家讨论的是歌而不是别的",
+        "I hope next time people talk about the song, not the memes."
+      ],
+      [
+        240,
+        "想把一支舞跳到让人忘记梗的程度",
+        "I want to dance well enough that people forget the jokes."
+      ]
+    ],
+    "basis": "以选秀舞台与「鸡你太美」梗闻名，数值取舞台表现与公众讨论度，不代表对个人的评价。",
+    "enBasis": "Known for talent-show stages and the viral 'Ji Ni Tai Mei' meme; stats reflect stage presence and public buzz rather than personal judgment.",
+    "source": "https://baike.baidu.com/item/%E8%94%A1%E5%BE%90%E5%9D%A4"
+  },
+  {
+    "rawId": 97700000002,
+    "id": 16733382627,
+    "qid": "MEME02",
+    "name": "马保国",
+    "enName": "Ma Baoguo",
+    "title": "武术教练",
+    "enTitle": "martial arts coach",
+    "score": 168,
+    "fameRank": 3100,
+    "occCode": 35,
+    "birthMonth": 23426,
+    "birthDetail": 3,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      96,
+      92,
+      118,
+      null,
+      68,
+      126
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        114,
+        0
+      ],
+      [
+        "口才",
+        490,
+        96
+      ],
+      [
+        "胆量",
+        1488,
+        0
+      ],
+      [
+        "说服力",
+        5609,
+        120
+      ],
+      [
+        "感染力",
+        23400,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想把家里传下来的拳脚功夫练扎实",
+        "I want to master the martial arts forms passed down at home."
+      ],
+      [
+        360,
+        "希望有人愿意认真听完我讲这套拳法",
+        "I hope someone will listen to my whole explanation of the form."
+      ],
+      [
+        680,
+        "想在年轻人面前再演示一次接化发",
+        "I want to demonstrate the moves for young people once more."
+      ]
+    ],
+    "basis": "「年轻人不讲武德」「接化发」名场面的当事人，数值按公开影像中的状态估算。",
+    "enBasis": "Subject of the viral 'youngsters have no martial ethics' and 'Jie-Hua-Fa' clips; stats reflect public footage impressions.",
+    "source": "https://baike.baidu.com/item/%E9%A9%AC%E4%BF%9D%E5%9B%BD"
+  },
+  {
+    "rawId": 97700000003,
+    "id": 16733382626,
+    "qid": "MEME03",
+    "name": "孙笑川",
+    "enName": "Sun Xiaochuan",
+    "title": "主播",
+    "enTitle": "streamer",
+    "score": 168,
+    "fameRank": 3400,
+    "occCode": 14,
+    "birthMonth": 23860,
+    "birthDetail": 5,
+    "birthDay": 12,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      78,
+      108,
+      72,
+      null,
+      62,
+      134
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        101,
+        96
+      ],
+      [
+        "口才",
+        481,
+        120
+      ],
+      [
+        "感染力",
+        1997,
+        132
+      ],
+      [
+        "反应速度",
+        6252,
+        0
+      ],
+      [
+        "抗压力",
+        20774,
+        150
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望放学后能和朋友多打几局游戏",
+        "I hope I can play a few more games with friends after school."
+      ],
+      [
+        216,
+        "希望网上骂我的人也能来听我讲两句",
+        "I hope even the people who curse me online will hear me out."
+      ],
+      [
+        288,
+        "想安安静静地打一晚上游戏",
+        "I want one quiet night of gaming."
+      ]
+    ],
+    "basis": "抽象文化中被反复玩梗的主播，数值取直播反应与舆论承受能力。",
+    "enBasis": "Frequently memed streamer in Chinese 'abstract' internet culture; stats reflect livestream banter and resilience to online noise.",
+    "source": "https://baike.baidu.com/item/%E5%AD%99%E7%AC%91%E5%B7%9D"
+  },
+  {
+    "rawId": 97700000004,
+    "id": 16733382629,
+    "qid": "MEME04",
+    "name": "雷军",
+    "enName": "Lei Jun",
+    "title": "企业家",
+    "enTitle": "entrepreneur",
+    "score": 168,
+    "fameRank": 820,
+    "occCode": 11,
+    "birthMonth": 23639,
+    "birthDetail": 12,
+    "birthDay": 16,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      94,
+      142,
+      126,
+      null,
+      92,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "领导力",
+        122,
+        240
+      ],
+      [
+        "编程",
+        361,
+        192
+      ],
+      [
+        "算术",
+        904,
+        0
+      ],
+      [
+        "交易",
+        2235,
+        300
+      ],
+      [
+        "口才",
+        11075,
+        264
+      ],
+      [
+        "自律",
+        28210,
+        180
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想以后也能写出让人惊叹的程序",
+        "I want to write programs that amaze people someday."
+      ],
+      [
+        264,
+        "希望这次发布会别出岔子",
+        "I hope the launch event goes off without a hitch."
+      ],
+      [
+        480,
+        "想把一件事做到让用户真的觉得好用",
+        "I want to build something users genuinely find useful."
+      ]
+    ],
+    "basis": "「Are you OK」名场面与小米发布会文化，数值取工程师出身与长期经营。",
+    "enBasis": "Known for Xiaomi keynotes and the 'Are you OK' meme; stats reflect engineering roots and decades of building companies.",
+    "source": "https://baike.baidu.com/item/%E9%9B%B7%E5%86%9B"
+  },
+  {
+    "rawId": 97700000005,
+    "id": 16733382628,
+    "qid": "MEME05",
+    "name": "罗永浩",
+    "enName": "Luo Yonghao",
+    "title": "创业者",
+    "enTitle": "founder",
+    "score": 168,
+    "fameRank": 1920,
+    "occCode": 11,
+    "birthMonth": 23670,
+    "birthDetail": 7,
+    "birthDay": 9,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      88,
+      138,
+      108,
+      null,
+      86,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "口才",
+        82,
+        144
+      ],
+      [
+        "说服力",
+        255,
+        180
+      ],
+      [
+        "幽默感",
+        950,
+        120
+      ],
+      [
+        "好胜心",
+        3041,
+        0
+      ],
+      [
+        "抗压力",
+        7642,
+        240
+      ],
+      [
+        "写作",
+        22932,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想多读些书，以后靠自己讲出一番道理",
+        "I want to read widely and speak my own mind someday."
+      ],
+      [
+        264,
+        "希望这次真的能把债还完",
+        "I hope this time the debt really gets paid off."
+      ],
+      [
+        456,
+        "想做一台自己觉得漂亮的手机",
+        "I want to make a phone I think is beautiful."
+      ]
+    ],
+    "basis": "「真还传」与发布会名场面，数值取演讲说服力与连续创业的抗压表现。",
+    "enBasis": "Known for iconic keynotes and his 'Zhen Huan Zhuan' debt-repayment saga; stats reflect public speaking and resilience.",
+    "source": "https://baike.baidu.com/item/%E7%BD%97%E6%B0%B8%E6%B5%A9"
+  },
+  {
+    "rawId": 97700000006,
+    "id": 16733382631,
+    "qid": "MEME06",
+    "name": "吴京",
+    "enName": "Wu Jing",
+    "title": "演员",
+    "enTitle": "actor",
+    "score": 168,
+    "fameRank": 920,
+    "occCode": 0,
+    "birthMonth": 23691,
+    "birthDetail": 4,
+    "birthDay": 3,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      152,
+      96,
+      118,
+      null,
+      124,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        115,
+        60
+      ],
+      [
+        "胆量",
+        513,
+        48
+      ],
+      [
+        "爆发力",
+        1500,
+        0
+      ],
+      [
+        "电影表演",
+        8062,
+        120
+      ],
+      [
+        "耐力",
+        27248,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望在武术队早点拿到全国冠军",
+        "I hope to win a national title on the wushu team soon."
+      ],
+      [
+        240,
+        "希望下一部戏别再受伤",
+        "I hope I don't get hurt on the next film."
+      ],
+      [
+        420,
+        "想让中国动作片被更多人看到",
+        "I want more people to see Chinese action films."
+      ]
+    ],
+    "basis": "「你行你上」等被大量玩梗的名场面，数值取长期武术训练与动作片拍摄强度。",
+    "enBasis": "Action star behind numerous viral quotes; stats reflect decades of martial arts training and action-film stunt work.",
+    "source": "https://baike.baidu.com/item/%E5%90%B4%E4%BA%AC"
+  },
+  {
+    "rawId": 97700000007,
+    "id": 16733382630,
+    "qid": "MEME07",
+    "name": "丁真",
+    "enName": "Ding Zhen",
+    "title": "文旅推广大使",
+    "enTitle": "tourism ambassador",
+    "score": 168,
+    "fameRank": 2600,
+    "occCode": 50,
+    "birthMonth": 24013,
+    "birthDetail": 2,
+    "birthDay": 8,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      108,
+      86,
+      132,
+      null,
+      152,
+      128
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "感染力",
+        138,
+        96
+      ],
+      [
+        "驾驭",
+        410,
+        0
+      ],
+      [
+        "运动模仿",
+        2107,
+        0
+      ],
+      [
+        "口音模仿",
+        6557,
+        84
+      ],
+      [
+        "方向感",
+        28574,
+        60
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望小马珍珠跑得比村里其他马都快",
+        "I hope my pony Pearl runs faster than every other horse in the village."
+      ],
+      [
+        192,
+        "希望家乡的路修得再好一点",
+        "I hope the roads in my hometown get a little better."
+      ],
+      [
+        234,
+        "想学会用普通话把理塘讲给别人听",
+        "I want to describe Litang to others in Mandarin."
+      ]
+    ],
+    "basis": "「一眼丁真」与理塘文旅出圈的当事人，数值取公开影像中的体能与外貌印象。",
+    "enBasis": "Rose to fame from Litang tourism clips and the 'Yi Yan Ding Zhen' meme; stats reflect public video impressions.",
+    "source": "https://baike.baidu.com/item/%E4%B8%81%E7%9C%9F"
+  },
+  {
+    "rawId": 97700000008,
+    "id": 16733382633,
+    "qid": "MEME08",
+    "name": "老八",
+    "enName": "Lao Ba",
+    "title": "吃播主播",
+    "enTitle": "mukbang streamer",
+    "score": 168,
+    "fameRank": 4200,
+    "occCode": 14,
+    "birthMonth": 23873,
+    "birthDetail": 6,
+    "birthDay": 20,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      132,
+      84,
+      96,
+      null,
+      58,
+      142
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "胆量",
+        138,
+        60
+      ],
+      [
+        "味觉辨别",
+        312,
+        120
+      ],
+      [
+        "抗压力",
+        950,
+        144
+      ],
+      [
+        "嗅觉辨别",
+        2462,
+        96
+      ],
+      [
+        "幽默感",
+        10866,
+        110
+      ],
+      [
+        "消化力",
+        21866,
+        72
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望以后家里日子能越过越宽裕",
+        "I hope life at home gets easier and better."
+      ],
+      [
+        216,
+        "希望这一顿能吃得体面一点",
+        "I hope this meal can be a respectable one."
+      ],
+      [
+        288,
+        "想让家里人别再担心我",
+        "I want my family to stop worrying about me."
+      ]
+    ],
+    "basis": "「老八秘制小汉堡」名场面的当事人，数值取吃播承受力与味觉，不涉及任何健康建议。",
+    "enBasis": "Known for viral shock-mukbang clips; stats reflect livestream endurance and meme reach, not dietary advice.",
+    "source": "https://baike.baidu.com/item/%E8%80%81%E5%85%AB%E7%A7%98%E5%88%B6%E5%B0%8F%E6%B1%89%E5%A0%A1"
+  },
+  {
+    "rawId": 97700000009,
+    "id": 16733382632,
+    "qid": "MEME09",
+    "name": "成龙",
+    "enName": "Jackie Chan",
+    "title": "演员",
+    "enTitle": "actor",
+    "score": 168,
+    "fameRank": 380,
+    "occCode": 0,
+    "birthMonth": 23451,
+    "birthDetail": 4,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      150,
+      104,
+      122,
+      null,
+      96,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电影表演",
+        137,
+        120
+      ],
+      [
+        "武术",
+        321,
+        60
+      ],
+      [
+        "胆量",
+        947,
+        48
+      ],
+      [
+        "幽默感",
+        3683,
+        132
+      ],
+      [
+        "爆发力",
+        9551,
+        0
+      ],
+      [
+        "耐力",
+        31356,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望今天练功少挨师父几下打",
+        "I hope I take fewer beatings from the master during training today."
+      ],
+      [
+        240,
+        "希望这一条能一条过",
+        "I hope we nail this scene in one take."
+      ],
+      [
+        540,
+        "想把武行兄弟们照顾好",
+        "I want to look after the stunt crew."
+      ]
+    ],
+    "basis": "「duang」等广告与花絮被反复二次创作，数值取长期动作片实拍强度。",
+    "enBasis": "Global action-film icon whose 'Duang' ad spawned endless remixes; stats reflect decades of live-action stunt work.",
+    "source": "https://baike.baidu.com/item/%E6%88%90%E9%BE%99"
+  },
+  {
+    "rawId": 97700000010,
+    "id": 16733382635,
+    "qid": "MEME10",
+    "name": "冬泳怪鸽",
+    "enName": "Dongyong Guaige",
+    "title": "冬泳主播",
+    "enTitle": "winter-swim streamer",
+    "score": 152,
+    "fameRank": 5400,
+    "occCode": 48,
+    "birthMonth": 23674,
+    "birthDetail": 11,
+    "birthDay": 11,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      148,
+      88,
+      104,
+      null,
+      54,
+      116
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "游泳",
+        2499,
+        60
+      ],
+      [
+        "耐寒",
+        14605,
+        48
+      ],
+      [
+        "感染力",
+        77368,
+        96
+      ],
+      [
+        "毅力",
+        587649,
+        120
+      ],
+      [
+        "胆量",
+        2379000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望每天早上都能精神满满地出门锻炼",
+        "I want to head out for morning exercise full of energy every day."
+      ],
+      [
+        264,
+        "希望今年冬天别太冷",
+        "I hope this winter isn't too cold."
+      ],
+      [
+        456,
+        "想再喊一次给所有人听",
+        "I want to shout it once more for everyone."
+      ]
+    ],
+    "basis": "「奥利给」名场面的当事人，数值取冬泳耐受与公开影像中的体能。",
+    "enBasis": "Known for the 'Ao Li Gei' catchphrase and winter-swimming videos; stats reflect cold tolerance and physical grit.",
+    "source": "https://baike.baidu.com/item/%E6%9C%9D%E9%98%B3%E5%86%AC%E6%B3%B3%E6%80%AA%E9%B8%BD"
+  },
+  {
+    "rawId": 97700000011,
+    "id": 16733382634,
+    "qid": "MEME11",
+    "name": "虎哥",
+    "enName": "Hu Ge",
+    "title": "抽象主播",
+    "enTitle": "meme streamer",
+    "score": 152,
+    "fameRank": 8600,
+    "occCode": 14,
+    "birthMonth": 23882,
+    "birthDetail": 3,
+    "birthDay": 15,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      104,
+      96,
+      88,
+      null,
+      72,
+      120
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "胆量",
+        2241,
+        84
+      ],
+      [
+        "口才",
+        12398,
+        110
+      ],
+      [
+        "幽默感",
+        92000,
+        96
+      ],
+      [
+        "抗压力",
+        551586,
+        120
+      ],
+      [
+        "武术",
+        2168400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想和巷口的小伙伴们一直玩在一起",
+        "I want to keep hanging out with my neighborhood friends."
+      ],
+      [
+        216,
+        "希望兄弟们别再刷那些老梗了",
+        "I hope the fans give the old memes a rest."
+      ],
+      [
+        276,
+        "想正经做一场直播",
+        "I want to do one serious stream."
+      ]
+    ],
+    "basis": "沈阳大街「猛虎过江」等片段的主角，数值取直播反应与梗的传播度。",
+    "enBasis": "Lead figure of the viral Shenyang street skits; stats reflect improv energy and meme spread.",
+    "source": "https://wap.gamersky.com/news/Content-2196618.html"
+  },
+  {
+    "rawId": 97700000012,
+    "id": 16733382637,
+    "qid": "MEME12",
+    "name": "神鹰哥",
+    "enName": "Shenying Ge",
+    "title": "抽象主播",
+    "enTitle": "meme streamer",
+    "score": 152,
+    "fameRank": 9800,
+    "occCode": 14,
+    "birthMonth": 23912,
+    "birthDetail": 9,
+    "birthDay": 9,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      112,
+      92,
+      90,
+      null,
+      66,
+      124
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "运动模仿",
+        2148,
+        72
+      ],
+      [
+        "舞蹈",
+        13114,
+        96
+      ],
+      [
+        "幽默感",
+        64295,
+        110
+      ],
+      [
+        "感染力",
+        442009,
+        120
+      ],
+      [
+        "爆发力",
+        2995200,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能在操场上学会最酷的动作",
+        "I want to learn the coolest moves on the playground."
+      ],
+      [
+        192,
+        "希望这段舞别再被剪成鬼畜",
+        "I hope this dance doesn't get edited into another mashup."
+      ],
+      [
+        252,
+        "想让更多人记住这个动作",
+        "I want more people to remember the move."
+      ]
+    ],
+    "basis": "「神鹰黑手哥」，以肢体动作被反复剪辑闻名，数值取公开视频表现。",
+    "enBasis": "Known as 'Shenying Heishou Ge' for endlessly remixed dance moves; stats reflect viral video impressions.",
+    "source": "https://m.163.com/dy/article/JRUDTQ2Q0526D8LR.html"
+  },
+  {
+    "rawId": 97700000013,
+    "id": 16733382636,
+    "qid": "MEME13",
+    "name": "大胃袋良子",
+    "enName": "Liangzi",
+    "title": "吃播主播",
+    "enTitle": "mukbang streamer",
+    "score": 152,
+    "fameRank": 11200,
+    "occCode": 48,
+    "birthMonth": 23859,
+    "birthDetail": 4,
+    "birthDay": 18,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      126,
+      88,
+      100,
+      null,
+      96,
+      108
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "消化力",
+        3229,
+        60
+      ],
+      [
+        "味觉辨别",
+        18231,
+        96
+      ],
+      [
+        "感染力",
+        92000,
+        110
+      ],
+      [
+        "耐力",
+        464664,
+        120
+      ],
+      [
+        "嗅觉辨别",
+        1944800,
+        84
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望今天晚饭能多加两个爱吃的菜",
+        "I hope dinner tonight has two extra dishes I love."
+      ],
+      [
+        216,
+        "希望今天能吃顿不赶时间的饭",
+        "I hope today's meal isn't rushed."
+      ],
+      [
+        288,
+        "想带家里人好好吃一顿",
+        "I want to take my family out for a proper meal."
+      ]
+    ],
+    "basis": "以体重与食量出圈的吃播博主，数值取食量与长期直播强度。",
+    "enBasis": "Food streamer who went viral for massive meals; stats reflect appetite and streaming stamina.",
+    "source": "https://sdxw.iqilu.com/share/YS0yMS0xNzI5NDU1Mw.html"
+  },
+  {
+    "rawId": 97700000014,
+    "id": 16733382639,
+    "qid": "MEME14",
+    "name": "药水哥",
+    "enName": "Yaoshui Ge",
+    "title": "主播",
+    "enTitle": "streamer",
+    "score": 152,
+    "fameRank": 7400,
+    "occCode": 14,
+    "birthMonth": 23865,
+    "birthDetail": 10,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      100,
+      94,
+      86,
+      null,
+      80,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        3000,
+        96
+      ],
+      [
+        "口才",
+        13231,
+        120
+      ],
+      [
+        "感染力",
+        76381,
+        132
+      ],
+      [
+        "抗压力",
+        356011,
+        150
+      ],
+      [
+        "歌唱",
+        2597400,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望别人能认真听我把话说完",
+        "I hope people will actually hear me out to the end."
+      ],
+      [
+        204,
+        "希望有人真的听懂我在说什么",
+        "I hope someone actually understands what I'm saying."
+      ],
+      [
+        276,
+        "想再上一次舞台",
+        "I want one more stage."
+      ]
+    ],
+    "basis": "「我太难了」「金色维也纳」等名场面，数值取临场反应与表达欲。",
+    "enBasis": "Known for 'Wo Tai Nan Le' and viral livestream moments; stats reflect quick wit and expressive performance.",
+    "source": "https://baike.baidu.com/item/%E8%8D%AF%E6%B0%B4%E5%93%A5"
+  },
+  {
+    "rawId": 97700000015,
+    "id": 16733382638,
+    "qid": "MEME15",
+    "name": "庞麦郎",
+    "enName": "Pangmailang",
+    "title": "网络歌手",
+    "enTitle": "internet singer",
+    "score": 152,
+    "fameRank": 9200,
+    "occCode": 54,
+    "birthMonth": 23813,
+    "birthDetail": 6,
+    "birthDay": 8,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      88,
+      86,
+      74,
+      null,
+      70,
+      96
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "创意联想",
+        2220,
+        132
+      ],
+      [
+        "作曲",
+        11725,
+        120
+      ],
+      [
+        "歌唱",
+        92000,
+        96
+      ],
+      [
+        "节奏感",
+        539102,
+        110
+      ],
+      [
+        "写作",
+        2111200,
+        144
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想攒钱买一双县城里最好看的鞋",
+        "I want to save up for the nicest pair of shoes in town."
+      ],
+      [
+        216,
+        "希望有一双真正合脚的滑板鞋",
+        "I want a pair of shoes that actually fits."
+      ],
+      [
+        300,
+        "想让更多人听到我自己写的歌",
+        "I want more people to hear the songs I wrote."
+      ]
+    ],
+    "basis": "《我的滑板鞋》作者，数值取作品传播度与个人创作状态。",
+    "enBasis": "Creator of the viral hit 'My Skateboard Shoes'; stats reflect the song's reach and personal songwriting drive.",
+    "source": "https://baike.baidu.com/item/%E5%BA%9E%E9%BA%A6%E9%83%8E"
+  },
+  {
+    "rawId": 97700000016,
+    "id": 16733382641,
+    "qid": "MEME16",
+    "name": "手工耿",
+    "enName": "Shougong Geng",
+    "title": "手工发明家",
+    "enTitle": "tinkerer",
+    "score": 152,
+    "fameRank": 4600,
+    "occCode": 30,
+    "birthMonth": 23862,
+    "birthDetail": 7,
+    "birthDay": 22,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      108,
+      124,
+      116,
+      null,
+      78,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "创意联想",
+        3091,
+        0
+      ],
+      [
+        "制器",
+        11147,
+        120
+      ],
+      [
+        "机械维修",
+        41207,
+        96
+      ],
+      [
+        "空间推理",
+        140589,
+        84
+      ],
+      [
+        "耐心",
+        756931,
+        150
+      ],
+      [
+        "雕刻",
+        2389400,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想把家里的废铁敲成一件好玩的小玩意",
+        "I want to turn scrap iron at home into a fun little contraption."
+      ],
+      [
+        204,
+        "想做出一个真的有人愿意买的东西",
+        "I want to build something people would actually buy."
+      ],
+      [
+        288,
+        "希望这期视频别炸到手",
+        "I hope nothing explodes on my hand this time."
+      ]
+    ],
+    "basis": "「刑部尚书」无用发明家，数值取动手能力与创意联想。",
+    "enBasis": "Famous for hilariously 'useless' metalworking inventions; stats reflect craftsmanship and creative ideation.",
+    "source": "https://baike.baidu.com/item/%E8%80%BF%E5%B8%85"
+  },
+  {
+    "rawId": 97700000017,
+    "id": 16733382640,
+    "qid": "MEME17",
+    "name": "华农兄弟",
+    "enName": "Huanong Brothers",
+    "title": "三农博主",
+    "enTitle": "farming vlogger",
+    "score": 152,
+    "fameRank": 4900,
+    "occCode": 48,
+    "birthMonth": 23836,
+    "birthDetail": 5,
+    "birthDay": 5,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      122,
+      106,
+      124,
+      null,
+      74,
+      110
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "畜牧",
+        3292,
+        60
+      ],
+      [
+        "口音模仿",
+        11716,
+        110
+      ],
+      [
+        "植物辨识",
+        31194,
+        96
+      ],
+      [
+        "幽默感",
+        203091,
+        120
+      ],
+      [
+        "照护",
+        788933,
+        140
+      ],
+      [
+        "导航",
+        2069600,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望后山的野果今年结得又大又甜",
+        "I hope the wild fruit on the back hill grows big and sweet this year."
+      ],
+      [
+        216,
+        "希望今年的竹鼠都好养",
+        "I hope the bamboo rats are easy to raise this year."
+      ],
+      [
+        300,
+        "想把这批果子卖个好价钱",
+        "I want a good price for this batch of fruit."
+      ]
+    ],
+    "basis": "「漂亮警告」等口头禅出圈，数值取农活经验与镜头表现。",
+    "enBasis": "Went viral for bamboo-rat farming videos and catchy sayings; stats reflect rural know-how and camera charm.",
+    "source": "https://baike.baidu.com/item/%E5%8D%8E%E5%86%9C%E5%85%84%E5%BC%9F"
+  },
+  {
+    "rawId": 97700000018,
+    "id": 16733382643,
+    "qid": "MEME18",
+    "name": "李子柒",
+    "enName": "Li Ziqi",
+    "title": "美食博主",
+    "enTitle": "food vlogger",
+    "score": 152,
+    "fameRank": 1350,
+    "occCode": 48,
+    "birthMonth": 23886,
+    "birthDetail": 7,
+    "birthDay": 6,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      118,
+      120,
+      128,
+      null,
+      132,
+      106
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "厨艺",
+        2907,
+        84
+      ],
+      [
+        "营造",
+        10516,
+        132
+      ],
+      [
+        "制器",
+        30823,
+        96
+      ],
+      [
+        "植物辨识",
+        198662,
+        110
+      ],
+      [
+        "审美力",
+        475450,
+        120
+      ],
+      [
+        "剪辑",
+        2100800,
+        150
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想快点学会做饭，帮奶奶分担家务",
+        "I want to learn to cook soon so I can help my grandmother with chores."
+      ],
+      [
+        192,
+        "希望这一季的庄稼能收好",
+        "I hope this season's crops come in well."
+      ],
+      [
+        276,
+        "想陪奶奶多坐一会儿",
+        "I want to sit with my grandmother a while longer."
+      ]
+    ],
+    "basis": "以田园生活影像闻名，数值取手工、农事与镜头呈现能力。",
+    "enBasis": "Renowned globally for tranquil countryside and traditional craft videos; stats reflect handcraft, farming, and cinematography.",
+    "source": "https://baike.baidu.com/item/%E6%9D%8E%E5%AD%90%E6%9F%92"
+  },
+  {
+    "rawId": 97700000019,
+    "id": 16733382642,
+    "qid": "MEME19",
+    "name": "李佳琦",
+    "enName": "Li Jiaqi",
+    "title": "带货主播",
+    "enTitle": "livestream seller",
+    "score": 152,
+    "fameRank": 2900,
+    "occCode": 11,
+    "birthMonth": 23909,
+    "birthDetail": 6,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      92,
+      116,
+      104,
+      null,
+      118,
+      100
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "色彩辨别",
+        2748,
+        96
+      ],
+      [
+        "口才",
+        18597,
+        120
+      ],
+      [
+        "说服力",
+        59280,
+        132
+      ],
+      [
+        "感染力",
+        481308,
+        140
+      ],
+      [
+        "嗅觉辨别",
+        3114800,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望自己长大后也能站上大舞台",
+        "I hope I can stand on a big stage when I grow up."
+      ],
+      [
+        204,
+        "希望今晚每一场都卖得干净",
+        "I hope everything sells out tonight."
+      ],
+      [
+        276,
+        "想睡一个不用定闹钟的觉",
+        "I want one night without an alarm."
+      ]
+    ],
+    "basis": "「OMG」「所有女生」等口头禅出圈，数值取口条与直播强度。",
+    "enBasis": "Famous for 'OMG' and high-energy cosmetics livestreams; stats reflect verbal fluency and stamina.",
+    "source": "https://baike.baidu.com/item/%E6%9D%8E%E4%BD%B3%E7%90%A6"
+  },
+  {
+    "rawId": 97700000020,
+    "id": 16733382645,
+    "qid": "MEME20",
+    "name": "董宇辉",
+    "enName": "Dong Yuhui",
+    "title": "带货主播",
+    "enTitle": "livestream seller",
+    "score": 152,
+    "fameRank": 3200,
+    "occCode": 60,
+    "birthMonth": 23918,
+    "birthDetail": 3,
+    "birthDay": 4,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      88,
+      136,
+      112,
+      null,
+      96,
+      102
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "词汇量",
+        2688,
+        96
+      ],
+      [
+        "口才",
+        16959,
+        120
+      ],
+      [
+        "写作",
+        92000,
+        132
+      ],
+      [
+        "教学",
+        492405,
+        60
+      ],
+      [
+        "同理心",
+        2839200,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望多背几篇课文，考去外面的大城市读书",
+        "I hope to study hard and go to university in a big city."
+      ],
+      [
+        204,
+        "希望今天讲的这些有人真的听进去",
+        "I hope someone actually listens today."
+      ],
+      [
+        276,
+        "想回家陪父母吃一顿饭",
+        "I want to go home and eat with my parents."
+      ]
+    ],
+    "basis": "以知识型直播出圈，数值取表达与知识储备的公众印象。",
+    "enBasis": "Rose to fame through literary-style educational livestreaming; stats reflect eloquence and broad reading.",
+    "source": "https://baike.baidu.com/item/%E8%91%A3%E5%AE%87%E8%BE%89"
+  },
+  {
+    "rawId": 97700000021,
+    "id": 16733382644,
+    "qid": "MEME21",
+    "name": "疯狂小杨哥",
+    "enName": "Crazy Xiaoyangge",
+    "title": "带货主播",
+    "enTitle": "livestream seller",
+    "score": 152,
+    "fameRank": 4100,
+    "occCode": 14,
+    "birthMonth": 23941,
+    "birthDetail": 2,
+    "birthDay": 27,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      102,
+      92,
+      110,
+      null,
+      88,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        3032,
+        96
+      ],
+      [
+        "感染力",
+        13977,
+        120
+      ],
+      [
+        "口才",
+        61335,
+        110
+      ],
+      [
+        "电影表演",
+        377742,
+        132
+      ],
+      [
+        "运动模仿",
+        2142400,
+        84
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想拍出能把身边人都逗笑的小短片",
+        "I want to film funny little skits that make everyone around me laugh."
+      ],
+      [
+        192,
+        "希望今天别把直播间搞炸",
+        "I hope the stream doesn't blow up today."
+      ],
+      [
+        252,
+        "想带家里人出海玩一趟",
+        "I want to take my family out on the water."
+      ]
+    ],
+    "basis": "「反向带货」式整活直播走红，数值取表演性与直播间节奏。",
+    "enBasis": "Went viral for chaotic comedic 'reverse-selling' livestreams; stats reflect comedic timing and showmanship.",
+    "source": "https://baike.baidu.com/item/%E7%96%AF%E7%8B%82%E5%B0%8F%E6%9D%A8%E5%93%A5"
+  },
+  {
+    "rawId": 97700000022,
+    "id": 16733382647,
+    "qid": "MEME22",
+    "name": "张雪峰",
+    "enName": "Zhang Xuefeng",
+    "title": "考研讲师",
+    "enTitle": "exam-prep lecturer",
+    "score": 152,
+    "fameRank": 3600,
+    "occCode": 60,
+    "birthMonth": 23812,
+    "birthDetail": 5,
+    "birthDay": 18,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      90,
+      138,
+      106,
+      null,
+      72,
+      98
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "口才",
+        2493,
+        120
+      ],
+      [
+        "教学",
+        12997,
+        96
+      ],
+      [
+        "说服力",
+        67008,
+        132
+      ],
+      [
+        "幽默感",
+        437385,
+        110
+      ],
+      [
+        "逻辑推理",
+        3289000,
+        84
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望以后考上一所好大学，让家里人省心",
+        "I hope to get into a good university and make my family proud."
+      ],
+      [
+        228,
+        "希望今年报志愿的孩子少走弯路",
+        "I hope fewer students pick the wrong major this year."
+      ],
+      [
+        348,
+        "想找个能睡够八小时的地方",
+        "I want somewhere I can sleep eight hours."
+      ]
+    ],
+    "basis": "考研与志愿填报领域的网红讲师，数值取讲课表达与经验判断。",
+    "enBasis": "Viral university-admission and grad-school lecturer; stats reflect sharp delivery and practical advice.",
+    "source": "https://baike.baidu.com/item/%E5%BC%A0%E9%9B%AA%E5%B3%B0"
+  },
+  {
+    "rawId": 97700000023,
+    "id": 16733382646,
+    "qid": "MEME23",
+    "name": "罗翔",
+    "enName": "Luo Xiang",
+    "title": "法学教授",
+    "enTitle": "law professor",
+    "score": 152,
+    "fameRank": 2300,
+    "occCode": 33,
+    "birthMonth": 23730,
+    "birthDetail": 7,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      86,
+      148,
+      120,
+      null,
+      88,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "同理心",
+        2197,
+        132
+      ],
+      [
+        "教学",
+        8156,
+        96
+      ],
+      [
+        "口才",
+        38075,
+        110
+      ],
+      [
+        "逻辑推理",
+        129762,
+        84
+      ],
+      [
+        "写作",
+        566229,
+        120
+      ],
+      [
+        "词汇量",
+        3182400,
+        144
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想弄明白书里那些关于公平与规则的道理",
+        "I want to understand the ideas of fairness and justice in the books I read."
+      ],
+      [
+        264,
+        "希望张三今年少犯点事",
+        "I hope Zhang San commits fewer crimes this year."
+      ],
+      [
+        420,
+        "想把课讲得让学生真的愿意听",
+        "I want students to actually want to listen."
+      ]
+    ],
+    "basis": "「法外狂徒张三」系列闻名，数值取讲授能力与公众表达。",
+    "enBasis": "Beloved for humorous criminal-law lectures featuring 'Outlaw Zhang San'; stats reflect teaching and public communication.",
+    "source": "https://baike.baidu.com/item/%E7%BD%97%E7%BF%94"
+  },
+  {
+    "rawId": 97700000024,
+    "id": 16733382649,
+    "qid": "MEME24",
+    "name": "傅园慧",
+    "enName": "Fu Yuanhui",
+    "title": "游泳运动员",
+    "enTitle": "swimmer",
+    "score": 152,
+    "fameRank": 3800,
+    "occCode": 58,
+    "birthMonth": 23952,
+    "birthDetail": 1,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      156,
+      98,
+      126,
+      null,
+      110,
+      108
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "游泳",
+        3006,
+        48
+      ],
+      [
+        "幽默感",
+        17047,
+        110
+      ],
+      [
+        "爆发力",
+        92000,
+        60
+      ],
+      [
+        "耐力",
+        343528,
+        84
+      ],
+      [
+        "感染力",
+        2350400,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望今天在泳池里游得比昨天更快一点",
+        "I hope I swim a little faster in the pool today than yesterday."
+      ],
+      [
+        180,
+        "希望下一场能游出自己的最好成绩",
+        "I hope I swim my best time next race."
+      ],
+      [
+        240,
+        "想痛痛快快吃一顿火锅",
+        "I want to eat hot pot without thinking."
+      ]
+    ],
+    "basis": "「洪荒之力」名场面当事人，数值取公开比赛成绩与体能。",
+    "enBasis": "Olympic bronze medalist behind the viral 'primordial powers' interview; stats reflect athletic performance.",
+    "source": "https://baike.baidu.com/item/%E5%82%85%E5%9B%AD%E6%85%A7"
+  },
+  {
+    "rawId": 97700000025,
+    "id": 16733382648,
+    "qid": "MEME25",
+    "name": "papi酱",
+    "enName": "Papi Jiang",
+    "title": "短视频创作者",
+    "enTitle": "short-video creator",
+    "score": 152,
+    "fameRank": 4400,
+    "occCode": 14,
+    "birthMonth": 23845,
+    "birthDetail": 2,
+    "birthDay": 17,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      92,
+      132,
+      118,
+      null,
+      116,
+      106
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        2272,
+        84
+      ],
+      [
+        "口才",
+        9615,
+        96
+      ],
+      [
+        "导演",
+        38817,
+        120
+      ],
+      [
+        "剪辑",
+        128286,
+        110
+      ],
+      [
+        "写作",
+        473490,
+        132
+      ],
+      [
+        "电影表演",
+        3283800,
+        150
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想把脑子里好玩的点子都演出来给大家看",
+        "I want to act out all the funny ideas in my head for everyone to see."
+      ],
+      [
+        216,
+        "希望这条片子能一次过",
+        "I hope this video works on the first take."
+      ],
+      [
+        300,
+        "想有整整一天不工作",
+        "I want one whole day off."
+      ]
+    ],
+    "basis": "「一个集美貌与才华于一身的女子」，数值取内容创作与表演能力。",
+    "enBasis": "Pioneering short-video comedian famous for 'beauty and talent combined'; stats reflect writing, editing, and acting.",
+    "source": "https://baike.baidu.com/item/papi%E9%85%B1"
+  },
+  {
+    "rawId": 97700000026,
+    "id": 16733382651,
+    "qid": "MEME26",
+    "name": "大衣哥",
+    "enName": "Zhu Zhiwen",
+    "title": "农民歌手",
+    "enTitle": "farmer singer",
+    "score": 152,
+    "fameRank": 6200,
+    "occCode": 54,
+    "birthMonth": 23638,
+    "birthDetail": 11,
+    "birthDay": 15,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      118,
+      88,
+      102,
+      null,
+      68,
+      110
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "歌唱",
+        3266,
+        84
+      ],
+      [
+        "感染力",
+        15980,
+        132
+      ],
+      [
+        "毅力",
+        88879,
+        120
+      ],
+      [
+        "耐力",
+        418429,
+        96
+      ],
+      [
+        "音高辨识",
+        2064400,
+        60
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望干完农活后，能在田埂上多唱几嗓子",
+        "I hope I can sing a few more songs by the fields after farm work."
+      ],
+      [
+        264,
+        "希望村里今年的收成好",
+        "I hope the village harvest is good this year."
+      ],
+      [
+        480,
+        "想安安稳稳地唱一首歌",
+        "I want to sing one song in peace."
+      ]
+    ],
+    "basis": "本名朱之文，从田间唱到全国，数值取嗓音条件与长期劳作。",
+    "enBasis": "Born Zhu Zhiwen, rose from rural fields to national stages; stats reflect vocal power and years of farm labor.",
+    "source": "https://baike.baidu.com/item/%E6%9C%B1%E4%B9%8B%E6%96%87"
+  },
+  {
+    "rawId": 97700000027,
+    "id": 16733382650,
+    "qid": "MEME27",
+    "name": "周杰伦",
+    "enName": "Jay Chou",
+    "title": "歌手",
+    "enTitle": "singer",
+    "score": 152,
+    "fameRank": 680,
+    "occCode": 54,
+    "birthMonth": 23748,
+    "birthDetail": 1,
+    "birthDay": 18,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      96,
+      138,
+      126,
+      null,
+      78,
+      116
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "作曲",
+        3193,
+        96
+      ],
+      [
+        "节奏感",
+        15804,
+        60
+      ],
+      [
+        "乐器演奏",
+        92000,
+        0
+      ],
+      [
+        "歌唱",
+        574241,
+        84
+      ],
+      [
+        "写作",
+        2722200,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望练完琴能赶紧出去打会儿篮球",
+        "I hope I can go play basketball right after piano practice."
+      ],
+      [
+        216,
+        "希望这首歌大家还能听懂",
+        "I hope people still get this song."
+      ],
+      [
+        348,
+        "想多喝一杯奶茶",
+        "I want one more cup of milk tea."
+      ]
+    ],
+    "basis": "「哎哟不错哦」与奶茶梗常年流行，数值取创作产出与公众影响力。",
+    "enBasis": "Mandopop icon famous for 'Ai Yo Bu Cuo O' and milk-tea memes; stats reflect prolific songwriting and cultural impact.",
+    "source": "https://baike.baidu.com/item/%E5%91%A8%E6%9D%B0%E4%BC%A6"
+  },
+  {
+    "rawId": 97700000028,
+    "id": 16733382653,
+    "qid": "MEME28",
+    "name": "王冰冰",
+    "enName": "Wang Bingbing",
+    "title": "记者",
+    "enTitle": "reporter",
+    "score": 130,
+    "fameRank": 8400,
+    "occCode": 31,
+    "birthMonth": 23890,
+    "birthDetail": 11,
+    "birthDay": 2,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      98,
+      120,
+      128,
+      null,
+      138,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "感染力",
+        175680,
+        110
+      ],
+      [
+        "口才",
+        891548,
+        120
+      ],
+      [
+        "摄影",
+        5054442,
+        132
+      ],
+      [
+        "词汇量",
+        19734000,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望长大后能拿着话筒去很多地方看世界",
+        "I hope I can travel to many places with a microphone when I grow up."
+      ],
+      [
+        216,
+        "希望这条片子能一次拍好",
+        "I hope this report comes out right the first time."
+      ],
+      [
+        312,
+        "想回家吃一顿妈妈做的饭",
+        "I want to go home for a home-cooked meal."
+      ]
+    ],
+    "basis": "央视记者出圈，数值取镜头表现与公众印象。",
+    "enBasis": "CCTV reporter who went viral for warm on-camera presence; stats reflect broadcast poise and public appeal.",
+    "source": "https://baike.baidu.com/item/%E7%8E%8B%E5%86%B0%E5%86%B0"
+  },
+  {
+    "rawId": 97700000029,
+    "id": 16733382652,
+    "qid": "MEME29",
+    "name": "张同学",
+    "enName": "Zhang Tongxue",
+    "title": "三农博主",
+    "enTitle": "farming vlogger",
+    "score": 130,
+    "fameRank": 16500,
+    "occCode": 48,
+    "birthMonth": 23839,
+    "birthDetail": 8,
+    "birthDay": 20,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      124,
+      96,
+      110,
+      null,
+      64,
+      102
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "剪辑",
+        172260,
+        132
+      ],
+      [
+        "摄影",
+        512943,
+        120
+      ],
+      [
+        "驾驶",
+        1899404,
+        96
+      ],
+      [
+        "耐力",
+        7994758,
+        110
+      ],
+      [
+        "导航",
+        22412000,
+        60
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望冬天屋里的热炕一直暖暖和和的",
+        "I hope the heated brick bed stays cozy all winter long."
+      ],
+      [
+        216,
+        "希望这一车柴能烧到开春",
+        "I hope this load of wood lasts until spring."
+      ],
+      [
+        336,
+        "想让更多人看看北方的冬天",
+        "I want more people to see a northern winter."
+      ]
+    ],
+    "basis": "东北农村流水账短视频走红，数值取农活与拍摄能力。",
+    "enBasis": "Went viral for fast-cut northeastern rural daily-life vlogs; stats reflect rural life skills and crisp editing.",
+    "source": "https://baike.baidu.com/item/%E5%BC%A0%E5%90%8C%E5%AD%A6"
+  },
+  {
+    "rawId": 97700000030,
+    "id": 16733382655,
+    "qid": "MEME30",
+    "name": "韦东奕",
+    "enName": "Wei Dongyi",
+    "title": "数学教师",
+    "enTitle": "maths teacher",
+    "score": 130,
+    "fameRank": 7200,
+    "occCode": 36,
+    "birthMonth": 23896,
+    "birthDetail": 5,
+    "birthDay": 3,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      82,
+      168,
+      96,
+      null,
+      52,
+      110
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "几何",
+        170820,
+        0
+      ],
+      [
+        "算术",
+        704516,
+        60
+      ],
+      [
+        "逻辑推理",
+        2695509,
+        84
+      ],
+      [
+        "抽象思维",
+        7844763,
+        96
+      ],
+      [
+        "工作记忆",
+        21554000,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能多找到几本有趣的数学题集来看",
+        "I hope to find a few more interesting math problem books to read."
+      ],
+      [
+        180,
+        "希望这道题今天能想通",
+        "I hope the proof comes to me today."
+      ],
+      [
+        288,
+        "想安安静静地喝一瓶水",
+        "I want to drink a bottle of water in peace."
+      ]
+    ],
+    "basis": "「韦神」，数值取公开的竞赛成绩与学术表现，外貌按公开照片估算。",
+    "enBasis": "Nicknamed 'God Wei'; stats reflect documented math competition gold medals and academic standing.",
+    "source": "https://baike.baidu.com/item/%E9%9F%A6%E4%B8%9C%E5%A5%95"
+  },
+  {
+    "rawId": 97700000031,
+    "id": 16733382654,
+    "qid": "MEME31",
+    "name": "蓝瘦香菇",
+    "enName": "Wei Yong",
+    "title": "网络红人",
+    "enTitle": "internet celebrity",
+    "score": 130,
+    "fameRank": 28000,
+    "occCode": 50,
+    "birthMonth": 23922,
+    "birthDetail": 7,
+    "birthDay": 14,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      88,
+      84,
+      74,
+      null,
+      74,
+      98
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "口音模仿",
+        147060,
+        96
+      ],
+      [
+        "情绪感知",
+        1088935,
+        110
+      ],
+      [
+        "幽默感",
+        5535109,
+        120
+      ],
+      [
+        "感染力",
+        30862000,
+        132
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望身边的人都能开开心心的",
+        "I hope everyone around me stays happy."
+      ],
+      [
+        192,
+        "想跟那个人好好说清楚",
+        "I want to explain it properly to that person."
+      ],
+      [
+        264,
+        "希望这件事快点过去",
+        "I hope this blows over soon."
+      ]
+    ],
+    "basis": "本名韦勇，「难受想哭」口音梗当事人，数值取方言口音与情绪表达。",
+    "enBasis": "Born Wei Yong, subject of the viral 'Lan Shou Xiang Gu' accent meme; stats reflect dialect meme reach.",
+    "source": "https://news.cri.cn/20161017/292988a6-7314-3e49-840f-4f21ce461383-6.html"
+  },
+  {
+    "rawId": 97700000032,
+    "id": 16733382593,
+    "qid": "MEME32",
+    "name": "乔碧萝",
+    "enName": "Qiao Biluo",
+    "title": "网络主播",
+    "enTitle": "web streamer",
+    "score": 130,
+    "fameRank": 24000,
+    "occCode": 48,
+    "birthMonth": 23948,
+    "birthDetail": 9,
+    "birthDay": 12,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      94,
+      100,
+      78,
+      null,
+      88,
+      92
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "感染力",
+        162540,
+        120
+      ],
+      [
+        "歌唱",
+        749882,
+        96
+      ],
+      [
+        "口才",
+        5936491,
+        110
+      ],
+      [
+        "抗压力",
+        24180000,
+        140
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能通过歌声交到很多喜欢自己的朋友",
+        "I hope my singing brings me lots of friends who like me."
+      ],
+      [
+        192,
+        "希望这次直播没人截图",
+        "I hope nobody screenshots this stream."
+      ],
+      [
+        264,
+        "想好好唱完一首歌",
+        "I want to finish one song properly."
+      ]
+    ],
+    "basis": "「萝莉变大妈」露脸事件当事人，数值取直播表现与舆论压力。",
+    "enBasis": "Subject of the 2019 livestream filter-glitch incident; stats reflect voice streaming and sudden media scrutiny.",
+    "source": "https://zh.wikipedia.org/wiki/%E4%B9%94%E7%A2%A7%E8%90%9D%E6%AE%BF%E4%B8%8B"
+  },
+  {
+    "rawId": 97700000033,
+    "id": 16733382592,
+    "qid": "MEME33",
+    "name": "陈一发儿",
+    "enName": "Chen Yifaer",
+    "title": "网络主播",
+    "enTitle": "web streamer",
+    "score": 130,
+    "fameRank": 19500,
+    "occCode": 54,
+    "birthMonth": 23856,
+    "birthDetail": 1,
+    "birthDay": 25,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      90,
+      112,
+      94,
+      null,
+      112,
+      96
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "歌唱",
+        230040,
+        96
+      ],
+      [
+        "口才",
+        902881,
+        120
+      ],
+      [
+        "幽默感",
+        5108950,
+        110
+      ],
+      [
+        "节奏感",
+        31564000,
+        84
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想学会弹唱更多自己喜欢的民谣",
+        "I want to learn to play and sing more folk songs I love."
+      ],
+      [
+        216,
+        "希望能安安静静唱完一场",
+        "I want one quiet night of singing."
+      ],
+      [
+        312,
+        "想回去看看那条老街",
+        "I want to revisit that old street."
+      ]
+    ],
+    "basis": "《童话镇》原唱，数值取唱功与直播表达。",
+    "enBasis": "Original singer of 'Fairy Tale Town'; stats reflect vocal delivery and livestream storytelling.",
+    "source": "https://baike.baidu.com/item/%E9%99%88%E4%B8%80%E5%8F%91%E5%84%BF"
+  },
+  {
+    "rawId": 97700000034,
+    "id": 16733382595,
+    "qid": "MEME34",
+    "name": "大司马",
+    "enName": "Da Sima",
+    "title": "游戏主播",
+    "enTitle": "game streamer",
+    "score": 130,
+    "fameRank": 12800,
+    "occCode": 14,
+    "birthMonth": 23870,
+    "birthDetail": 3,
+    "birthDay": 8,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      86,
+      110,
+      102,
+      null,
+      70,
+      116
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        138240,
+        110
+      ],
+      [
+        "谋略",
+        635874,
+        120
+      ],
+      [
+        "口才",
+        1912384,
+        132
+      ],
+      [
+        "反应速度",
+        6577301,
+        96
+      ],
+      [
+        "预判",
+        27404000,
+        140
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望周末能去网吧痛痛快快玩两把游戏",
+        "I hope I can spend the weekend playing games to my heart's content."
+      ],
+      [
+        216,
+        "希望这一把别再被翻盘",
+        "I hope this game doesn't get thrown."
+      ],
+      [
+        312,
+        "想教会长沙的小伙子们一点东西",
+        "I want to teach the lads something worth knowing."
+      ]
+    ],
+    "basis": "「金牌讲师」「芜湖起飞」，数值取游戏理解与直播梗含量。",
+    "enBasis": "Known as 'Gold Lecturer' and for 'Wuhu Take Off'; stats reflect game commentary and meme density.",
+    "source": "https://baike.baidu.com/item/%E8%8A%9C%E6%B9%96%E5%A4%A7%E5%8F%B8%E9%A9%AC"
+  },
+  {
+    "rawId": 97700000035,
+    "id": 16733382594,
+    "qid": "MEME35",
+    "name": "旭旭宝宝",
+    "enName": "Xu Xu Baobao",
+    "title": "游戏主播",
+    "enTitle": "game streamer",
+    "score": 130,
+    "fameRank": 14200,
+    "occCode": 48,
+    "birthMonth": 23866,
+    "birthDetail": 11,
+    "birthDay": 26,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      96,
+      104,
+      108,
+      null,
+      66,
+      120
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "反应速度",
+        180540,
+        96
+      ],
+      [
+        "手眼协调",
+        690383,
+        84
+      ],
+      [
+        "幽默感",
+        6030643,
+        110
+      ],
+      [
+        "抗压力",
+        27846000,
+        132
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望打游戏的时候手气永远爆棚",
+        "I hope my in-game luck stays sky-high whenever I play."
+      ],
+      [
+        216,
+        "希望这次能出个好东西",
+        "I hope something good drops this time."
+      ],
+      [
+        312,
+        "想安安静静打一天游戏",
+        "I want one quiet day of gaming."
+      ]
+    ],
+    "basis": "DNF 头部主播，数值取操作反应与直播节奏。",
+    "enBasis": "Top DNF streamer; stats reflect mechanical reflexes and high-energy stream pacing.",
+    "source": "https://baike.baidu.com/item/%E6%97%AD%E6%97%AD%E5%AE%9D%E5%AE%9D"
+  },
+  {
+    "rawId": 97700000036,
+    "id": 16733382597,
+    "qid": "MEME36",
+    "name": "谢孟伟",
+    "enName": "Xie Mengwei",
+    "title": "影视演员",
+    "enTitle": "screen actor",
+    "score": 130,
+    "fameRank": 21000,
+    "occCode": 0,
+    "birthMonth": 23870,
+    "birthDetail": 3,
+    "birthDay": 6,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      132,
+      88,
+      86,
+      null,
+      84,
+      90
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "胆量",
+        191340,
+        110
+      ],
+      [
+        "电影表演",
+        1162601,
+        96
+      ],
+      [
+        "武术",
+        6189213,
+        60
+      ],
+      [
+        "口才",
+        24206000,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望以后能演更多像小兵张嘎一样响亮的角色",
+        "I hope to play more memorable roles like Little Soldier Zhang Ga."
+      ],
+      [
+        216,
+        "希望这次直播别翻车",
+        "I hope this livestream doesn't go wrong."
+      ],
+      [
+        312,
+        "想再正经演一个角色",
+        "I want to act in a real part again."
+      ]
+    ],
+    "basis": "「嘎子」，童星出身后转直播，「潘嘎之交」当事人之一。",
+    "enBasis": "Child star known as 'Gazi' who later moved into livestreaming; stats reflect early acting and viral meme buzz.",
+    "source": "https://baike.baidu.com/item/%E8%B0%A2%E5%AD%9F%E4%BC%9F"
+  },
+  {
+    "rawId": 97700000037,
+    "id": 16733382596,
+    "qid": "MEME37",
+    "name": "潘长江",
+    "enName": "Pan Changjiang",
+    "title": "影视演员",
+    "enTitle": "screen actor",
+    "score": 130,
+    "fameRank": 6400,
+    "occCode": 0,
+    "birthMonth": 23490,
+    "birthDetail": 7,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      82,
+      116,
+      110,
+      null,
+      58,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        132660,
+        120
+      ],
+      [
+        "电影表演",
+        712105,
+        96
+      ],
+      [
+        "口才",
+        5346806,
+        132
+      ],
+      [
+        "感染力",
+        26442000,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望有一天也能站上大舞台逗大家笑",
+        "I hope to stand on a big stage and make audiences laugh someday."
+      ],
+      [
+        360,
+        "希望这场直播能结束得体面",
+        "I hope this stream ends decently."
+      ],
+      [
+        620,
+        "想回剧场再演一次小品",
+        "I want to do one more stage sketch."
+      ]
+    ],
+    "basis": "「潘嘎之交」当事人，事件后成为网络玩梗对象。",
+    "enBasis": "Veteran comedy actor who became a viral meme subject after livestreaming controversies; stats reflect stage comedy craft.",
+    "source": "https://baike.baidu.com/item/%E6%BD%98%E9%95%BF%E6%B1%9F"
+  },
+  {
+    "rawId": 97700000038,
+    "id": 16733382599,
+    "qid": "MEME38",
+    "name": "王自如",
+    "enName": "Wang Ziru",
+    "title": "科技测评人",
+    "enTitle": "tech reviewer",
+    "score": 130,
+    "fameRank": 18500,
+    "occCode": 23,
+    "birthMonth": 23861,
+    "birthDetail": 6,
+    "birthDay": 30,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      88,
+      126,
+      100,
+      null,
+      92,
+      96
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "测量",
+        161280,
+        96
+      ],
+      [
+        "口才",
+        860381,
+        120
+      ],
+      [
+        "说服力",
+        6204079,
+        132
+      ],
+      [
+        "写作",
+        27976000,
+        110
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想拆开手边的新鲜电子产品看看里面怎么工作",
+        "I want to open up new gadgets and see how they work inside."
+      ],
+      [
+        216,
+        "希望这次评测能被认真看完",
+        "I hope people watch this review to the end."
+      ],
+      [
+        312,
+        "想做一台自己满意的产品",
+        "I want to ship a product I'm happy with."
+      ]
+    ],
+    "basis": "与罗永浩的辩论成为名场面，「OK」被反复玩梗。",
+    "enBasis": "Tech reviewer remembered for his famous debate with Luo Yonghao and the 'OK' meme; stats reflect product analysis.",
+    "source": "https://baike.baidu.com/item/%E7%8E%8B%E8%87%AA%E5%A6%82"
+  },
+  {
+    "rawId": 97700000039,
+    "id": 16733382598,
+    "qid": "MEME39",
+    "name": "凤姐",
+    "enName": "Luo Yufeng",
+    "title": "网络红人",
+    "enTitle": "internet celebrity",
+    "score": 130,
+    "fameRank": 15800,
+    "occCode": 50,
+    "birthMonth": 23827,
+    "birthDetail": 8,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      80,
+      104,
+      84,
+      null,
+      60,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "抗压力",
+        228600,
+        140
+      ],
+      [
+        "胆量",
+        1111601,
+        96
+      ],
+      [
+        "口才",
+        5257610,
+        120
+      ],
+      [
+        "写作",
+        33202000,
+        150
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想走出小镇，去外面的大城市闯一闯",
+        "I want to leave my small town and make my way in a big city."
+      ],
+      [
+        216,
+        "希望有人愿意听完我的说法",
+        "I hope someone hears my side out."
+      ],
+      [
+        312,
+        "想过上普通人的日子",
+        "I want an ordinary life."
+      ]
+    ],
+    "basis": "本名罗玉凤，初代网络红人，数值取舆论承受与自我表达。",
+    "enBasis": "Born Luo Yufeng, early Chinese internet celebrity; stats reflect publicity resilience and self-expression.",
+    "source": "https://baike.baidu.com/item/%E7%BD%97%E7%8E%89%E5%87%A4"
+  },
+  {
+    "rawId": 97700000040,
+    "id": 16733382601,
+    "qid": "MEME40",
+    "name": "芙蓉姐姐",
+    "enName": "Furong Jiejie",
+    "title": "网络红人",
+    "enTitle": "internet celebrity",
+    "score": 130,
+    "fameRank": 17200,
+    "occCode": 19,
+    "birthMonth": 23732,
+    "birthDetail": 9,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      86,
+      100,
+      96,
+      null,
+      72,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "抗压力",
+        182520,
+        132
+      ],
+      [
+        "感染力",
+        941603,
+        110
+      ],
+      [
+        "舞蹈",
+        4534132,
+        96
+      ],
+      [
+        "写作",
+        29458000,
+        140
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能成为校园里最耀眼的那个人",
+        "I hope to become the brightest star on campus."
+      ],
+      [
+        216,
+        "想再跳一次那年那支舞",
+        "I want to dance that same dance once more."
+      ],
+      [
+        336,
+        "希望大家记得我认真的样子",
+        "I hope people remember how hard I tried."
+      ]
+    ],
+    "basis": "初代网红之一，以论坛照片与「S 形」姿势出圈。",
+    "enBasis": "First-generation BBS celebrity famous for her iconic S-pose photos; stats reflect early web fame and resilience.",
+    "source": "https://baike.baidu.com/item/%E8%8A%99%E8%93%89%E5%A7%90%E5%A7%90"
+  },
+  {
+    "rawId": 97700000041,
+    "id": 16733382600,
+    "qid": "MEME41",
+    "name": "犀利哥",
+    "enName": "Xili Ge",
+    "title": "网络红人",
+    "enTitle": "internet celebrity",
+    "score": 130,
+    "fameRank": 18800,
+    "occCode": 50,
+    "birthMonth": 23721,
+    "birthDetail": 10,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      78,
+      92,
+      66,
+      null,
+      126,
+      88
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "耐力",
+        225180,
+        110
+      ],
+      [
+        "方向感",
+        2418603,
+        96
+      ],
+      [
+        "视觉搜索",
+        20462000,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望家里人平平安安、日子顺顺当当",
+        "I hope my family stays safe and life goes smoothly."
+      ],
+      [
+        240,
+        "想有个能安稳睡觉的地方",
+        "I want a place where I can sleep safely."
+      ],
+      [
+        360,
+        "希望没人再追着我拍照",
+        "I hope people stop photographing me."
+      ]
+    ],
+    "basis": "街头照片走红后被大量二次创作，「乞丐混搭」成为当年的流行词。",
+    "enBasis": "Rose to fame from candid street photos dubbed 'stylish hobo chic'; stats reflect viral visual presence.",
+    "source": "https://baike.baidu.com/item/%E7%8A%80%E5%88%A9%E5%93%A5"
+  },
+  {
+    "rawId": 97700000042,
+    "id": 16733382603,
+    "qid": "MEME42",
+    "name": "贾君鹏",
+    "enName": "Jia Junpeng",
+    "title": "网络事件当事人",
+    "enTitle": "viral meme figure",
+    "score": 130,
+    "fameRank": 13600,
+    "occCode": 50,
+    "birthMonth": 23978,
+    "birthDetail": 3,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      76,
+      86,
+      82,
+      null,
+      58,
+      98
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "情景记忆",
+        145980,
+        132
+      ],
+      [
+        "幽默感",
+        32396000,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在放学后先玩一会儿再回家吃饭",
+        "I want to play a little longer after school before heading home for dinner."
+      ],
+      [
+        180,
+        "想回家吃饭",
+        "I want to go home for dinner."
+      ],
+      [
+        228,
+        "希望我妈别再喊了",
+        "I hope my mum stops calling for me."
+      ]
+    ],
+    "basis": "「贾君鹏你妈妈喊你回家吃饭」，中文互联网最著名的空帖之一。",
+    "enBasis": "Subject of 'Jia Junpeng, your mom is calling you home for dinner', one of Chinese internet's most famous empty forum posts.",
+    "source": "https://www.chinanews.com.cn/it/news/2009/07-27/1792521.shtml"
+  },
+  {
+    "rawId": 97700000043,
+    "id": 16733382602,
+    "qid": "MEME43",
+    "name": "黄鹤",
+    "enName": "Huang He",
+    "title": "皮革厂老板",
+    "enTitle": "tannery owner",
+    "score": 130,
+    "fameRank": 14900,
+    "occCode": 11,
+    "birthMonth": 23704,
+    "birthDetail": 5,
+    "birthDay": 20,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      70,
+      96,
+      58,
+      null,
+      64,
+      88
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "口才",
+        144000,
+        96
+      ],
+      [
+        "交易",
+        1152212,
+        120
+      ],
+      [
+        "驾驶",
+        4172392,
+        110
+      ],
+      [
+        "协商",
+        19708000,
+        132
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想长大后自己办个红红火火的工厂",
+        "I want to run a thriving factory of my own when I grow up."
+      ],
+      [
+        264,
+        "希望债主们别堵在门口",
+        "I hope the creditors stop waiting at my door."
+      ],
+      [
+        420,
+        "想换个地方重新做点小生意",
+        "I want to start a small business somewhere else."
+      ]
+    ],
+    "basis": "「江南皮革厂倒闭了」街头广告歌的主人公，几乎成了中文互联网的城市声音。",
+    "enBasis": "Protagonist of the ubiquitous 'Jiangnan Leather Factory went bankrupt' street-speaker jingle across Chinese cities.",
+    "source": "https://news.cri.cn/20180810/3577893f-265c-5664-f7ee-43a5ef795a98.html"
+  },
+  {
+    "rawId": 97700000044,
+    "id": 16733382605,
+    "qid": "MEME44",
+    "name": "面筋哥",
+    "enName": "Cheng Shulin",
+    "title": "街头歌手",
+    "enTitle": "street singer",
+    "score": 130,
+    "fameRank": 16200,
+    "occCode": 54,
+    "birthMonth": 23678,
+    "birthDetail": 3,
+    "birthDay": 10,
+    "deathMonth": 24302,
+    "deathDetail": 3,
+    "female": 0,
+    "stats": [
+      84,
+      88,
+      94,
+      null,
+      54,
+      100
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "感染力",
+        164520,
+        120
+      ],
+      [
+        "歌唱",
+        2053000,
+        110
+      ],
+      [
+        "幽默感",
+        26858000,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想抱着吉他走南闯北唱自己的歌",
+        "I want to travel around singing my own songs with a guitar."
+      ],
+      [
+        264,
+        "想再烤一次面筋给大家吃",
+        "I want to grill skewers for everyone again."
+      ],
+      [
+        456,
+        "希望身体还能撑住",
+        "I hope my health holds up."
+      ]
+    ],
+    "basis": "本名程书林，《烤面筋》走红街头的歌手，2025 年病逝。",
+    "enBasis": "Born Cheng Shulin, street singer who went viral with 'Grilled Gluten'; passed away from illness in 2025.",
+    "source": "https://finance.sina.com.cn/jjxw/2025-03-29/doc-ineriaar0415874.shtml"
+  },
+  {
+    "rawId": 97700000045,
+    "id": 16733382604,
+    "qid": "MEME45",
+    "name": "王思聪",
+    "enName": "Wang Sicong",
+    "title": "投资人",
+    "enTitle": "investor",
+    "score": 130,
+    "fameRank": 5800,
+    "occCode": 11,
+    "birthMonth": 23856,
+    "birthDetail": 1,
+    "birthDay": 3,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      86,
+      124,
+      116,
+      null,
+      92,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "口才",
+        213480,
+        96
+      ],
+      [
+        "交易",
+        814104,
+        120
+      ],
+      [
+        "好胜心",
+        6213990,
+        84
+      ],
+      [
+        "幽默感",
+        19890000,
+        132
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想买齐所有最新出的游戏机和漫画",
+        "I want to collect every new game console and comic book."
+      ],
+      [
+        216,
+        "希望这次评论区别又翻车",
+        "I hope the comments don't blow up again."
+      ],
+      [
+        300,
+        "想安安静静吃一顿路边烧烤",
+        "I want a quiet meal at a street stall."
+      ]
+    ],
+    "basis": "「国民老公」，以犀利评论与被玩梗闻名，数值取公众影响力与商业经历。",
+    "enBasis": "Known for blunt online commentary and esports investments; stats reflect public visibility and venture experience.",
+    "source": "https://baike.baidu.com/item/%E7%8E%8B%E6%80%9D%E8%81%AA"
+  },
+  {
+    "rawId": 97700000046,
+    "id": 16733382607,
+    "qid": "MEME46",
+    "name": "大张伟",
+    "enName": "Da Zhangwei",
+    "title": "歌手",
+    "enTitle": "singer",
+    "score": 130,
+    "fameRank": 4800,
+    "occCode": 54,
+    "birthMonth": 23803,
+    "birthDetail": 8,
+    "birthDay": 31,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      92,
+      118,
+      122,
+      null,
+      86,
+      106
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        229140,
+        110
+      ],
+      [
+        "歌唱",
+        715749,
+        96
+      ],
+      [
+        "作曲",
+        2087613,
+        120
+      ],
+      [
+        "口才",
+        6824793,
+        132
+      ],
+      [
+        "感染力",
+        22776000,
+        84
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想组一支自己的乐队，把热闹的歌写给所有人听",
+        "I want to form my own band and write lively songs for everyone."
+      ],
+      [
+        180,
+        "想把一首歌唱得让人开心",
+        "I want to sing a song that makes people happy."
+      ],
+      [
+        300,
+        "希望今天少说两句废话",
+        "I hope I talk less nonsense today."
+      ]
+    ],
+    "basis": "以段子手与综艺感闻名，数值取音乐产出与综艺表达。",
+    "enBasis": "Singer and variety-show quipster known for fast-paced humor and catchy pop tracks.",
+    "source": "https://baike.baidu.com/item/%E5%A4%A7%E5%BC%A0%E4%BC%9F"
+  },
+  {
+    "rawId": 97700000047,
+    "id": 16733382606,
+    "qid": "MEME47",
+    "name": "撒贝宁",
+    "enName": "Sa Beining",
+    "title": "主持人",
+    "enTitle": "host",
+    "score": 130,
+    "fameRank": 2700,
+    "occCode": 31,
+    "birthMonth": 23714,
+    "birthDetail": 3,
+    "birthDay": 23,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      90,
+      142,
+      124,
+      null,
+      96,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "幽默感",
+        183960,
+        132
+      ],
+      [
+        "口才",
+        712005,
+        96
+      ],
+      [
+        "词汇量",
+        2533259,
+        110
+      ],
+      [
+        "教学",
+        7529772,
+        84
+      ],
+      [
+        "工作记忆",
+        32110000,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望每次演讲比赛都能拿第一名",
+        "I hope I win first place in every speech contest."
+      ],
+      [
+        240,
+        "希望这期节目别踩到线",
+        "I hope this episode stays within the lines."
+      ],
+      [
+        384,
+        "想给孩子讲一次睡前故事",
+        "I want to read my kid a bedtime story."
+      ]
+    ],
+    "basis": "「芳心纵火犯」「北大还行」，数值取主持功力与临场反应。",
+    "enBasis": "TV host famous for quick wit and memes like 'Peking University was just okay'; stats reflect eloquence and composure.",
+    "source": "https://baike.baidu.com/item/%E6%92%92%E8%B4%9D%E5%AE%81"
+  },
+  {
+    "rawId": 97700000048,
+    "id": 16733382609,
+    "qid": "MEME48",
+    "name": "张学友",
+    "enName": "Jacky Cheung",
+    "title": "歌手",
+    "enTitle": "singer",
+    "score": 130,
+    "fameRank": 890,
+    "occCode": 54,
+    "birthMonth": 23538,
+    "birthDetail": 7,
+    "birthDay": 10,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      96,
+      120,
+      124,
+      null,
+      88,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "歌唱",
+        178560,
+        60
+      ],
+      [
+        "感染力",
+        726981,
+        110
+      ],
+      [
+        "电影表演",
+        1797727,
+        96
+      ],
+      [
+        "音高辨识",
+        7837263,
+        48
+      ],
+      [
+        "节奏感",
+        19162000,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能学会唱收音机里放的每一首好听的歌",
+        "I want to learn every great song that plays on the radio."
+      ],
+      [
+        240,
+        "想再唱一场不留遗憾的演唱会",
+        "I want one concert with no regrets."
+      ],
+      [
+        540,
+        "希望嗓子明天还这么听话",
+        "I hope my voice behaves tomorrow."
+      ]
+    ],
+    "basis": "「食屎啦你」表情包长红，唱功本身稳居一线。",
+    "enBasis": "Cantopop 'God of Songs' whose classic film reaction meme stayed viral for decades alongside top-tier vocals.",
+    "source": "https://baike.baidu.com/item/%E5%BC%A0%E5%AD%A6%E5%8F%8B"
+  },
+  {
+    "rawId": 97700000049,
+    "id": 16733382608,
+    "qid": "MEME49",
+    "name": "薇娅",
+    "enName": "Viya",
+    "title": "带货主播",
+    "enTitle": "livestream seller",
+    "score": 130,
+    "fameRank": 7600,
+    "occCode": 11,
+    "birthMonth": 23828,
+    "birthDetail": 9,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      88,
+      116,
+      96,
+      null,
+      108,
+      92
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "交易",
+        187020,
+        110
+      ],
+      [
+        "口才",
+        1200378,
+        120
+      ],
+      [
+        "说服力",
+        5768010,
+        132
+      ],
+      [
+        "感染力",
+        19136000,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想开一家生意很好的服装小店",
+        "I want to open a busy little clothing boutique."
+      ],
+      [
+        216,
+        "希望今晚的品都能卖出去",
+        "I hope everything sells tonight."
+      ],
+      [
+        336,
+        "想有一天不用看数据",
+        "I want one day without looking at numbers."
+      ]
+    ],
+    "basis": "「直播一姐」，数值取直播成绩与后续风波中的公众评价。",
+    "enBasis": "Former top e-commerce livestreamer; stats reflect peak sales volume and public visibility.",
+    "source": "https://baike.baidu.com/item/%E8%96%87%E5%A8%85"
+  },
+  {
+    "rawId": 97700000050,
+    "id": 16733382611,
+    "qid": "MEME50",
+    "name": "康辉",
+    "enName": "Kang Hui",
+    "title": "主持人",
+    "enTitle": "host",
+    "score": 130,
+    "fameRank": 5200,
+    "occCode": 31,
+    "birthMonth": 23664,
+    "birthDetail": 1,
+    "birthDay": 9,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      86,
+      138,
+      118,
+      null,
+      102,
+      100
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "工作记忆",
+        220860,
+        120
+      ],
+      [
+        "口才",
+        786715,
+        96
+      ],
+      [
+        "词汇量",
+        3681814,
+        110
+      ],
+      [
+        "自律",
+        27456000,
+        132
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能把每天朗读的课文念得字正腔圆",
+        "I want to read every textbook passage aloud with crisp pronunciation."
+      ],
+      [
+        240,
+        "希望今晚的稿子不出错",
+        "I hope tonight's script has no mistakes."
+      ],
+      [
+        420,
+        "想有一段没人打扰的安静时间",
+        "I want a quiet hour nobody interrupts."
+      ]
+    ],
+    "basis": "长期新闻主播，数值取播音功底与稳定性。",
+    "enBasis": "Longtime national news anchor known for crisp diction and viral cheek-puffing memes; stats reflect broadcast precision.",
+    "source": "https://baike.baidu.com/item/%E5%BA%B7%E8%BE%89"
+  }
+]

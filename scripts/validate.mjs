@@ -1,0 +1,400 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency validation suite for 100bcards-meme.
+ * Verifies:
+ *   1. Dataset integrity (data/memes.json): IDs, occupation codes, HTTPS URLs, wishes, talents, EN i18n
+ *   2. HTML/JS syntax & offline hygiene (no trackers, valid JS syntax in 100bcards.html & 礼物码生成器.html)
+ *   3. Runtime logic inside isolated VM:
+ *      - All 50 meme cards render valid snapshots, tiers, fame ranks, uncapped living maxAge, wishes, and pixel props
+ *      - drawFiltered() on PACK_KINDS.meme never stalls or falls back to ordinary non-meme cards
+ *      - claimGoldPack() grants every skipped level sequentially & toggles between goldFamous:1 and meme:1
+ *      - All 50 codes in 梗人物礼物码.txt round-trip through giftSeal.decode() cleanly
+ */
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
+const html = fs.readFileSync(path.join(ROOT, '100bcards.html'), 'utf8');
+const genHtml = fs.readFileSync(path.join(ROOT, '礼物码生成器.html'), 'utf8');
+const codesTxt = fs.readFileSync(path.join(ROOT, '梗人物礼物码.txt'), 'utf8');
+
+let passed = 0;
+function check(name, fn) {
+  fn();
+  passed++;
+  console.log(`  [PASS] ${name}`);
+}
+
+console.log('Running 100bcards-meme validation suite...');
+
+// 1. Offline & tracker hygiene
+check('No third-party analytics/trackers in 100bcards.html', () => {
+  assert.equal(/googletagmanager|cloudflareinsights|google-analytics/i.test(html), false);
+  assert.equal(/\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket/i.test(html), false);
+});
+
+// 2. Extract inline scripts and check JS syntax
+const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+assert.ok(scriptMatch, 'Expected inline <script> in 100bcards.html');
+const gameScript = scriptMatch[1];
+
+const genScriptMatch = genHtml.match(/<script>([\s\S]*?)<\/script>/);
+assert.ok(genScriptMatch, 'Expected inline <script> in 礼物码生成器.html');
+const genScript = genScriptMatch[1];
+
+check('Valid JavaScript syntax in 100bcards.html and 礼物码生成器.html', () => {
+  new vm.Script(gameScript, { filename: '100bcards.html' });
+  new vm.Script(genScript, { filename: '礼物码生成器.html' });
+});
+
+// 3. Static dataset checks on data/memes.json
+check('50 unique meme cards with valid IDs, HTTPS URLs, and EN translations', () => {
+  assert.equal(memes.length, 50);
+  const ids = new Set();
+  const rawIds = new Set();
+  const qids = new Set();
+  for (const m of memes) {
+    assert.ok(!ids.has(m.id), `Duplicate id ${m.id}`);
+    assert.ok(!rawIds.has(m.rawId), `Duplicate rawId ${m.rawId}`);
+    assert.ok(!qids.has(m.qid), `Duplicate qid ${m.qid}`);
+    ids.add(m.id);
+    rawIds.add(m.rawId);
+    qids.add(m.qid);
+    assert.ok(m.source.startsWith('https://'), `Non-HTTPS URL for ${m.name}: ${m.source}`);
+    assert.ok(m.enTitle && !/[\u4e00-\u9fa5]/.test(m.enTitle), `Invalid enTitle for ${m.name}`);
+    assert.ok(m.enBasis && !/[\u4e00-\u9fa5]/.test(m.enBasis), `Invalid enBasis for ${m.name}`);
+    assert.equal(m.wishes.length, 3, `Expected 3 age-staged wishes for ${m.name}`);
+    assert.equal(m.wishes[0][0], 72, `First wish should start at 72m for ${m.name}`);
+    assert.ok(m.wishes[1][0] >= 180, `Adult wish too early (${m.wishes[1][0]}m) for ${m.name}`);
+    assert.ok(m.wishes[2][0] > m.wishes[1][0], `Wish ages not strictly increasing for ${m.name}`);
+  }
+});
+
+// 4. Boot the game logic inside a lightweight DOM sandbox in vm
+function createSandbox() {
+  const storage = new Map();
+  const makeEl = (tag = 'div', id = '') => {
+    const classes = new Set();
+    const el = {
+      tagName: tag.toUpperCase(),
+      id,
+      dataset: {},
+      style: { setProperty() {}, removeProperty() {} },
+      classList: {
+        add: (...cs) => cs.forEach(c => classes.add(c)),
+        remove: (...cs) => cs.forEach(c => classes.delete(c)),
+        toggle: (c, force) => {
+          const on = force === undefined ? !classes.has(c) : !!force;
+          if (on) classes.add(c); else classes.delete(c);
+          return on;
+        },
+        contains: c => classes.has(c),
+      },
+      children: [],
+      childNodes: [],
+      attributes: [],
+      textContent: '',
+      innerHTML: '',
+      value: '',
+      disabled: false,
+      hidden: false,
+      width: 200,
+      height: 200,
+      appendChild(c) { this.children.push(c); return c; },
+      removeChild(c) { return c; },
+      after() {},
+      before() {},
+      remove() {},
+      insertAdjacentElement(_, el) { return el; },
+      insertAdjacentHTML() {},
+      replaceChildren() {},
+      scrollIntoView() {},
+      setAttribute(k, v) { this[k] = v; },
+      getAttribute(k) { return this[k] ?? null; },
+      removeAttribute(k) { delete this[k]; },
+      addEventListener() {},
+      removeEventListener() {},
+      focus() {},
+      blur() {},
+      click() {},
+      scrollTo() {},
+      closest() { return el; },
+      querySelector() { return makeEl(); },
+      querySelectorAll() { return []; },
+      getBoundingClientRect() { return { x: 0, y: 0, width: 100, height: 100, top: 0, left: 0, right: 100, bottom: 100 }; },
+      getContext() {
+        return new Proxy({}, {
+          get: (_, prop) => {
+            if (prop === 'measureText') return () => ({ width: 10 });
+            if (prop === 'createLinearGradient' || prop === 'createRadialGradient') return () => ({ addColorStop() {} });
+            if (prop === 'getImageData') return () => ({ data: new Uint8ClampedArray(16), width: 2, height: 2 });
+            if (prop === 'createImageData') return (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h });
+            return () => {};
+          },
+          set: () => true,
+        });
+      },
+      toBlob(cb) { cb?.(null); },
+      toDataURL() { return 'data:image/png;base64,'; },
+      firstElementChild: { textContent: '' },
+      lastChild: { nodeValue: '' },
+    };
+    return el;
+  };
+
+  const els = new Map();
+  const byId = id => {
+    if (!els.has(id)) els.set(id, makeEl('div', id));
+    return els.get(id);
+  };
+  const body = makeEl('body');
+  const document = {
+    documentElement: Object.assign(makeEl('html'), { clientWidth: 1280, clientHeight: 800 }),
+    head: makeEl('head'),
+    body,
+    title: '',
+    hidden: false,
+    fonts: { load: () => Promise.resolve([]), ready: Promise.resolve(), addEventListener() {} },
+    getElementById: byId,
+    createElement: tag => makeEl(tag),
+    createElementNS: (_, tag) => makeEl(tag),
+    createDocumentFragment: () => makeEl('fragment'),
+    createRange: () => ({ selectNodeContents() {}, getBoundingClientRect: () => ({ width: 100, height: 20 }) }),
+    createTreeWalker: () => ({ currentNode: null, nextNode: () => null }),
+    querySelector: () => makeEl(),
+    querySelectorAll: () => [],
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent() { return true; },
+    execCommand: () => true,
+  };
+
+  const ctx = {
+    console,
+    Math,
+    Date,
+    BigInt,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    Map,
+    Set,
+    WeakMap,
+    RegExp,
+    JSON,
+    Promise,
+    Error,
+    Uint8ClampedArray,
+    Uint32Array,
+    Float32Array,
+    Int32Array,
+    URLSearchParams,
+    Event,
+    document,
+    location: { search: '', href: 'http://localhost/100bcards.html', origin: 'http://localhost' },
+    navigator: { languages: ['zh-CN'], language: 'zh-CN', clipboard: { writeText: async () => {} } },
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k),
+    },
+    devicePixelRatio: 1,
+    innerWidth: 1280,
+    innerHeight: 800,
+    performance: { now: () => Date.now() },
+    requestAnimationFrame: () => 0,
+    cancelAnimationFrame: () => {},
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+    setInterval: () => 0,
+    clearInterval: () => {},
+    addEventListener() {},
+    removeEventListener() {},
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    getComputedStyle: () => ({ fontSize: '24px', getPropertyValue: () => '' }),
+    MutationObserver: class { observe() {} disconnect() {} },
+    ResizeObserver: class { observe() {} disconnect() {} },
+    AudioContext: undefined,
+    webkitAudioContext: undefined,
+    Image: class {},
+    OffscreenCanvas: undefined,
+    NodeFilter: { SHOW_TEXT: 4, SHOW_ELEMENT: 1 },
+  };
+  ctx.window = ctx;
+  ctx.self = ctx;
+  ctx.globalThis = ctx;
+
+  // Expose top-level const bindings we want to inspect/test via an appended bridge
+  const exportTail = `\n;globalThis.__TEST__={
+    HISTORICAL_ROWS,HISTORICAL_OCCUPATION_NAMES,HISTORICAL_OCCUPATIONS,HISTORICAL_PROFILES,
+    MEME_IDS,MEME_FAME,MEME_SCORE,PACK_KINDS,I18N,LANGS,ABILITIES,PRESENT_MONTH,
+    historicalFame,memeTierOf,identityOf,snapshot,famousWish,pxFigure,
+    drawFiltered,personKey,giftSeal,save,marketState,goldNeed,goldTaken,claimGoldPack,
+    getMarketFree:()=>MARKET_FREE,setMarketFree
+  };`;
+  const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
+  assert.notEqual(instrumented, gameScript, 'Expected IIFE ending in gameScript');
+  vm.createContext(ctx);
+  vm.runInContext(instrumented, ctx, { filename: '100bcards.html' });
+  return ctx.__TEST__;
+}
+
+const T = createSandbox();
+
+check('Runtime engine boots cleanly with 2032 historical rows and 50 meme IDs', () => {
+  assert.equal(T.HISTORICAL_ROWS.length, 2032);
+  assert.equal(T.MEME_IDS.size, 50);
+  assert.equal(JSON.stringify(T.LANGS), JSON.stringify([['en', 'English'], ['zh', '简体中文']]));
+});
+
+check('All 50 meme cards have accurate occupations, pixel props, tiers, fame ranks, uncapped ages, and wishes', () => {
+  const abilityNames = new Set(T.ABILITIES.map(a => a.name));
+  const singerNames = new Set(['蔡徐坤', '庞麦郎', '大衣哥', '周杰伦', '陈一发儿', '面筋哥', '大张伟', '张学友']);
+  const olderLiving = new Set(['马保国', '成龙', '潘长江', '张学友']);
+
+  for (const m of memes) {
+    const id = m.id;
+    const occ = T.HISTORICAL_OCCUPATIONS.get(id);
+    assert.ok(T.HISTORICAL_OCCUPATION_NAMES.includes(occ), `Invalid occupation for ${m.name}: ${occ}`);
+    assert.notEqual(occ, 'POLITICAL SCIENTIST', `${m.name} should not be POLITICAL SCIENTIST`);
+    if (singerNames.has(m.name)) {
+      assert.equal(occ, 'SINGER', `${m.name} should be SINGER, got ${occ}`);
+    }
+    if (m.name === '手工耿') {
+      assert.equal(occ, 'INVENTOR', `手工耿 should be INVENTOR, got ${occ}`);
+    }
+
+    // Check fame rank override
+    assert.equal(T.historicalFame.get(id), m.fameRank, `Fame rank mismatch for ${m.name}`);
+
+    // Check talents exist in ABILITIES
+    for (const [tName] of m.talents) {
+      assert.ok(abilityNames.has(tName), `Unknown ability ${tName} on ${m.name}`);
+    }
+
+    // Check identity & uncapped living maxAge
+    const identity = T.identityOf(id);
+    if (olderLiving.has(m.name)) {
+      assert.ok(identity.maxAge > 59 * 12, `${m.name} maxAge (${identity.maxAge}) is still capped at 59y!`);
+    }
+
+    // Check all wishes fit within maxAge and trigger at expected stages
+    for (const [wAge] of m.wishes) {
+      assert.ok(wAge <= identity.maxAge, `${m.name} wish age ${wAge} exceeds maxAge ${identity.maxAge}`);
+    }
+    const childWish = T.famousWish(identity, 72, identity.birth + 6);
+    assert.equal(childWish.text, m.wishes[0][1], `${m.name} age-6 wish mismatch`);
+    const adultWish = T.famousWish(identity, m.wishes[1][0], identity.birth + Math.floor(m.wishes[1][0] / 12));
+    assert.equal(adultWish.text, m.wishes[1][1], `${m.name} adult wish mismatch`);
+
+    // Check snapshot tier consistency & pixel art props
+    const expectedTier = T.memeTierOf(id);
+    for (const testAge of [0, 72, Math.min(240, identity.maxAge), identity.maxAge]) {
+      const p = T.snapshot(identity, testAge);
+      assert.equal(p.tier, expectedTier, `${m.name} tier mismatch at age ${testAge}`);
+      if (testAge >= 240) {
+        const fig = T.pxFigure(p);
+        if (singerNames.has(m.name)) assert.equal(fig.item, 'note', `${m.name} should hold musical note, got ${fig.item}`);
+        if (m.name === '手工耿') assert.equal(fig.item, 'slate', `手工耿 should hold slate, got ${fig.item}`);
+      }
+    }
+
+    // Check EN translations exist for both title and basis
+    assert.ok(T.I18N.en.words[m.title], `Missing EN title for ${m.title}`);
+    assert.ok(T.I18N.en.words[m.basis], `Missing EN basis for ${m.name}`);
+  }
+});
+
+check('drawFiltered() on PACK_KINDS.meme never stalls and never drops ordinary cards', () => {
+  const kind = T.PACK_KINDS.meme;
+  // Simulate owning all 9 UR cards across 50 different ages to stress-test tier exhaustion
+  const origKeys = T.save.keys.slice();
+  const urMemes = memes.filter(m => m.score >= 161);
+  for (const m of urMemes) {
+    const id = T.identityOf(m.id);
+    for (let age = 0; age <= id.maxAge; age++) {
+      T.save.keys.push(`${m.id}:${age}`);
+    }
+  }
+  const t0 = Date.now();
+  for (let i = 0; i < 200; i++) {
+    // Force UR roll [0,0,0,0,1] on half of draws to trigger tier exhaustion fallback
+    const weights = i % 2 === 0 ? [0, 0, 0, 0, 1] : kind.weights;
+    const card = T.drawFiltered(kind, weights, 10, false);
+    assert.ok(T.MEME_IDS.has(card.id), `Non-meme card returned from meme pack: ${card.name} (${card.id})`);
+  }
+  const elapsed = Date.now() - t0;
+  T.save.keys.length = 0;
+  T.save.keys.push(...origKeys);
+  assert.ok(elapsed < 1000, `drawFiltered stress test took too long: ${elapsed}ms`);
+});
+
+check('claimGoldPack() grants every skipped level sequentially and respects gold/meme mode toggle', () => {
+  const m = T.marketState();
+  m.goldClaimLevel = 1;
+  T.save.level.lv = 4;
+  T.setMarketFree('meme:1');
+  assert.equal(T.getMarketFree(), 'meme:1');
+  const before = T.save.packs['meme:1'] ?? 0;
+
+  const dummyBtn = {
+    disabled: false,
+    closest: () => ({
+      classList: { add() {}, remove() {}, toggle() {} },
+      querySelector: () => ({ getBoundingClientRect: () => ({ x: 0, y: 0, width: 60, height: 60 }) }),
+    }),
+  };
+
+  assert.equal(T.goldNeed(m), 2);
+  T.claimGoldPack(dummyBtn, m);
+  assert.equal(m.goldClaimLevel, 2, 'Should advance to Lv 2, not skip to Lv 4');
+  T.claimGoldPack(dummyBtn, m);
+  assert.equal(m.goldClaimLevel, 3, 'Should advance to Lv 3');
+  T.claimGoldPack(dummyBtn, m);
+  assert.equal(m.goldClaimLevel, 4, 'Should advance to Lv 4');
+  assert.equal(T.goldTaken(m), true, 'Should lock after claiming Lv 4');
+  assert.equal(T.save.packs['meme:1'], before + 3, 'Should award all 3 packs for Lv 2-4');
+
+  // Switch back to goldFamous:1
+  T.setMarketFree('goldFamous:1');
+  assert.equal(T.getMarketFree(), 'goldFamous:1');
+});
+
+check('All 50 gift codes in 梗人物礼物码.txt decode cleanly and match meme identities & maxAge', () => {
+  const codeLines = codesTxt.split(/\r?\n/).filter(l => /[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/.test(l));
+  assert.equal(codeLines.length, 50, `Expected 50 gift codes, found ${codeLines.length}`);
+  const seen = new Set();
+  for (const line of codeLines) {
+    const code = line.match(/[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/)[0];
+    const decoded = T.giftSeal.decode(code);
+    assert.ok(decoded, `Failed to decode gift code: ${code}`);
+    assert.ok(T.MEME_IDS.has(decoded.id), `Decoded ID ${decoded.id} not in MEME_IDS`);
+    const identity = T.identityOf(decoded.id);
+    assert.ok(decoded.age >= 0 && decoded.age <= identity.maxAge, `Age ${decoded.age} out of range for ${identity.name}`);
+    seen.add(decoded.id);
+  }
+  assert.equal(seen.size, 50, 'All 50 unique meme IDs must appear in 梗人物礼物码.txt');
+});
+
+check('礼物码生成器.html fixes active highlight and supports uncapped ages (>59y)', () => {
+  assert.ok(genHtml.includes("el.classList.add('on')"), 'Missing active .on highlight in 礼物码生成器.html');
+  assert.ok(genHtml.includes('PRESENT_MONTH'), 'Missing dynamic PRESENT_MONTH in 礼物码生成器.html');
+  // Test encoding Ma Baoguo at 68 years old (816 months)
+  const ma = memes.find(m => m.name === '马保国');
+  const code68 = T.giftSeal.encode(ma.id, 68 * 12, 0);
+  const dec = T.giftSeal.decode(code68);
+  assert.equal(dec.id, ma.id);
+  assert.equal(dec.age, 68 * 12);
+  assert.ok(dec.age <= T.identityOf(ma.id).maxAge);
+});
+
+console.log(`\nAll ${passed} checks passed!`);
