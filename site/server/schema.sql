@@ -46,3 +46,4 @@ CREATE TABLE IF NOT EXISTS bcards.rate (
 
 CREATE INDEX IF NOT EXISTS bcards_sessions_user_id ON bcards.sessions(user_id);
 CREATE INDEX IF NOT EXISTS bcards_rate_user_id ON bcards.rate(user_id);
+CREATE INDEX IF NOT EXISTS bcards_rate_reset_at ON bcards.rate(reset_at);

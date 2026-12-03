@@ -11,6 +11,7 @@ const AUTH = '100b-auth-v1';
 const BASE = '100b-sync-base-v1';
 const RESTORED = '100b-cloud-restored-v1';
 const SAVED_AT = '100b-cloud-local-updated-v1';
+const STORE = 'human-archive-pixel-2';
 const before = { v: 1, save: { keys: ['1:20'] }, custom: { v: 1, cards: [] }, lang: 'zh' };
 const after = { ...before, save: { keys: ['1:20', '2:21'] } };
 const updatedAt = '2026-12-04T00:00:00Z';
@@ -28,25 +29,54 @@ function storage(entries) {
   };
 }
 
+function control() {
+  const listeners = new Map();
+  return {
+    dataset: {}, isConnected: true, setAttribute() {}, focus() {}, append() {},
+    classList: { toggle() {} },
+    addEventListener: (name, listener) => listeners.set(name, listener),
+    async dispatch(name, details) {
+      await listeners.get(name)?.({ ...details, currentTarget: this, preventDefault() {} });
+    },
+  };
+}
+
 function openGame({
   local = before, cloud = cloudAt(1, before), baseline, username = 'Player',
   localStorage = storage([[AUTH, 'test-token'], [BASE, JSON.stringify(baseline) ?? null]]),
   sessionStorage = storage(), put, onDigest, replaceError, online = true, secure = true,
+  initialMarket = local.save.market, checkStale = false, loginError,
 } = {}) {
   const document = new EventTarget();
   const window = new EventTarget();
-  const badge = { dataset: {}, setAttribute() {}, addEventListener() {} };
+  const badge = control();
+  const trophyEntry = control();
+  const elements = [badge, trophyEntry];
+  const initialSave = localStorage.getItem(STORE);
+  let expectedSave = initialSave;
+  const isStale = () => checkStale && localStorage.getItem(STORE) !== expectedSave;
   let saveChanged;
+  let onTimer;
+  let dialog;
   const uploads = [];
   const events = [];
   document.hidden = false;
-  document.createElement = () => badge;
-  document.querySelector = selector => ['.topbar .tools', '#trophyTitle'].includes(selector)
-    ? { append() {} } : null;
+  document.createElement = () => elements.shift() ?? control();
+  document.querySelector = selector => {
+    if (['.topbar .tools', '#trophyTitle', '#dialogTitle'].includes(selector)) return control();
+    if (dialog && selector.split(', ').some(part => dialog.html.includes('id="' + part.slice(1) + '"'))) {
+      return selector.startsWith('#hb-cloud-phase') ? dialog.root.querySelector(selector) : dialog.root;
+    }
+    return null;
+  };
   const reply = (status, data) => ({ status, ok: status < 400, json: async () => data });
   const ctx = {
     window, document, location: { protocol: secure ? 'https:' : 'http:' }, navigator: { onLine: online },
-    TextEncoder, AbortSignal, clearTimeout() {}, setTimeout() { return 1; },
+    TextEncoder, AbortSignal, FormData: class {
+      get(name) { return name === 'username' ? 'Player' : 'test-password'; }
+    },
+    clearTimeout() { onTimer = null; },
+    setTimeout(callback) { onTimer = callback; return 1; },
     crypto: secure ? { subtle: { async digest(algorithm, bytes) {
       assert.equal(algorithm, 'SHA-256');
       await onDigest?.();
@@ -54,6 +84,8 @@ function openGame({
     } } } : undefined,
     async fetch(path, options) {
       if (path === '/api/me') return reply(200, { user: { username } });
+      if (path === '/api/auth/login' && loginError) return reply(401, { error: { code: loginError } });
+      if (path.startsWith('/api/leaderboard?')) return reply(200, { entries: [], me: null });
       assert.equal(path, '/api/sync');
       if (options.method === 'PUT') {
         const upload = { ...JSON.parse(options.body), keepalive: options.keepalive };
@@ -67,7 +99,24 @@ function openGame({
     localStorage, sessionStorage,
     HB: {
       getSave: () => local.save, custom: { snapshot: () => local.custom }, language: () => local.lang,
+      isStale, getInitialMarket: () => initialMarket,
       stats: () => ({}), onSave: callback => { saveChanged = callback; },
+      summarizeSave: save => ({ cards: save.keys.length, level: 1, meme: 0 }),
+      openDialog(title, html) {
+        if (dialog) dialog.root.isConnected = false;
+        const nodes = new Map();
+        const modal = { open: true };
+        dialog = {
+          title, html, root: {
+            ...control(), closest: () => modal,
+            querySelector(selector) {
+              if (!nodes.has(selector)) nodes.set(selector, control());
+              return nodes.get(selector);
+            },
+          },
+        };
+      },
+      closeDialog() { dialog.root.isConnected = false; },
       exportBackup() { events.push('backup'); },
       replaceSave(save, { custom, language }) {
         events.push('replace');
@@ -79,9 +128,21 @@ function openGame({
   });
   runInNewContext(customCore + '\nwindow.HBCustomCore = HBCustomCore;\n' + source, ctx);
   return {
-    badge, document, window, localStorage, sessionStorage, uploads, events,
+    badge, trophyEntry, document, window, localStorage, sessionStorage, uploads, events,
+    get dialog() { return dialog; },
+    setCloud(value) { cloud = value; },
     baseline: () => JSON.parse(localStorage.getItem(BASE)),
-    edit(data) { local = data; saveChanged(); },
+    edit(data) {
+      local = data;
+      if (!checkStale) return saveChanged();
+      if (isStale()) return false;
+      expectedSave = JSON.stringify(data.save);
+      localStorage.setItem(STORE, expectedSave);
+      saveChanged();
+      return true;
+    },
+    fireTimer() { onTimer?.(); },
+    clickCloud(name) { return dialog.root.querySelector('[data-cloud="' + name + '"]').dispatch('click'); },
     reconnect() {
       ctx.navigator.onLine = true;
       window.dispatchEvent(new Event('online'));
@@ -105,6 +166,64 @@ test('equal snapshots refresh the baseline even when object key order differs', 
   assert.deepEqual(game.uploads, []);
 });
 
+test('market-only differences share a baseline and never trigger an automatic upload', async () => {
+  const local = { ...before, save: { ...before.save, market: { offers: ['base:1'], taken: [] } } };
+  const remote = { ...before, save: { ...before.save, market: { offers: ['gold:1'], taken: [0] } } };
+  const game = openGame({ local, cloud: cloudAt(1, remote) });
+  await settle();
+  assert.equal(game.badge.dataset.state, 'clean');
+  assert.deepEqual(game.baseline(), base);
+  game.edit(remote);
+  game.window.dispatchEvent(new Event('pagehide'));
+  await settle();
+  assert.equal(game.badge.dataset.state, 'clean');
+  assert.deepEqual(game.uploads, []);
+});
+
+test('a new shelf still allows cloud-only restore with both old and new baselines', async () => {
+  const oldMarket = { offers: ['base:1'] };
+  const local = { ...before, save: { ...before.save, market: { offers: ['gold:1'] } } };
+  const remote = { ...after, save: { ...after.save, market: oldMarket } };
+  const cloud = cloudAt(2, remote);
+  const legacyHash = saveHash('{"custom":{"cards":[],"v":1},"lang":"zh","save":{"keys":["1:20"],"market":{"offers":["base:1"]}},"v":1}');
+  for (const baseline of [base, { ...base, hash: legacyHash }]) {
+    const game = openGame({ local, cloud, baseline, initialMarket: oldMarket });
+    await settle();
+    assert.deepEqual(game.events, ['backup', 'replace']);
+    assert.deepEqual(game.uploads, []);
+    assert.equal(game.baseline().rev, 2);
+  }
+  const edited = { ...local, save: { ...local.save, keys: ['1:20', '3:22'] } };
+  const divergent = openGame({ local: edited, cloud, baseline: base });
+  await settle();
+  assert.equal(divergent.badge.dataset.state, 'conflict');
+  assert.deepEqual(divergent.events, []);
+  assert.deepEqual(divergent.uploads, []);
+});
+
+test('Sync now pulls cloud progress when only the local market changed', async () => {
+  const game = openGame();
+  await settle();
+  game.edit({ ...before, save: { ...before.save, market: { offers: ['gold:1'] } } });
+  game.setCloud(cloudAt(2, after));
+  await game.badge.dispatch('click');
+  await game.clickCloud('sync');
+  assert.deepEqual(game.events, ['backup', 'replace']);
+  assert.deepEqual(game.uploads, []);
+});
+
+test('a shelf refresh during baseline hashing does not block cloud restoration', async () => {
+  let finishDigest;
+  const hashing = new Promise(resolve => { finishDigest = resolve; });
+  const game = openGame({ cloud: cloudAt(2, after), baseline: base, onDigest: () => hashing });
+  await settle();
+  game.edit({ ...before, save: { ...before.save, market: { offers: ['gold:1'] } } });
+  finishDigest();
+  await settle();
+  assert.deepEqual(game.events, ['backup', 'replace']);
+  assert.deepEqual(game.uploads, []);
+});
+
 test('a delayed baseline write cannot replace a newer baseline from another tab', async () => {
   let restartDigest;
   const hashing = new Promise(resolve => { restartDigest = resolve; });
@@ -119,12 +238,13 @@ test('a delayed baseline write cannot replace a newer baseline from another tab'
 });
 
 test('local-only changes upload immediately after a reload against the last known revision', async () => {
-  const game = openGame({ local: after, baseline: base });
+  const local = { ...after, save: { ...after.save, market: { offers: ['base:1'] } } };
+  const game = openGame({ local, baseline: base });
   await settle();
   assert.equal(game.badge.dataset.state, 'clean');
-  assert.deepEqual(game.uploads.map(({ baseRev, data }) => ({ baseRev, data })), [{ baseRev: 1, data: after }]);
+  assert.deepEqual(game.uploads.map(({ baseRev, data }) => ({ baseRev, data })), [{ baseRev: 1, data: local }]);
   assert.equal(game.baseline().rev, 2);
-  assert.notEqual(game.baseline().hash, base.hash);
+  assert.equal(game.baseline().hash, saveHash('{"custom":{"cards":[],"v":1},"lang":"zh","save":{"keys":["1:20","2:21"]},"v":1}'));
 });
 
 test('cloud-only changes back up and restore the save, then show the update after reload', async () => {
@@ -212,19 +332,83 @@ test('automatic restore rechecks for local edits after hashing', async () => {
 test('an offline tab cannot automatically upload its stale snapshot after another tab saves', async () => {
   const offlineEdit = { ...before, save: { keys: ['1:20', '3:22'] } };
   for (const [cloud, editWhileOffline] of [[cloudAt(2, after), false], [cloudAt(2, after), true], [null, true]]) {
-    const stale = openGame({ cloud, baseline: base, online: false });
-    const active = openGame({ baseline: base, localStorage: stale.localStorage });
+    const stale = openGame({ cloud, baseline: base, online: false, checkStale: true });
+    const active = openGame({ baseline: base, localStorage: stale.localStorage, checkStale: true });
     await settle();
     active.edit(after);
     if (cloud) active.window.dispatchEvent(new Event('pagehide'));
     await settle();
     assert.equal(active.baseline().rev, cloud ? 2 : 1);
-    if (editWhileOffline) stale.edit(offlineEdit);
+    if (editWhileOffline) assert.equal(stale.edit(offlineEdit), false);
     stale.reconnect();
     await settle();
-    assert.equal(stale.badge.dataset.state, 'conflict');
+    assert.equal(stale.badge.dataset.state, 'stale');
     assert.deepEqual(stale.uploads, []);
     assert.deepEqual(stale.events, []);
+  }
+});
+
+test('initialized tabs refuse stale uploads from the timer, page hide, and Sync now', async () => {
+  const triggers = [
+    game => game.fireTimer(),
+    game => game.window.dispatchEvent(new Event('pagehide')),
+    async game => {
+      await game.badge.dispatch('click');
+      await game.clickCloud('sync');
+    },
+  ];
+  for (const trigger of triggers) {
+    const localStorage = storage([[AUTH, 'test-token'], [STORE, JSON.stringify(before.save)]]);
+    const active = openGame({ localStorage, checkStale: true });
+    const stale = openGame({ localStorage, checkStale: true });
+    await settle();
+    assert.equal(active.badge.dataset.state, 'clean');
+    assert.equal(stale.badge.dataset.state, 'clean');
+    assert.equal(stale.edit({ ...before, lang: 'en' }), true);
+    assert.equal(active.edit(after), true);
+    assert.equal(stale.edit(before), false);
+    await trigger(stale);
+    await settle();
+    assert.equal(stale.badge.dataset.state, 'stale');
+    assert.deepEqual(stale.uploads, []);
+    assert.deepEqual(JSON.parse(localStorage.getItem(STORE)).keys, after.save.keys);
+    active.window.dispatchEvent(new Event('pagehide'));
+    await settle();
+    assert.deepEqual(active.uploads[0].data, after);
+  }
+});
+
+test('English conflict actions name the overwritten save and stale local upload is blocked', async () => {
+  const local = { ...after, lang: 'en' };
+  const localStorage = storage([[AUTH, 'test-token'], [STORE, JSON.stringify(local.save)], [BASE, JSON.stringify(base)]]);
+  const game = openGame({ local, localStorage, baseline: base, cloud: cloudAt(2, before), checkStale: true });
+  await settle();
+  assert.equal(game.badge.textContent, 'Conflict');
+  await game.badge.dispatch('click');
+  await game.clickCloud('sync');
+  assert.equal(game.dialog.title, 'Choose which save to keep');
+  assert.match(game.dialog.html, /Use cloud save \(replaces local save\)/);
+  assert.match(game.dialog.html, /Upload local save \(replaces cloud save\)/);
+  localStorage.setItem(STORE, JSON.stringify(before.save));
+  await game.clickCloud('use-local');
+  assert.deepEqual(game.uploads, []);
+  assert.match(game.dialog.root.querySelector('.hb-status').textContent, /Refresh this page/);
+});
+
+test('account entry, leaderboard and credential errors follow the selected language', async () => {
+  for (const [lang, title, board, error] of [
+    ['zh', '账号与云同步', '排行榜', '用户名或密码错误。'],
+    ['en', 'Account and cloud sync', 'Leaderboard', 'Incorrect username or password.'],
+  ]) {
+    const game = openGame({ local: { ...before, lang }, localStorage: storage(), loginError: 'INVALID_CREDENTIALS' });
+    assert.equal(game.badge.title, title);
+    assert.equal(game.trophyEntry.textContent, board);
+    await game.badge.dispatch('click');
+    assert.equal(game.dialog.title, title);
+    await game.dialog.root.querySelector('form').dispatch('submit', { submitter: control() });
+    assert.equal(game.dialog.root.querySelector('.hb-status').textContent, error);
+    await game.trophyEntry.dispatch('click');
+    assert.equal(game.dialog.title, board);
   }
 });
 

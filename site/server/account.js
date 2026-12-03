@@ -5,6 +5,7 @@ import { ApiError, unauthorized } from './http.js';
 export const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 const SESSION_LENGTH = 90 * DAY;
+const LOGIN_WINDOW = 10 * MINUTE;
 const USERNAME = /^[A-Za-z0-9_\p{Script=Han}]{2,20}$/u;
 const SCRYPT_OPTIONS = { N: 16384, r: 8, p: 1 };
 const SCRYPT_PREFIX = 'scrypt$16384$8$1';
@@ -41,6 +42,7 @@ function ipAddress(request) {
 
 export async function rateLimit(sql, now, key, limit, windowMs, userId = null) {
   const resetAt = (Math.floor(now / windowMs) + 1) * windowMs;
+  const at = iso(now);
   const rows = await sql(`
     INSERT INTO bcards.rate (bucket, count, reset_at, user_id)
     VALUES ($1, 1, $3, $5)
@@ -48,7 +50,14 @@ export async function rateLimit(sql, now, key, limit, windowMs, userId = null) {
       count = CASE WHEN bcards.rate.reset_at <= $2 THEN 1 ELSE bcards.rate.count + 1 END,
       reset_at = GREATEST(bcards.rate.reset_at, EXCLUDED.reset_at)
     WHERE bcards.rate.reset_at <= $2 OR bcards.rate.count < $4
-    RETURNING bucket`, [digest(key), iso(now), iso(resetAt), limit, userId]);
+    RETURNING bucket`, [digest(key), at, iso(resetAt), limit, userId]);
+  // Sweep separately so concurrent upserts cannot hold bucket locks during cleanup.
+  if (Math.random() < 1 / 50) {
+    await sql(`DELETE FROM bcards.rate WHERE bucket IN (
+      SELECT bucket FROM bcards.rate WHERE reset_at <= $1
+      ORDER BY reset_at LIMIT 500 FOR UPDATE SKIP LOCKED
+    )`, [at]);
+  }
   if (rows.length === 0) {
     throw new ApiError(429, 'RATE_LIMITED', '操作太频繁，请稍后再试。', {
       'Retry-After': String(Math.ceil((resetAt - now) / 1000)),
@@ -104,8 +113,10 @@ export async function register(request, body, { sql, now, random }) {
 
 export async function login(request, body, { sql, now, random }) {
   const { username, password } = body;
+  const ip = ipAddress(request);
+  await rateLimit(sql, now, `login-ip:${ip}`, 30, LOGIN_WINDOW);
   const usernameKey = typeof username === 'string' && USERNAME.test(username) ? username.toLowerCase() : '';
-  await rateLimit(sql, now, `login:${JSON.stringify([ipAddress(request), usernameKey])}`, 10, 10 * MINUTE);
+  await rateLimit(sql, now, `login:${JSON.stringify([ip, usernameKey])}`, 10, LOGIN_WINDOW);
   const invalid = new ApiError(401, 'INVALID_CREDENTIALS', '用户名或密码错误');
   if (!usernameKey || !isPassword(password)) throw invalid;
   const [user] = await sql(`

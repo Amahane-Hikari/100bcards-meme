@@ -75,7 +75,7 @@ function saveBody(baseRev, { keys = ['123:10'], gifted = [], level = 4, score = 
   return {
     baseRev,
     data: { v: 1, save: { keys, gifted, level: { lv: level } }, custom, lang: 'zh' },
-    stats: stats ?? { cards: 1, level, score, ur: 0, ssr: 0, meme: 0 },
+    stats: stats ?? { cards: keys.length, level, score, ur: 0, ssr: 0, meme: 0 },
   };
 }
 
@@ -217,6 +217,41 @@ test('ranks visible players by value and time, preserving established ties on id
   assert.equal(expectStatus(await api('/leaderboard', { token: alice.token }), 200).me.value, 30);
 });
 
+test('checks unique eligible meme characters and card counts without rejecting progress', async () => {
+  const { token } = await register('meme_test');
+  const [{ id: meme }, { id: giftedMeme }] = JSON.parse(await readFile(new URL('../../data/memes.json', import.meta.url), 'utf8'));
+  const board = () => api('/leaderboard?board=meme', { token });
+  const empty = saveBody(0, { keys: [], stats: { cards: 0, level: 4, score: 0, ur: 0, ssr: 0, meme: 1 } });
+  const rejected = expectStatus(await upload(token, empty), 200);
+  assert.equal(rejected.boardRejected, true);
+  assert.deepEqual(expectStatus(await api('/sync', { token }), 200).data, empty.data);
+  assert.deepEqual(expectStatus(await board(), 200).entries, []);
+
+  const eligible = saveBody(1, {
+    keys: [`${meme}:240`, `${meme}:264`, `${meme}:288`, `${giftedMeme}:240`, '123:10', '100000100001:240'],
+    gifted: [`${meme}:288`, `${giftedMeme}:240`],
+    stats: { cards: 3, level: 4, score: 5, ur: 0, ssr: 0, meme: 1 },
+  });
+  assert.equal(expectStatus(await upload(token, eligible), 200).boardRejected, undefined);
+  const before = expectStatus(await board(), 200);
+  assert.deepEqual(before.me, { rank: 1, value: 1 });
+  assert.equal(before.entries[0].cards, 3);
+
+  const wrongMeme = { ...eligible, baseRev: 2, stats: { ...eligible.stats, meme: 2 } };
+  assert.equal(expectStatus(await upload(token, wrongMeme), 200).boardRejected, true);
+  const wrongCards = saveBody(3, {
+    keys: [...eligible.data.save.keys, '321:10'],
+    gifted: eligible.data.save.gifted,
+    stats: eligible.stats,
+  });
+  clock += 1_000;
+  assert.equal(expectStatus(await upload(token, wrongCards), 200).boardRejected, true);
+  const latest = expectStatus(await api('/sync', { token }), 200);
+  assert.equal(latest.rev, 4);
+  assert.deepEqual(latest.data, wrongCards.data);
+  assert.deepEqual(expectStatus(await board(), 200), before);
+});
+
 test('uses atomic, fixed rate windows for registration, login and uploads', async () => {
   const attempts = await Promise.all(Array.from({ length: 6 }, (_, index) => api('/auth/register', {
     method: 'POST', ip: `203.0.113.5, 198.51.100.${index}`,
@@ -234,6 +269,46 @@ test('uses atomic, fixed rate windows for registration, login and uploads', asyn
   expectStatus(await upload(token, saveBody(12)), 429);
   clock += 60_000;
   expectStatus(await upload(token, saveBody(12)), 200);
+});
+
+test('limits each login IP before creating buckets for new usernames', async () => {
+  const ip = '203.0.113.10';
+  for (let i = 0; i < 30; i++) {
+    expectStatus(await login(`user_${i}`, 'short', `${ip}, 198.51.100.${i}`), 401);
+  }
+  const blocked = await login('user_30', 'short', ip);
+  assert.equal(expectStatus(blocked, 429).error.code, 'RATE_LIMITED');
+  assert.equal(blocked.response.headers.get('Retry-After'), '600');
+  const { rows: [{ total }] } = await database.query('SELECT count(*) AS total FROM bcards.rate');
+  assert.equal(Number(total), 31);
+  expectStatus(await login('user_30', 'short', '203.0.113.11'), 401);
+  clock += 10 * 60_000;
+  expectStatus(await login('user_30', 'short', ip), 401);
+});
+
+test('sweeps expired rate buckets in bounded batches while keeping active windows', async t => {
+  const attempt = () => api('/auth/register', { method: 'POST', body: { username: '?' } });
+  for (let i = 0; i < 5; i++) expectStatus(await attempt(), 400);
+  const expires = START + 10 * 60_000;
+  await database.query(`INSERT INTO bcards.rate (bucket, count, reset_at)
+    SELECT 'expired-' || i, 1, $1 FROM generate_series(1, 501) AS seed(i)`, [new Date(expires).toISOString()]);
+  const oldBuckets = async () => {
+    const { rows: [{ total }] } = await database.query("SELECT count(*) AS total FROM bcards.rate WHERE bucket LIKE 'expired-%'");
+    return Number(total);
+  };
+  t.mock.method(Math, 'random', () => 0);
+
+  clock = expires - 1;
+  expectStatus(await attempt(), 429);
+  assert.equal(await oldBuckets(), 501);
+  clock = expires;
+  const blocked = await attempt();
+  expectStatus(blocked, 429);
+  assert.equal(blocked.response.headers.get('Retry-After'), '3000');
+  assert.equal(await oldBuckets(), 1);
+  expectStatus(await login('someone', 'short', '203.0.113.12'), 401);
+  assert.equal(await oldBuckets(), 0);
+  expectStatus(await attempt(), 429);
 });
 
 test('requires the current password for deletion and cascades all account-owned records', async () => {

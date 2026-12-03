@@ -6,6 +6,7 @@
  *   - site/index.html      (same game with PWA registration for static deployment)
  *   - 礼物码生成器.html     (offline gift-code generator synced with all 2032 characters)
  *   - 梗人物礼物码.txt      (ready-to-use gift codes for all 50 meme cards)
+ *   - site/server/meme-ids.js (meme catalog for the deployed leaderboard)
  */
 
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ const GOLD_CLAIM_INTERVAL = 10;
 const origHtml = fs.readFileSync(path.join(ROOT, '100bcards-原版.html'), 'utf8').replace(/\r\n/g, '\n');
 const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
 
-function writeGiftOutput(file, content) {
+function writeOutput(file, content) {
   const target = path.join(ROOT, file);
   if (fs.existsSync(target) && fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') === content) return;
   fs.writeFileSync(target, content, 'utf8');
@@ -591,7 +592,7 @@ render();
 </html>
 `;
 
-writeGiftOutput('礼物码生成器.html', giftGenHtml);
+writeOutput('礼物码生成器.html', giftGenHtml);
 console.log(`Built 礼物码生成器.html (${peopleList.length} people)`);
 
 // ---------- 3. Generate 梗人物礼物码.txt using exact giftSeal ----------
@@ -701,5 +702,9 @@ for (const [tier, list] of groups) {
   txtLines.push('');
 }
 
-writeGiftOutput('梗人物礼物码.txt', txtLines.join('\n'));
+writeOutput('梗人物礼物码.txt', txtLines.join('\n'));
 console.log('Built 梗人物礼物码.txt (50 codes)');
+
+writeOutput('site/server/meme-ids.js',
+  '// Generated from data/memes.json by scripts/build.mjs.\n' +
+  `export const MEME_IDS = new Set([\n${memes.map(({ id }) => `  ${id},`).join('\n')}\n]);\n`);

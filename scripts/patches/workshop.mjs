@@ -121,10 +121,19 @@ function validKey(key){
     `const saveListeners=new Set();
 let storageIssue=false;
 let hadArchiveSave=false;
+let saveRaw=null;
+let archiveStale=false,reloadWhenVisible=false,archiveReloading=false,archiveWatchReady=false;
 function validKey(key,registry=customCards){
   if(typeof key!=='string'||!/^\\d{1,12}:\\d{1,4}$/.test(key))return false;
   const [id,age]=key.split(':').map(Number);
   if(isCustomKey(key))return registry.has(id)&&key===\`\${id}:\${registry.get(id).age}\`;`,
+  );
+  patch("validate complete pack identifiers",
+    `  if(!Object.hasOwn(PACK_KINDS,kind))return false;
+  return PACK_KINDS[kind].famous?cards==='1'&&extra===undefined:
+    [1,3,5,10].includes(Number(cards));`,
+    `  if(extra!==undefined||!/^[A-Za-z][A-Za-z0-9]*$/.test(kind)||!Object.hasOwn(PACK_KINDS,kind))return false;
+  return PACK_KINDS[kind].famous?cards==='1':['1','3','5','10'].includes(cards);`,
   );
   patch("reject custom keys in packs",
     `  return Array.isArray(keys)&&[1,5].includes(keys.length)&&keys.every(validKey);`,
@@ -147,7 +156,8 @@ function validKey(key,registry=customCards){
   const checking=rawSave!==undefined;
   const fresh={keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:dramaState(),packs:{'base:1':BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:'base:1',market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}};
   try{
-    const raw=checking?rawSave:JSON.parse(localStorage.getItem(STORE));
+    const raw=checking?rawSave:JSON.parse(saveRaw=localStorage.getItem(STORE));
+    if(checking)validateArchive(raw,registry);
     if(!raw)return fresh;
     const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(key=>validKey(key,registry)))]:[];
     const nativeKeys=keys.filter(key=>!isCustomKey(key));
@@ -185,6 +195,7 @@ function storeSave(){
   }
 }
 let save=load();
+const initialMarket=structuredClone(save.market);
 const isNamesakeCard=key=>Object.hasOwn(save.nameOverrides,key);
 const loadCollectedPerson=key=>{const person=applyWish(loadPerson(key),save.cardWishes[key]),name=save.nameOverrides?.[key];return name&&!person.custom?{...person,name}:person;};
 function notifySaved(value){
@@ -195,10 +206,29 @@ function notifySaved(value){
   }
 }
 function storeSave(){
-  try{localStorage.setItem(STORE,JSON.stringify(save));storageIssue=false;}
+  try{
+    if(!writeArchiveEntries([[STORE,JSON.stringify(save)]]))return false;
+    storageIssue=false;
+  }
   catch{storageIssue=true;return false;}
   notifySaved(save);
   return true;`,
+  );
+
+  patch("assign market pack identifiers through the DOM",
+    `    return \`<div class="offer shelf-\${shelfOf(key)}\${kind.famous?' famous-offer':''}\${taken?' taken':''}" style="--i:\${i}"><div class="offer-pack"><canvas data-mini="\${key}" aria-hidden="true"></canvas></div><div class="offer-name">\${kind.name}</div><button type="button" class="claim" data-claim="\${i}" \${taken?'disabled':''}>\${taken?'已领取':'领取'}</button></div>\`;
+  }).join('');
+  grid.querySelectorAll('[data-mini]').forEach((c,i)=>mountMiniPack(c,c.dataset.mini,i*1.3,i%2?.06:-.06));`,
+    `    return \`<div class="offer shelf-\${shelfOf(key)}\${kind.famous?' famous-offer':''}\${taken?' taken':''}" style="--i:\${i}"><div class="offer-pack"><canvas data-mini aria-hidden="true"></canvas></div><div class="offer-name">\${kind.name}</div><button type="button" class="claim" data-claim="\${i}" \${taken?'disabled':''}>\${taken?'已领取':'领取'}</button></div>\`;
+  }).join('');
+  grid.querySelectorAll('[data-mini]').forEach((c,i)=>{
+    const key=state.offers[i];c.dataset.mini=key;mountMiniPack(c,key,i*1.3,i%2?.06:-.06);
+  });`,
+  );
+  patch("assign tray pack identifiers through the DOM",
+    `      slot.innerHTML=\`<span class="tray-art"><canvas data-mini="\${key}" aria-hidden="true"></canvas></span><b class="tray-count"></b>\`;`,
+    `      slot.innerHTML='<span class="tray-art"><canvas data-mini aria-hidden="true"></canvas></span><b class="tray-count"></b>';
+      slot.querySelector('canvas').dataset.mini=key;`,
   );
 
   // Translations and card details.
@@ -380,6 +410,14 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
   );
 
   // Backup and workshop bridge.
+  patch("add the archive refresh dialog",
+    '<dialog id="dialog" aria-labelledby="dialogTitle">',
+    `<dialog id="hb-archive-stale" role="alertdialog" translate="no" closedby="none" aria-labelledby="hb-stale-title" aria-describedby="hb-stale-detail">
+  <div class="dialog-head"><h2 id="hb-stale-title"></h2></div>
+  <div class="dialog-body"><p id="hb-stale-detail"></p><div class="hb-actions"><button type="button" class="hb-button hb-primary" id="hb-stale-reload" autofocus></button></div></div>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle">`,
+  );
   patch("add the backup action",
     `  </nav>\`);`,
     `    <button type="button" class="about-nav" id="hb-backup"><span class="about-nav-icon">\${icon('file')}</span><span>存档备份</span><span class="about-chevron" aria-hidden="true">›</span></button>
@@ -398,7 +436,66 @@ function customError(zh,en){
 }
 const badCard=()=>customError('自制卡数据无效。','Invalid custom card data.');
 const badBackup=()=>customError('存档格式无效。','Invalid archive format.');
+const staleArchiveError=()=>customError('存档已在其他标签页更新，请刷新后重试。','Your save was updated in another tab. Reload and try again.');
+function validateArchive(raw,registry){
+  if(!Array.isArray(raw?.keys)||raw.keys.some(key=>!validKey(key,registry)))throw badBackup();
+  const validPackMap=map=>map&&typeof map==='object'&&!Array.isArray(map)&&Object.keys(map).every(validPackKey);
+  if(raw.packs!==undefined&&!validPackMap(raw.packs))throw badBackup();
+  if(raw.currentPack!==undefined&&!validPackKey(raw.currentPack))throw badBackup();
+  const offers=raw.market?.offers;
+  if(raw.market!=null&&(!Array.isArray(offers)||offers.length!==6||!offers.every(validPackKey)))throw badBackup();
+  const validPendingPack=pending=>pending?.pack===undefined||validPackKey(pending.pack);
+  if(!validPendingPack(raw.pending))throw badBackup();
+  if(raw.parked!==undefined&&(!validPackMap(raw.parked)||!Object.values(raw.parked).every(validPendingPack)))throw badBackup();
+}
+function reloadArchive(){
+  if(archiveReloading)return;
+  archiveReloading=true;
+  location.reload();
+}
+function showStaleArchive(){
+  if(document.hidden)return;
+  if(reloadWhenVisible){reloadArchive();return;}
+  const dialog=byId('hb-archive-stale');
+  if(dialog.open)return;
+  const en=LANG==='en';
+  dialog.lang=LANG;
+  byId('hb-stale-title').textContent=en?'Save updated in another tab':'存档已在其他标签页更新';
+  byId('hb-stale-detail').textContent=en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
+  byId('hb-stale-reload').textContent=en?'Reload':'刷新';
+  dialog.showModal();
+}
+function markArchiveStale(){
+  if(archiveStale)return;
+  archiveStale=true;
+  reloadWhenVisible=document.hidden;
+}
+function isStale(){
+  if(archiveReloading)return true;
+  if(!archiveStale){
+    try{
+      // A write can reach storage before the other tab's storage event runs here.
+      if(localStorage.getItem(STORE)!==saveRaw||localStorage.getItem(CUSTOM_STORE)!==customRaw)markArchiveStale();
+    }catch{storageIssue=true;return true;}
+  }
+  if(archiveStale&&archiveWatchReady)showStaleArchive();
+  return archiveStale;
+}
+function watchArchive(){
+  byId('hb-archive-stale').addEventListener('cancel',event=>event.preventDefault());
+  byId('hb-stale-reload').addEventListener('click',reloadArchive);
+  addEventListener('storage',event=>{
+    if(event.storageArea!==localStorage)return;
+    if(event.key===STORE||event.key===CUSTOM_STORE)markArchiveStale();
+    if(archiveStale||event.key===null)isStale();
+  });
+  document.addEventListener('visibilitychange',isStale);
+  addEventListener('pageshow',event=>{if(event.persisted)isStale();});
+  archiveWatchReady=true;
+  isStale();
+}
 function writeArchiveEntries(entries){
+  if(isStale())return false;
   const written=[];
   try{
     for(const [key,value] of entries){
@@ -416,6 +513,11 @@ function writeArchiveEntries(entries){
     if(!restored)throw customError('保存失败，浏览器也未能恢复旧数据。','Storage write and rollback both failed.');
     throw customError('写入失败，请检查浏览器存储空间或设置。','Could not write to browser storage. Check its settings or free space.');
   }
+  for(const [key,value] of entries){
+    if(key===STORE)saveRaw=value;
+    if(key===CUSTOM_STORE)customRaw=value;
+  }
+  return true;
 }
 function replaceSave(raw,{custom,language}={}){
   if(!raw||!Array.isArray(raw.keys)||raw.keys.some(key=>typeof key!=='string'))throw badBackup();
@@ -428,7 +530,6 @@ function replaceSave(raw,{custom,language}={}){
     const {cards}=customCore.normalizeRegistry(custom,ABILITY_INDEX_BY_NAME);
     if(cards.length!==custom.cards.length)throw badBackup();
     registry=new Map(cards.map(card=>[card.id,card]));
-    if(copy.keys.some(key=>!validKey(key,registry)))throw badBackup();
     entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom.nextId??nextCustomId)})]);
   }
   if(language!==undefined){
@@ -438,9 +539,9 @@ function replaceSave(raw,{custom,language}={}){
   let loaded;
   try{loaded=load(copy,registry);}catch{throw badBackup();}
   entries.push([STORE,stored]);
-  writeArchiveEntries(entries);
+  if(!writeArchiveEntries(entries))throw staleArchiveError();
   notifySaved(loaded);
-  location.reload();
+  reloadArchive();
 }
 function migrateCustomKeys(id,newKey){
   const matches=key=>idFromKey(key)===id;
@@ -458,11 +559,7 @@ function commitCustom(id,card){
   const key=card?\`\${id}:\${card.age}\`:null;
   const nextSave=migrateCustomKeys(id,key),nextId=Math.max(nextCustomId,id+1);
   const data=JSON.stringify({v:1,cards:[...registry.values()],nextId});
-  if(localStorage.getItem(CUSTOM_STORE)!==customRaw){
-    throw customError('另一个页面已修改自制卡，请刷新后重试。','Custom cards changed in another tab. Reload and try again.');
-  }
-  writeArchiveEntries([[CUSTOM_STORE,data],[STORE,JSON.stringify(nextSave)]]);
-  customRaw=data;
+  if(!writeArchiveEntries([[CUSTOM_STORE,data],[STORE,JSON.stringify(nextSave)]]))return false;
   if(card)customCards.set(id,card);else customCards.delete(id);
   nextCustomId=nextId;save=nextSave;storageIssue=false;
   for(const cache of [binderStats,portraitCache]){
@@ -474,6 +571,7 @@ function commitCustom(id,card){
     if(card)renderPerson(loadCollectedPerson(key),'binder');else showBinder();
   }else if(screen==='binder')renderBinder();
   counters();
+  return true;
 }
 function upsertCustom(input){
   if(!input||typeof input!=='object'||Array.isArray(input))throw badCard();
@@ -487,7 +585,7 @@ function upsertCustom(input){
   if(!customCore.isCustomId(id))throw customError('自制卡编号已用完。','Custom card IDs have been exhausted.');
   const card=customCore.normalizeCard({...input,created:previous?.created??now},ABILITY_INDEX_BY_NAME,{id,now});
   if(!card)throw badCard();
-  commitCustom(id,card);
+  if(!commitCustom(id,card))throw staleArchiveError();
   return structuredClone(card);
 }
 async function importCustom(code){
@@ -500,7 +598,7 @@ async function importCustom(code){
     ?cards.find((card,i)=>hashes[i+1]===hashes[0]&&customCore.contentKey(card)===content)
     :[...customCards.values()].find(card=>customCore.contentKey(card)===content);
   if(existing){
-    if(!save.keys.includes(\`\${existing.id}:\${existing.age}\`))commitCustom(existing.id,existing);
+    if(!save.keys.includes(\`\${existing.id}:\${existing.age}\`)&&!commitCustom(existing.id,existing))throw staleArchiveError();
     return structuredClone(existing);
   }
   return upsertCustom({...input,id:undefined});
@@ -558,6 +656,7 @@ byId('hb-custom-tab').addEventListener('click',()=>{sfx('tick');binderFilter=fal
 shareButton.insertAdjacentHTML('afterend','<button type="button" id="hb-edit-card" class="share-button" hidden>编辑</button><button type="button" id="hb-share-card" class="share-button" hidden>分享自制卡代码</button>');
 window.HB=Object.freeze({
   version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,exportBackup,summarizeSave,
+  isStale,getInitialMarket:()=>structuredClone(initialMarket),
   onSave(cb){
     if(typeof cb!=='function')throw new TypeError('onSave requires a function');
     saveListeners.add(cb);
@@ -565,7 +664,7 @@ window.HB=Object.freeze({
   },
   custom:Object.freeze({
     list:()=>structuredClone([...customCards.values()]),get:id=>structuredClone(customCards.get(id)??null),snapshot:customSnapshotData,
-    upsert:upsertCustom,remove(id){if(!customCards.has(id))return false;commitCustom(id,null);return true;},
+    upsert:upsertCustom,remove(id){if(!customCards.has(id))return false;if(!commitCustom(id,null))throw staleArchiveError();return true;},
     exportCode:exportCustom,importCode:importCustom,shareImage:shareCustomImage,
   }),
   stats:publicStats,language:()=>LANG,attributes:()=>ATTRIBUTES.map(({name})=>tr(name)),
@@ -580,6 +679,7 @@ window.HB=Object.freeze({
     renderPerson(loadCollectedPerson(\`\${id}:\${card.age}\`),'binder');
   },
 });
+watchArchive();
 
 })();
 </script>`,

@@ -1,5 +1,6 @@
 import { iso, MINUTE, rateLimit } from './account.js';
 import { ApiError, isObject, json } from './http.js';
+import { MEME_IDS } from './meme-ids.js';
 
 const MAX_SAVE_BYTES = 2 * 1024 * 1024;
 const FIRST_CUSTOM_ID = 100_000_100_001;
@@ -22,14 +23,17 @@ export async function readSave(sql, userId) {
 function eligibleStats(stats, save) {
   if (!isObject(stats) || STAT_FIELDS.some(key => !count(stats[key])) || !Array.isArray(save.keys)) return false;
   const gifted = new Set(Array.isArray(save.gifted) ? save.gifted : []);
-  const keys = new Set();
-  for (const key of save.keys) {
+  const memes = new Set();
+  let cards = 0;
+  for (const key of new Set(save.keys)) {
     if (typeof key !== 'string' || !/^\d{1,12}:\d{1,4}$/.test(key) || gifted.has(key)) continue;
     const id = Number(key.split(':', 1)[0]);
-    if (id < FIRST_CUSTOM_ID || id > LAST_CUSTOM_ID) keys.add(key);
+    if (id >= FIRST_CUSTOM_ID && id <= LAST_CUSTOM_ID) continue;
+    cards++;
+    if (MEME_IDS.has(id)) memes.add(id);
   }
-  return stats.cards <= keys.size && stats.level === save.level?.lv && stats.level >= 1 &&
-    stats.meme <= 50 && stats.ur + stats.ssr <= stats.cards && stats.score <= stats.cards * 200;
+  return stats.cards === cards && stats.meme === memes.size && stats.level === save.level?.lv &&
+    stats.level >= 1 && stats.ur + stats.ssr <= stats.cards && stats.score <= stats.cards * 200;
 }
 
 function summarize({ data, updatedAt }) {

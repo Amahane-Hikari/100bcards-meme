@@ -403,7 +403,7 @@ check('Market uses 5m slots, a 2m basic pack cooldown and unlimited daily gifts'
   assert.equal(T.GIFT_DAILY_LIMIT, Infinity);
   const slot = 1234, now = slot * T.SHELF_INTERVAL;
   assert.equal(T.slotKey(now - 1), '5m#1233');
-  const saved = T.load({ market: {
+  const saved = T.load({ keys: [], market: {
     slot: '5m#1234', offers: Array(6).fill('base:1'), claimed: [2], goldClaimLevel: 10, baseAt: now,
   } }).market;
   T.save.market = saved;
