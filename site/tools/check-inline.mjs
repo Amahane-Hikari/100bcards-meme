@@ -1,27 +1,31 @@
 import assert from 'node:assert/strict';
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 
-const page=new URL('../index.html',import.meta.url);
-const html=readFileSync(page,'utf8');
-const blocks=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
-const inline=blocks.filter(([,attrs])=>!/\bsrc\s*=/i.test(attrs));
-assert.equal(inline.length,1,'Expected exactly one inline script');
-const [,,body]=inline[0];
-const lineOffset=html.slice(0,inline[0].index).split('\n').length-1;
-new Script(body,{filename:'site/index.html',lineOffset});
+const pages=['100bcards.html','site/index.html'];
+const contents=pages.map(path=>readFileSync(new URL(`../../${path}`,import.meta.url)));
 
-const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1];
-assert.ok(head,'Missing document head');
-const references=[
-  ['ext/ext.css',/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="\.\/ext\/ext\.css"/i],
-  ['ext/custom-core.js',/<script\b[^>]*\bsrc="\.\/ext\/custom-core\.js"[^>]*><\/script>/i],
-  ['ext/workshop.js',/<script\b[^>]*\bsrc="\.\/ext\/workshop\.js"[^>]*\bdefer[^>]*><\/script>/i],
-];
-for(const [path,pattern] of references){
-  assert.match(head,pattern,`Missing head reference for ${path}`);
-  assert.ok(statSync(new URL(path,page)).isFile(),`Missing ${path}`);
+for(const [i,page] of pages.entries()){
+  const html=contents[i].toString('utf8');
+  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1];
+  assert.ok(head,`${page}: missing document head`);
+  assert.ok(/<link\s+rel="icon"\s+href="data:image\/svg\+xml,/i.test(head),`${page}: missing inline favicon`);
+  assert.ok(/<style\b[^>]*>[^<]*#hb-workshop\b/i.test(head),`${page}: missing inline workshop styles`);
+  assert.ok(!html.includes('./ext/'),`${page}: found an external workshop resource path`);
+
+  const blocks=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
+  assert.equal(blocks.length,3,`${page}: expected registry core, game and workshop scripts`);
+  for(const block of blocks){
+    const [,attrs,body]=block;
+    assert.equal(attrs.trim(),'',`${page}: expected an inline classic script`);
+    const lineOffset=html.slice(0,block.index).split('\n').length-1;
+    new Script(body,{filename:page,lineOffset});
+  }
+  assert.match(blocks[0][2],/HBCustomCore/);
+  assert.match(blocks[1][2],/window\.HB=Object\.freeze/);
+  assert.match(blocks[2][2],/function pixelate\(/);
+  assert.match(blocks[2][2],/const HB = window\.HB/);
+  console.log(`${page}: inline registry, game, editor, styles and favicon verified.`);
 }
-assert.ok(statSync(new URL('ext/pixelate.js',page)).isFile(),'Missing pixelation module');
-assert.match(head,/<link\s+rel="icon"\s+href="data:image\/svg\+xml,/i);
-console.log('Inline game script parses and workshop resources are present.');
+
+assert.ok(contents[0].equals(contents[1]),'Offline and deployment pages must be byte-identical');

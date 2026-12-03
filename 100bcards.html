@@ -1280,6 +1280,942 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
 
 </style>
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='21' height='27' rx='4' fill='%23b48cf1'/%3E%3Crect x='3' y='1' width='21' height='27' rx='4' fill='%23fff8e8' stroke='%235c3886' stroke-width='2'/%3E%3Cpath d='M13.5 6l2.2 5.7 5.8 2.3-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.3z' fill='%237840bd'/%3E%3C/svg%3E">
+<style>
+#dialog:has(.hb-editor) {
+  width: min(calc(100% - 24px), 808px);
+  max-height: min(86dvh, 860px);
+}
+
+#dialog:has(.hb-editor) .dialog-head {
+  min-height: 36px;
+  padding-inline-end: 42px;
+}
+
+.hb-editor .hb-dismiss {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-end: 22px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.hb-panel {
+  --hb-line: #221b2524;
+  --hb-paper: #fffdf8;
+  --hb-accent: #845719;
+  --hb-error: #a12d3c;
+  color: var(--ink, #221b25);
+}
+
+.hb-editor-content,
+.hb-grid,
+.hb-stack,
+.hb-image-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.hb-editor-content {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.hb-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hb-section,
+.hb-confirm {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--hb-line);
+  border-radius: 13px;
+  background: var(--hb-paper);
+}
+
+.hb-section h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.hb-field {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.hb-panel > .hb-field + .hb-field {
+  margin-top: 12px;
+}
+
+.hb-panel input:not([type=radio], [type=checkbox], [type=range]),
+.hb-panel select,
+.hb-panel textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--hb-line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.hb-panel input[type=file] {
+  font-size: 12px;
+}
+
+.hb-panel textarea {
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.hb-panel input[type=file]::file-selector-button {
+  margin-inline-end: 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: #f0e8da;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hb-panel input[type=range] {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--hb-accent);
+}
+
+.hb-panel input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--hb-accent);
+}
+
+.hb-panel :is(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--hb-accent);
+  outline-offset: 2px;
+}
+
+.hb-panel fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hb-panel legend {
+  padding: 0;
+  font-weight: 650;
+}
+
+.hb-age .hb-grid {
+  gap: 6px;
+}
+
+.hb-age legend + .hb-grid {
+  margin-top: 3px;
+}
+
+.hb-age .hb-field {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.hb-panel .hb-tiers {
+  margin-top: 12px;
+}
+
+.hb-tiers > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.hb-tier {
+  position: relative;
+  cursor: pointer;
+}
+
+.hb-tier input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.hb-tier .rarity {
+  width: 100%;
+  min-height: 34px;
+  border-radius: 7px;
+  font-size: 12px;
+  animation: none;
+  background-position: 100% 0, 54% 0;
+}
+
+.hb-tier input:checked + .rarity {
+  outline: 2px solid var(--ink, #221b25);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px #fffdf8;
+}
+
+.hb-tier input:focus-visible + .rarity {
+  outline: 2px solid var(--hb-accent);
+  outline-offset: 2px;
+}
+
+.hb-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  column-gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.hb-score label {
+  font-weight: 650;
+}
+
+.hb-score-rank {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  white-space: nowrap;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim, #584f5c);
+}
+
+.hb-score input[type=number] {
+  grid-column: 2;
+}
+
+.hb-talent-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  min-height: 48px;
+  max-height: 138px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 7px 0;
+  padding: 6px;
+  border: 1px solid var(--hb-line);
+  border-radius: 8px;
+}
+
+.hb-talent-choices button {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: #f0e8da;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.hb-talent-choices button:hover {
+  background: #e9d9bc;
+}
+
+.hb-talent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.hb-image-controls figure,
+.hb-panel .hb-share-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.hb-image-controls figcaption {
+  margin: 0 0 4px;
+  font-weight: 650;
+}
+
+.hb-image-controls canvas,
+.hb-share-figure img {
+  display: block;
+  max-width: 100%;
+}
+
+.hb-crop {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 84 / 44;
+  overflow: hidden;
+  border: 1px dashed #a89070;
+  border-radius: 10px;
+  text-align: center;
+  color: var(--dim, #584f5c);
+  background: #f6f0e5;
+}
+
+.hb-crop.hb-has-image {
+  border-style: solid;
+  background: #2a2740;
+  cursor: grab;
+  touch-action: none;
+}
+
+.hb-crop.hb-has-image:active {
+  cursor: grabbing;
+}
+
+.hb-crop.hb-drag-over {
+  outline: 2px solid var(--hb-accent);
+  outline-offset: 2px;
+}
+
+.hb-crop canvas {
+  width: 100%;
+}
+
+.hb-panel .hb-hint {
+  margin: 0;
+  color: var(--dim, #584f5c);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hb-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+}
+
+.hb-image-output {
+  display: grid;
+  gap: 12px;
+}
+
+#hb-pixel-preview {
+  width: 252px;
+  height: auto;
+  border-radius: 7px;
+  background-color: #fbf4e9;
+  background-image: conic-gradient(#dfd5c7 25%, transparent 0 50%, #dfd5c7 0 75%, transparent 0);
+  background-size: 12px 12px;
+  image-rendering: pixelated;
+}
+
+.hb-card-preview {
+  position: relative;
+  width: calc(var(--ch, 600px) * .458);
+  max-width: 100%;
+  aspect-ratio: 91.6 / 47;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #2a2740;
+}
+
+.hb-card-preview::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 3px 8px #000000b0, inset 0 -1px 2px #ffffff4d;
+  background: linear-gradient(120deg, #ffffff40, #ffffff14 20%, transparent 36%);
+}
+
+#hb-card-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#hb-card-preview.hb-pixel-art {
+  image-rendering: pixelated;
+}
+
+.hb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.hb-image-output .hb-actions {
+  margin-top: 0;
+}
+
+.hb-editor-footer {
+  margin-top: 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--hb-line);
+}
+
+.hb-button,
+#hb-workshop {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #a58e6747;
+  border-radius: 9px;
+  background: #fffdf8;
+  color: var(--ink, #221b25);
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#binderTitle:has(+ #hb-workshop) {
+  display: inline-block;
+  margin-inline-end: 10px;
+  vertical-align: middle;
+}
+
+.hb-custom-badge {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 6px;
+  inset-block-end: 6px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: #fffdf8e8;
+  color: #32253b;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+#shareRow:has(#hb-share-card:not([hidden])) {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#hb-edit-card,
+#hb-share-card {
+  justify-content: center;
+  max-width: 100%;
+  min-height: 40px;
+  padding-inline: 14px;
+  letter-spacing: .03em;
+  line-height: 1.2;
+}
+
+.hb-button:hover,
+#hb-workshop:hover {
+  border-color: #a58e67;
+}
+
+.hb-button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.hb-primary {
+  border-color: #ba8d3f;
+  background: linear-gradient(180deg, #ffe9a6, #f0b83c);
+  color: #3a2206;
+}
+
+.hb-panel .hb-danger,
+.hb-panel .hb-error {
+  color: var(--hb-error);
+}
+
+.hb-panel #hb-code {
+  font-family: monospace;
+  min-height: 106px;
+}
+
+.hb-panel .hb-status {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.hb-panel .hb-confirm {
+  margin-top: 12px;
+}
+
+.hb-confirm p {
+  margin: 0;
+}
+
+.hb-panel > .hb-actions + .hb-field,
+.hb-panel .hb-share-figure {
+  margin-top: 12px;
+}
+
+.hb-share-figure img {
+  width: auto;
+  max-height: 56vh;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+#hb-workshop {
+  min-height: 30px;
+  padding-inline: 8px;
+  font-size: 11px;
+}
+
+@media (max-width: 559px) {
+  #dialog:has(.hb-panel) {
+    width: calc(100% - 20px);
+    max-height: 87dvh;
+    padding: 15px 13px 16px;
+  }
+
+  .hb-editor-content,
+  .hb-section > .hb-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hb-section {
+    padding: 9px;
+  }
+
+  .hb-panel input:not([type=radio], [type=checkbox], [type=range], [type=file]),
+  .hb-panel select,
+  .hb-panel textarea {
+    font-size: 16px;
+  }
+
+  .hb-panel input[type=range],
+  .hb-tier .rarity,
+  .hb-button {
+    min-height: 40px;
+  }
+
+  .hb-editor .hb-dismiss {
+    inset-block-start: 13px;
+    inset-inline-end: 13px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hb-talent-choices button {
+    min-height: 32px;
+  }
+}
+</style>
+<script>
+(function (root) {
+  'use strict';
+
+  const ID_BASE = 100000100000;
+  const ID_MAX = 100000999999;
+  const MAX_CARDS = 200;
+  const MAX_IMAGE_LENGTH = 80 * 1024;
+  const MAX_PAYLOAD_BYTES = 128 * 1024;
+  const CODE_PREFIX = '100B-CARD1:';
+  const PLAIN_MARKER = '~';
+  const MAX_CODE_LENGTH = CODE_PREFIX.length + PLAIN_MARKER.length + Math.ceil(MAX_PAYLOAD_BYTES * 4 / 3);
+  const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
+  const PNG_DEPTHS = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] };
+
+  function integerIn(value, min, max) {
+    return Number.isInteger(value) && value >= min && value <= max;
+  }
+
+  function isCustomId(id) {
+    return integerIn(id, ID_BASE + 1, ID_MAX);
+  }
+
+  function object(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function cleanText(value, limit, multiline = false) {
+    if (typeof value !== 'string') return null;
+    let result = '';
+    let count = 0;
+    for (const character of value.trim()) {
+      const code = character.codePointAt(0);
+      if (code >= 0xd800 && code <= 0xdfff) return null;
+      if ((code < 0x20 && !(multiline && (code === 9 || code === 10))) || code === 0x7f) continue;
+      result += character;
+      if (++count === limit) break;
+    }
+    return result.trim();
+  }
+
+  function toBase64(bytes) {
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 16384) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 16384));
+    }
+    return root.btoa(binary);
+  }
+
+  function fromBase64(value) {
+    try {
+      const binary = root.atob(value);
+      if (root.btoa(binary) !== value) return null;
+      return Uint8Array.from(binary, character => character.charCodeAt(0));
+    } catch {
+      return null;
+    }
+  }
+
+  const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
+    for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+    return value;
+  });
+
+  function pngCrc(bytes, start, end) {
+    let crc = 0xffffffff;
+    for (let offset = start; offset < end; offset++) {
+      crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[offset]) & 255];
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function validPng(bytes) {
+    if (!PNG_SIGNATURE.every((byte, index) => bytes[index] === byte)) return false;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let colorType;
+    let palette = false;
+    let dataEnded = false;
+    let dataLength = 0;
+    let zlibHeader = 0;
+
+    for (let offset = 8; offset + 12 <= bytes.length;) {
+      const length = view.getUint32(offset);
+      const data = offset + 8;
+      const end = data + length;
+      if (end + 4 > bytes.length) return false;
+      const type = String.fromCharCode(...bytes.subarray(offset + 4, data));
+      if (!/^[A-Za-z]{2}[A-Z][A-Za-z]$/.test(type)) return false;
+      if (view.getUint32(end) !== pngCrc(bytes, offset + 4, end)) return false;
+      if (offset === 8 && type !== 'IHDR') return false;
+
+      if (type === 'IHDR') {
+        if (offset !== 8 || length !== 13 || view.getUint32(data) !== 84 || view.getUint32(data + 4) !== 44) return false;
+        colorType = bytes[data + 9];
+        if (!PNG_DEPTHS[colorType]?.includes(bytes[data + 8])) return false;
+        if (bytes[data + 10] !== 0 || bytes[data + 11] !== 0 || bytes[data + 12] > 1) return false;
+      } else if (type === 'PLTE') {
+        if (palette || dataLength || colorType === 0 || colorType === 4 || !length || length > 768 || length % 3) return false;
+        palette = true;
+      } else if (type === 'IDAT') {
+        if (dataEnded || (colorType === 3 && !palette)) return false;
+        for (let index = 0; index < length && dataLength + index < 2; index++) {
+          zlibHeader = (zlibHeader << 8) | bytes[data + index];
+        }
+        dataLength += length;
+      } else if (type === 'IEND') {
+        return length === 0 && end + 4 === bytes.length && dataLength >= 6
+          && (zlibHeader & 0x8f00) === 0x0800 && (zlibHeader & 0x20) === 0 && zlibHeader % 31 === 0;
+      } else {
+        // Reject unknown critical chunks and animation frames.
+        if (type[0] === type[0].toUpperCase() || ['acTL', 'fcTL', 'fdAT'].includes(type)) return false;
+        if (dataLength) dataEnded = true;
+      }
+      offset = end + 4;
+    }
+    return false;
+  }
+
+  function jpegScanEnd(bytes, start) {
+    let dataSeen = false;
+    for (let offset = start; offset < bytes.length; offset++) {
+      if (bytes[offset] !== 255) {
+        dataSeen = true;
+        continue;
+      }
+      const markerStart = offset++;
+      while (bytes[offset] === 255) offset++;
+      if (bytes[offset] === 0) dataSeen = true;
+      else if (!integerIn(bytes[offset], 0xd0, 0xd7)) return dataSeen ? markerStart : -1;
+    }
+    return -1;
+  }
+
+  function validJpeg(bytes) {
+    if (bytes[0] !== 255 || bytes[1] !== 0xd8) return false;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let components = 0;
+    let quantization = false;
+    let huffman = false;
+    let scan = false;
+    let offset = 2;
+
+    while (offset < bytes.length) {
+      if (bytes[offset++] !== 255) return false;
+      while (bytes[offset] === 255) offset++;
+      const marker = bytes[offset++];
+      if (marker === 0xd9) return scan && offset === bytes.length;
+      if (!integerIn(marker, 0xc0, 0xfe) || integerIn(marker, 0xd0, 0xd8) || offset + 2 > bytes.length) return false;
+
+      const length = view.getUint16(offset);
+      const end = offset + length;
+      if (length < 2 || end > bytes.length) return false;
+      const data = offset + 2;
+
+      if (integerIn(marker, 0xc0, 0xcf) && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        if (components || marker > 0xc2 || length < 11 || bytes[data] !== 8) return false;
+        if (view.getUint16(data + 1) !== 176 || view.getUint16(data + 3) !== 336) return false;
+        components = bytes[data + 5];
+        if (!integerIn(components, 1, 4) || length !== 8 + components * 3) return false;
+      } else if (marker === 0xdb) {
+        if (length < 67) return false;
+        quantization = true;
+      } else if (marker === 0xc4) {
+        if (length < 20) return false;
+        huffman = true;
+      } else if (marker === 0xda) {
+        if (!components || !quantization || !huffman || length < 8) return false;
+        const scanComponents = bytes[data];
+        if (!integerIn(scanComponents, 1, components) || length !== 6 + scanComponents * 2) return false;
+        offset = jpegScanEnd(bytes, end);
+        if (offset === -1) return false;
+        scan = true;
+        continue;
+      }
+      offset = end;
+    }
+    return false;
+  }
+
+  function validImage(value) {
+    if (value === null) return true;
+    if (!object(value)) return false;
+    const { mode, data } = value;
+    if (mode !== 'pixel' && mode !== 'photo') return false;
+    if (typeof data !== 'string' || data.length > MAX_IMAGE_LENGTH) return false;
+    const prefix = mode === 'pixel' ? 'data:image/png;base64,' : 'data:image/jpeg;base64,';
+    if (!data.startsWith(prefix)) return false;
+    const bytes = fromBase64(data.slice(prefix.length));
+    return Boolean(bytes && (mode === 'pixel' ? validPng(bytes) : validJpeg(bytes)));
+  }
+
+  function normalizeCard(input, abilityIndex, { id, now } = {}) {
+    if (!object(input)) return null;
+    const cardId = id ?? input.id;
+    const { female, birthYear, age, tier, attr, life = null, tags = [], image = null } = input;
+    const created = input.created === undefined ? now : input.created;
+    const updated = now ?? input.updated;
+    if (!isCustomId(cardId) || typeof female !== 'boolean') return null;
+    if (!integerIn(birthYear, -3000, 2026) || !integerIn(age, 0, 1463) || !integerIn(tier, 0, 4)) return null;
+    if (life !== null && !integerIn(life, age, 1463)) return null;
+    if (!Number.isSafeInteger(created) || created < 0 || !Number.isSafeInteger(updated) || updated < 0) return null;
+    if (!Array.isArray(attr) || attr.length !== 6 || !Array.from(attr).every(value => integerIn(value, 0, 199))) return null;
+    if (!Array.isArray(tags) || tags.length > 9) return null;
+
+    const names = new Set();
+    const normalizedTags = [];
+    for (const tag of tags) {
+      if (!Array.isArray(tag) || tag.length !== 2) return null;
+      const [name, rank] = tag;
+      if (typeof name !== 'string' || !abilityIndex?.has(name) || names.has(name) || !integerIn(rank, 0, 4)) return null;
+      names.add(name);
+      normalizedTags.push([name, rank]);
+    }
+
+    const name = cleanText(input.name, 20);
+    const latin = cleanText(input.latin === undefined ? '' : input.latin, 40);
+    const role = cleanText(input.role === undefined ? '' : input.role, 12);
+    const region = cleanText(input.region === undefined ? '' : input.region, 12);
+    const wish = cleanText(input.wish === undefined ? '' : input.wish, 40);
+    const note = cleanText(input.note === undefined ? '' : input.note, 120, true);
+    if (!name || [latin, role, region, wish, note].includes(null) || !validImage(image)) return null;
+
+    return {
+      id: cardId, name, latin, female, birthYear, age, life, role, region, tier,
+      attr: [...attr], tags: normalizedTags, wish, note,
+      image: image === null ? null : { mode: image.mode, data: image.data }, created, updated
+    };
+  }
+
+  function normalizeRegistry(input, abilityIndex) {
+    const cards = [];
+    if (object(input) && input.v === 1 && Array.isArray(input.cards)) {
+      const ids = new Set();
+      for (const entry of input.cards) {
+        if (!object(entry) || ids.has(entry.id)) continue;
+        const card = normalizeCard(entry, abilityIndex);
+        if (card === null) continue;
+        cards.push(card);
+        ids.add(card.id);
+        if (cards.length === MAX_CARDS) break;
+      }
+    }
+    return { v: 1, cards };
+  }
+
+  function contentKey(card) {
+    const { name, latin, female, birthYear, age, life, role, region, tier, attr, tags, wish, note, image } = card;
+    return JSON.stringify({
+      name, latin, female, birthYear, age, life, role, region, tier, attr, tags, wish, note,
+      image: image === null ? null : { mode: image.mode, data: image.data }
+    });
+  }
+
+  function encodeBase64Url(bytes) {
+    return toBase64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeBase64Url(value) {
+    if (!/^[A-Za-z0-9_-]+$/.test(value) || value.length % 4 === 1) return null;
+    const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - value.length % 4) % 4);
+    return fromBase64(padded);
+  }
+
+  async function boundedStream(bytes, transform) {
+    const reader = new root.Blob([bytes]).stream().pipeThrough(transform).getReader();
+    const chunks = [];
+    let size = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > MAX_PAYLOAD_BYTES) {
+          await reader.cancel();
+          return null;
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    const output = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      output.set(chunk, offset);
+      offset += chunk.length;
+    }
+    return output;
+  }
+
+  async function exportCode(card, abilityIndex) {
+    const normalized = normalizeCard(card, abilityIndex);
+    if (!normalized) return null;
+    const bytes = new root.TextEncoder().encode(contentKey(normalized));
+    if (bytes.length > MAX_PAYLOAD_BYTES) return null;
+    try {
+      const packed = await boundedStream(bytes, new root.CompressionStream('deflate-raw'));
+      if (packed) return CODE_PREFIX + encodeBase64Url(packed);
+    } catch {
+      // Older browsers can send the same payload as plain UTF-8.
+    }
+    return CODE_PREFIX + PLAIN_MARKER + encodeBase64Url(bytes);
+  }
+
+  async function importCode(value, abilityIndex) {
+    if (typeof value !== 'string' || value.length > MAX_CODE_LENGTH + 64) return null;
+    const code = value.trim();
+    if (!code.startsWith(CODE_PREFIX) || code.length > MAX_CODE_LENGTH) return null;
+    const body = code.slice(CODE_PREFIX.length);
+    const plain = body.startsWith(PLAIN_MARKER);
+    const packed = decodeBase64Url(plain ? body.slice(1) : body);
+    if (!packed || packed.length > MAX_PAYLOAD_BYTES) return null;
+
+    try {
+      const bytes = plain ? packed : await boundedStream(packed, new root.DecompressionStream('deflate-raw'));
+      if (!bytes) return null;
+      const data = JSON.parse(new root.TextDecoder('utf-8', { fatal: true }).decode(bytes));
+      if (!object(data)) return null;
+      return normalizeCard({ ...data, id: ID_BASE + 1, created: 0, updated: 0 }, abilityIndex);
+    } catch {
+      return null;
+    }
+  }
+
+  const hashConstants = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function rotateRight(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+
+  function sha256Fallback(bytes) {
+    const message = new Uint8Array(Math.ceil((bytes.length + 9) / 64) * 64);
+    message.set(bytes);
+    message[bytes.length] = 128;
+    const view = new DataView(message.buffer);
+    const bits = bytes.length * 8;
+    view.setUint32(message.length - 8, Math.floor(bits / 0x100000000));
+    view.setUint32(message.length - 4, bits);
+    const state = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const words = new Uint32Array(64);
+
+    for (let offset = 0; offset < message.length; offset += 64) {
+      for (let i = 0; i < 16; i++) words[i] = view.getUint32(offset + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const before = words[i - 15];
+        const recent = words[i - 2];
+        const sigma0 = rotateRight(before, 7) ^ rotateRight(before, 18) ^ (before >>> 3);
+        const sigma1 = rotateRight(recent, 17) ^ rotateRight(recent, 19) ^ (recent >>> 10);
+        words[i] = words[i - 16] + sigma0 + words[i - 7] + sigma1;
+      }
+
+      let [a, b, c, d, e, f, g, h] = state;
+      for (let i = 0; i < 64; i++) {
+        const sum1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
+        const choose = (e & f) ^ (~e & g);
+        const next = h + sum1 + choose + hashConstants[i] + words[i];
+        const sum0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
+        const majority = (a & b) ^ (a & c) ^ (b & c);
+        h = g;
+        g = f;
+        f = e;
+        e = (d + next) >>> 0;
+        d = c;
+        c = b;
+        b = a;
+        a = (next + sum0 + majority) >>> 0;
+      }
+      [a, b, c, d, e, f, g, h].forEach((value, index) => { state[index] += value; });
+    }
+    return Array.from(state, value => value.toString(16).padStart(8, '0')).join('');
+  }
+
+  async function hashCard(card) {
+    const bytes = new root.TextEncoder().encode(contentKey(card));
+    try {
+      if (root.crypto?.subtle) {
+        const digest = new Uint8Array(await root.crypto.subtle.digest('SHA-256', bytes));
+        return Array.from(digest, value => value.toString(16).padStart(2, '0')).join('');
+      }
+    } catch {
+      // Keep the same digest where SubtleCrypto cannot run.
+    }
+    return sha256Fallback(bytes);
+  }
+
+  root.HBCustomCore = Object.freeze({
+    ID_BASE, ID_MAX, MAX_CARDS, isCustomId, normalizeCard, normalizeRegistry, contentKey, hashCard, exportCode, importCode
+  });
+})(globalThis);
+
+</script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -3571,7 +4507,8 @@ const HISTORICAL_CATEGORIES=['科学家','哲学家','国家或政府首脑','�
 // Only people whose whole life is known: the living are left out.
 const CHIANG_ID=88202537867;
 const BUFFETT_ID=100_000_000_001;
-const supportedPersonId=id=>id===BUFFETT_ID||(id>=1&&id<=TOTAL);
+const nativePersonId=id=>id===BUFFETT_ID||(id>=1&&id<=TOTAL);
+const supportedPersonId=id=>nativePersonId(id)||customCards.has(id);
 // ---- 网络迷因卡：只收录在此清单里的人，稀有度由 MEME_SCORE 决定，名声排名由 MEME_FAME 决定 ----
 const MEME_SPEC=[[97700000001,168,1580],[97700000002,168,3100],[97700000003,168,3400],[97700000004,168,820],[97700000005,168,1920],[97700000006,168,920],[97700000007,168,2600],[97700000008,168,4200],[97700000009,168,380],[97700000010,152,5400],[97700000011,152,8600],[97700000012,152,9800],[97700000013,152,11200],[97700000014,152,7400],[97700000015,152,9200],[97700000016,152,4600],[97700000017,152,4900],[97700000018,152,1350],[97700000019,152,2900],[97700000020,152,3200],[97700000021,152,4100],[97700000022,152,3600],[97700000023,152,2300],[97700000024,152,3800],[97700000025,152,4400],[97700000026,152,6200],[97700000027,152,680],[97700000028,130,8400],[97700000029,130,16500],[97700000030,130,7200],[97700000031,130,28000],[97700000032,130,24000],[97700000033,130,19500],[97700000034,130,12800],[97700000035,130,14200],[97700000036,130,21000],[97700000037,130,6400],[97700000038,130,18500],[97700000039,130,15800],[97700000040,130,17200],[97700000041,130,18800],[97700000042,130,13600],[97700000043,130,14900],[97700000044,130,16200],[97700000045,130,5800],[97700000046,130,4800],[97700000047,130,2700],[97700000048,130,890],[97700000049,130,7600],[97700000050,130,5200]];
 const MEME_SCORE=new Map(MEME_SPEC.map(([raw,score])=>[__u(raw),score]));
@@ -3871,6 +4808,22 @@ const ABILITIES = TRAITS.map(([name,description,examples],seed)=>({seed,name,des
     return {...ability,multiplier:BigInt(multiplier),offset:BigInt(Math.floor(rng()*TOTAL))};
   });
 const ABILITY_INDEX_BY_NAME=new Map(ABILITIES.map(({name},i)=>[name,i]));
+const CUSTOM_STORE='100b-custom-cards-v1',customCore=window.HBCustomCore;
+const customCards=new Map();
+let customRaw=null,nextCustomId=customCore?.ID_BASE+1;
+function nextRegistryId(cards,next){
+  const minimum=Math.max(customCore.ID_BASE,...cards.map(card=>card.id))+1;
+  return Number.isInteger(next)&&next>=minimum&&next<=customCore.ID_MAX+1?next:minimum;
+}
+try{
+  customRaw=localStorage.getItem(CUSTOM_STORE);
+  const raw=JSON.parse(customRaw);
+  const {cards}=customCore.normalizeRegistry(raw,ABILITY_INDEX_BY_NAME);
+  for(const card of cards)customCards.set(card.id,card);
+  nextCustomId=nextRegistryId(cards,raw?.nextId);
+}catch{}
+const idFromKey=key=>Number(key.split(':')[0]);
+const isCustomKey=key=>customCore?.isCustomId(idFromKey(key))===true;
 // Hand-authored biographies keyed by the existing person ID.
 const HISTORICAL_PROFILES = {
   [BUFFETT_ID]:[[83,156,75,null,52,109],[],[["交易",6,132],["耐心",35,0],["数量直觉",102,0],["会计",2729,216],["专注力",8194,0],["预判",16371,204],["协商",59890,228],["自律",217943,0],["写作",765312,252],["抗压力",2934784,0],["合作性",29834183,0],["幽默感",117462083,0]],[[0,"想再攒一点钱，多买几股。","I want to save a little more and buy a few more shares."],[216,"想找到一家过十年我还愿意持有的公司。","I want to find a company I’d still be happy to own in ten years."],[900,"希望孩子们把我留下的股票，用在真正需要的人身上。","I hope my children use the shares I leave behind to help people who truly need it."]],"结合其长期投资、经营和慈善事迹设计的游戏数值。","https://www.berkshirehathaway.com/news/dec0126.pdf"],
@@ -6639,6 +7592,7 @@ function baseIdentityOf(id){
 const CHIANG_ROLES=[[1906,'学生'],[1911,'军人'],[1924,'军校校长'],[1926,'统帅'],[1928,'国民政府主席'],[1937,'统帅'],[1943,'国民政府主席'],[1948,'总统']];
 const WU_ZETIAN_ROLES=[[637,'才人'],[649,'尼姑'],[652,'昭仪'],[655,'皇后'],[684,'皇太后'],[690,'皇帝']];
 function snapshot(identity,age){
+  if(identity.custom)return customSnapshot(identity);
   const {id,birth,month,profile,life}=identity;
   const year=birth+Math.floor((month+age)/12);
   const historical=identity.historical;
@@ -6664,6 +7618,12 @@ const SPECIAL_PEOPLE={
 };
 for(const sp of Object.values(SPECIAL_PEOPLE))if(sp.latin)NAME_LATIN.set(sp.name,sp.latin);
 function identityOf(id){
+  const custom=customCards.get(id);
+  if(custom){
+    const birth=custom.birthYear,region=custom.region;
+    return {id,custom,name:custom.name,birth,month:0,birthMonth:birth*12,maxAge:custom.age,
+      life:custom.life,region:'',place:region,female:custom.female,profile:'modern'};
+  }
   const base=baseIdentityOf(id),sp=SPECIAL_PEOPLE[id];
   return sp?{...base,...(sp.name?{name:sp.name}:{}),...(sp.female!==undefined?{female:sp.female}:{}),life:sp.life,maxAge:sp.life}:base;
 }
@@ -6673,6 +7633,20 @@ function specialSnapshot(p){
   const tags=sp.tags.map(([name,tier],k)=>({i:ABILITY_INDEX_BY_NAME.get(name),rank:Math.max(1,Math.floor(RARITIES[tier].threshold*(.3-k*.02))),tier}));
   const x=TIER_X[4]*.4; // just inside UR, like a famous person's card
   return {...p,role:sp.role,attributes,tags,x,score:scoreForX(x),tier:4};
+}
+function customSnapshot(identity){
+  const {custom,birth,life}=identity,{age,tier}=custom;
+  const attributes=ATTRIBUTES.map(({name},i)=>{
+    const score=custom.attr[i],rank=rankForScore(score);
+    return {name,score,rank,scoreRank:rank,tier:tierForRank(rank)};
+  });
+  const tags=custom.tags.map(([name,tier],i)=>({
+    i:ABILITY_INDEX_BY_NAME.get(name),tier,rank:Math.max(1,Math.floor(RARITIES[tier].threshold*(.3-i*.02))),
+  }));
+  const x=tier===0?N_SCORE_X[49]:tier===4?TIER_X[4]*.4:Math.sqrt(TIER_X[tier]*TIER_X[tier+1]);
+  return {...identity,age,tier,x,score:scoreForX(x),year:birth+Math.floor(age/12),
+    remaining:life===null?null:life-age,nation:custom.region,era:'',role:custom.role,
+    wish:custom.wish,wishId:0,attributes,tags,art:'modern'};
 }
 function drawSnapshot(identity){
   const value=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
@@ -7213,7 +8187,7 @@ function rememberWish(history,id){
 }
 function applyWish(person,id){
   // Replace the old wish on this version of the card even if a gift supplied it explicitly.
-  if(historicalProfile(person.id)||person.id===CHIANG_ID||person.wishId===WU_ZETIAN_EMPRESS_WISH.id)return person;
+  if(person.custom||historicalProfile(person.id)||person.id===CHIANG_ID||person.wishId===WU_ZETIAN_EMPRESS_WISH.id)return person;
   const wish=WISH_BY_ID[id];
   if(!wish||wish.kind!==person.wishKind)return person;
   const next=person.historical&&wish.kind==='famous'
@@ -7899,6 +8873,7 @@ function pxPaint(canvas,scene,t){
   canvas._pxImage.data.set(pxFrameData);ctx.putImageData(canvas._pxImage,0,0);
 }
 const portraitCache=new Map(),pxLive=new Map();
+const customPortraits=new Map();
 let pxTimer=0;
 const pxSeen=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){const live=pxLive.get(e.target);if(live)live.visible=e.isIntersecting;}}):null;
 function pxTick(){
@@ -7909,11 +8884,31 @@ function pxTick(){
   }
   if(!pxLive.size){clearInterval(pxTimer);pxTimer=0;}
 }
-function portrait(canvas,p){
+function drawCustomPortrait(canvas,p){
+  let cached=customPortraits.get(p.id);
+  if(!cached||cached.data!==p.custom.image.data){
+    const data=p.custom.image.data,image=new Image();
+    const ready=new Promise(resolve=>{
+      image.onload=()=>resolve(image);image.onerror=()=>resolve(null);
+      image.src=data;
+    });
+    cached=cachePut(customPortraits,p.id,{data,ready},48);
+  }
+  return cached.ready.then(image=>{
+    if(!image){pxPaint(canvas,pxBuild(p),0);return;}
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.imageSmoothingEnabled=p.custom.image.mode==='photo';
+    if(ctx.imageSmoothingEnabled)canvas.style.imageRendering='auto';
+    ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  });
+}
+function portrait(canvas,p,{still=false}={}){
+  if(p.custom?.image)return drawCustomPortrait(canvas,p);
   const key=`${p.id}:${p.age}`;let scene=portraitCache.get(key);
   if(!scene){scene=pxBuild(p);cachePut(portraitCache,key,scene,mobileRender?48:120);}
-  pxPaint(canvas,scene,performance.now()/1000);
-  if(motion.matches)return;
+  pxPaint(canvas,scene,still?0:performance.now()/1000);
+  if(still||motion.matches)return;
   pxLive.set(canvas,{scene,visible:true,gone:0});pxSeen?.observe(canvas);
   if(!pxTimer)pxTimer=setInterval(pxTick,110);
 }
@@ -9218,7 +10213,7 @@ function historicalStage(identity,age){
 // Collection rules: the exact same person at the exact same age counts as a duplicate.
 // The same person at a different age is a different card and can be collected again.
 function ownedHistoricalStages(keys){
-  return new Set(Array.isArray(keys)?keys.filter(validKey):[]);
+  return new Set(Array.isArray(keys)?keys.filter(key=>validKey(key)&&!isCustomKey(key)):[]);
 }
 const FAMOUS_UR_SHARE=(()=>{const famous=new Set(HISTORICAL_TIERS[4].map(([,e])=>e.identity.id)).size,ordinary=GIFT_BLOCKS.filter(([t])=>t===4).reduce((s,b)=>s+b[2],0);return famous/(famous+ordinary);})();
 function drawNamedCandidate(tier,weights,owned=new Set(),groups=null){
@@ -9622,11 +10617,13 @@ function advanceDrama(state,person,queue){
 }
 
 const STORE='human-archive-pixel-2';
+const saveListeners=new Set();
 let storageIssue=false;
 let hadArchiveSave=false;
-function validKey(key){
+function validKey(key,registry=customCards){
   if(typeof key!=='string'||!/^\d{1,12}:\d{1,4}$/.test(key))return false;
   const [id,age]=key.split(':').map(Number);
+  if(isCustomKey(key))return registry.has(id)&&key===`${id}:${registry.get(id).age}`;
   return supportedPersonId(id)&&age<122*12&&!retiredHistoricalIds.has(id);
 }
 function validPackKey(key){
@@ -9637,7 +10634,7 @@ function validPackKey(key){
     [1,3,5,10].includes(Number(cards));
 }
 function validPack(keys){
-  return Array.isArray(keys)&&[1,5].includes(keys.length)&&keys.every(validKey);
+  return Array.isArray(keys)&&[1,5].includes(keys.length)&&keys.every(key=>validKey(key)&&!isCustomKey(key));
 }
 const BASIC_PACK='base:1',BASE_START=10;
 // a pity that was never saved belongs to a player who started before it existed: off
@@ -9647,18 +10644,20 @@ function readUrPity(value,keys,gifted){
   const gifts=new Set(gifted);
   return keys.some(key=>!gifts.has(key)&&loadPerson(key).tier===4)?-1:0;
 }
-function load(){
+function load(rawSave,registry=customCards){
+  const checking=rawSave!==undefined;
   const fresh={keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:dramaState(),packs:{'base:1':BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:'base:1',market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}};
   try{
-    const raw=JSON.parse(localStorage.getItem(STORE));
+    const raw=checking?rawSave:JSON.parse(localStorage.getItem(STORE));
     if(!raw)return fresh;
-    const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(validKey))]:[];
+    const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(key=>validKey(key,registry)))]:[];
+    const nativeKeys=keys.filter(key=>!isCustomKey(key));
     const present=new Set(keys);
     const favorites=Array.isArray(raw.favorites)?[...new Set(raw.favorites.filter(key=>present.has(key)))]:[];
     const validWish=id=>Number.isInteger(id)&&id>=0&&id<WISH_BY_ID.length;
     const cardWishes=Object.fromEntries(Object.entries(raw.cardWishes??{}).filter(([key,id])=>present.has(key)&&validWish(id)&&id>0));
     const wishHistory=Array.isArray(raw.wishHistory)?raw.wishHistory.slice(-RECENT_WISH_LIMIT).map(id=>validWish(id)?id:0):
-      keys.slice(-RECENT_WISH_LIMIT).map(key=>applyWish(loadPerson(key),cardWishes[key]).wishId);
+      nativeKeys.slice(-RECENT_WISH_LIMIT).map(key=>applyWish(loadPerson(key),cardWishes[key]).wishId);
     const drama=dramaState(raw.drama);
     const packs=Object.fromEntries(Object.entries(raw.packs??{}).filter(([key,count])=>validPackKey(key)&&Number.isInteger(count)&&count>0));
     if(raw.baseLimited!==true)packs['base:1']=BASE_START; // the basic pack used to be endless: every player starts the limited version with ten
@@ -9673,7 +10672,7 @@ function load(){
     const pastLives=Object.fromEntries(Object.entries(raw.pastLives??{}).filter(([key,name])=>present.has(key)&&typeof name==='string').map(([key,name])=>[key,name.slice(0,20)]));
     const nameOverrides=Object.fromEntries(Object.entries(raw.nameOverrides??{}).filter(([key,name])=>present.has(key)&&typeof name==='string').map(([key,name])=>[key,name.slice(0,20)]));
     const gifted=Array.isArray(raw.gifted)?raw.gifted.filter(key=>present.has(key)):[];
-    const urPity=readUrPity(raw.urPity,keys,gifted);
+    const urPity=readUrPity(raw.urPity,nativeKeys,gifted);
     // a pre-drawn pack keeps all of its cards, so neither a reload nor a detour can redraw it
     const readPending=p=>validPack(p?.cards)?{cards:p.cards.slice(0,1),queue:validDramaQueue(p.queue),name:typeof p.name==='string'?p.name.slice(0,20):undefined,wishId:p.wishId,pack:validPackKey(p.pack)?p.pack:'base:1',
       rest:Array.isArray(p.rest)&&p.rest.length<10&&p.rest.every(c=>c&&validPack([c.key])&&Number.isInteger(c.tier))?p.rest.map(c=>({key:c.key,wishId:c.wishId,queue:validDramaQueue(c.queue),tier:c.tier})):undefined}:null;
@@ -9689,19 +10688,29 @@ function load(){
         pending=null;
       }
     }
-    hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
-    return {keys,favorites,wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,keys),pitySR:readPity(raw.pitySR,.5,keys),urPity};
-  }catch{
+    if(!checking)hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
+    return {keys,favorites,wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,nativeKeys),pitySR:readPity(raw.pitySR,.5,nativeKeys),urPity};
+  }catch(error){
+    if(checking)throw error;
     storageIssue=true;
     return fresh;
   }
 }
 let save=load();
 const isNamesakeCard=key=>Object.hasOwn(save.nameOverrides,key);
-const loadCollectedPerson=key=>{const person=applyWish(loadPerson(key),save.cardWishes[key]),name=save.nameOverrides?.[key];return name?{...person,name}:person;};
+const loadCollectedPerson=key=>{const person=applyWish(loadPerson(key),save.cardWishes[key]),name=save.nameOverrides?.[key];return name&&!person.custom?{...person,name}:person;};
+function notifySaved(value){
+  if(!saveListeners.size)return;
+  const snapshot=structuredClone(value);
+  for(const cb of [...saveListeners]){
+    try{Promise.resolve(cb(structuredClone(snapshot))).catch(()=>{});}catch{}
+  }
+}
 function storeSave(){
   try{localStorage.setItem(STORE,JSON.stringify(save));storageIssue=false;}
-  catch{storageIssue=true;}
+  catch{storageIssue=true;return false;}
+  notifySaved(save);
+  return true;
 }
 const LEVEL_START=[40000,10000,400,20,1],LEVEL_FULL=BASE_CARD_WEIGHTS.slice(),LEVEL_REFERENCE=100,LEVEL_CELLS=10,LEVEL_CHARGE=[1,2,4,8,16];
 function originalLevelWeights(lv){
@@ -9888,7 +10897,7 @@ function tr(s,lang=LANG){
 const I18N_ATTRS=['aria-label','title','placeholder','alt'];
 const i18nSrc=new WeakMap();
 function trNode(node){
-  if((node.nodeType===1?node:node.parentElement)?.closest('#binderSort'))return;
+  if((node.nodeType===1?node:node.parentElement)?.closest('#binderSort,[translate="no"]'))return;
   if(node.nodeType===3){
     const v=node.nodeValue,known=i18nSrc.get(node);
     if(known&&v===known.out)return;
@@ -9910,7 +10919,7 @@ function trNode(node){
   }
 }
 function trAttrs(el){
-  if(el.id==='binderSort')return;
+  if(el.closest('#binderSort,[translate="no"]'))return;
   for(const a of I18N_ATTRS){
     const v=el.getAttribute(a);if(!v)continue;
     const key='__i18n_'+a,known=el[key];
@@ -9920,7 +10929,7 @@ function trAttrs(el){
   }
 }
 // the game's own <script> text is never page text: skipping it saves converting megabytes on a language change
-const I18N_SKIP={acceptNode:n=>n.nodeName==='SCRIPT'||n.nodeName==='STYLE'||n.id==='binderSort'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+const I18N_SKIP={acceptNode:n=>n.nodeName==='SCRIPT'||n.nodeName==='STYLE'||n.matches?.('#binderSort,[translate="no"]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
 let i18nObserver=null;
 function i18nWatch(){
   i18nObserver?.disconnect();
@@ -12048,6 +13057,7 @@ function formatRemaining(months){
 }
 const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function birthplaceMarkup(p){
+  if(p.custom)return `<bdi translate="no">${LANG==='en'?'Born in ':'出生于'}${safe(p.custom.region||'—')}</bdi>`;
   return `<bdi>出生于${safe(p.nation||p.place)}</bdi>`;
 }
 function birthLabel(p){
@@ -12064,6 +13074,7 @@ const serial=p=>`<span class="serial">NO. ${String(p.id).padStart(11,'0')}</span
 const views={home:byId('homeView'),result:byId('resultView'),binder:byId('binderView'),market:byId('marketView'),trophy:byId('trophyView')};
 const stage=byId('stage'),pouch=byId('pouch'),card=byId('personCard'),cardStage=byId('cardStage'),dialog=byId('dialog'),packWrap=byId('packWrap');
 let screen='home',viewed=null,resultSource='home',binderReturn=null,opening=false,binderFilter=false,binderTier=null,binderPage=0,returnFocus=null;
+let binderCustom=false;
 const BINDER_PAGE=20;
 const baseBatchButton=byId('baseBatchButton'),BATCH_UNLOCK_LEVEL=20;
 const canBatchOpen=()=>save.level.lv>=BATCH_UNLOCK_LEVEL&&save.currentPack===BASIC_PACK&&shownCount(BASIC_PACK)>0;
@@ -12155,7 +13166,7 @@ function counters(){
   const count=`已开启 <strong>${number(save.draws)}</strong> 包`;
   const suffix=storageIssue?' · 当前浏览器未能保存进度':'';
   byId('homeCount').innerHTML=count+suffix;
-  {const fresh=!save.draws&&!save.keys.length,body=document.body.classList; // a new player's home fills in two seconds after the first pack opens
+  {const fresh=!save.draws&&!save.keys.some(key=>!isCustomKey(key)),body=document.body.classList; // a new player's home fills in two seconds after the first pack opens
     if(fresh)body.add('fresh');else if(body.contains('fresh')&&!freshTimer)freshTimer=setTimeout(()=>body.remove('fresh'),2000);}
 }
 function updateFavoriteButton(button,active){
@@ -12246,6 +13257,7 @@ function allTags(){
 const UR_MOTES=Array.from({length:16},(_,i)=>{const r=randomFor(77+i,0x51);return `<i class="${r()<.35?'star':''}" style="--x:${(4+r()*92).toFixed(1)}%;--d:${(5+r()*5).toFixed(2)}s;--t:${(-r()*10).toFixed(2)}s;--s:${(.6+r()*.9).toFixed(2)};--h:${Math.floor(r()*360)}deg;--w:${((r()-.5)*24).toFixed(1)}px"></i>`;}).join('');
 // famous people keep their own name outside Chinese
 function nameOf(p){
+  if(p.custom)return LANG==='en'&&p.custom.latin?p.custom.latin:p.name;
   if((LANG==='zh'||LANG==='zh-Hant')&&p.profile==='japan'&&!p.historical&&p.name!==save.nameOverrides?.[personKey(p)]){
     const [given,family]=p.name.split('·');
     if(family)return family+given;
@@ -12267,28 +13279,35 @@ function renderPerson(p,source,animate=false,cue=null){
   const lifeRarity=RARITIES[lifeTier].key;
   const ageApprox='';
   const origin=birthplaceMarkup(p)+(p.era?` · <span>${safe(p.era)}</span>`:'');
-  const role=p.role?' · '+safe(p.role):'';
+  const role=p.role?' · '+(p.custom?`<span translate="no">${safe(p.role)}</span>`:safe(p.role)):'';
   const grade=RARITIES[p.tier].key;
   cardStage.className='card-stage '+grade+(reveal?'':' lit')+(quick?' batch-rarity':'');
   card.className=`card rarity-frame ${grade}${reveal?' hold':''}${quick?' batch-flip':''}`;
   renderCardStack(source==='home'&&revealTotal>1?revealTotal:0,reveal);
   card.innerHTML=`<div class="card-body">${[1,2,3].map(z=>`<i class="edge" style="--z:-${z}px"></i>`).join('')}${reveal&&p.tier?'<div class="card-back" aria-hidden="true"></div>':''}<div class="card-inner">${reveal&&p.tier===4?'<div class="foil-skin" aria-hidden="true"><i></i></div>':''}${p.tier===3?`<div class="twinkles" aria-hidden="true">${'<i></i>'.repeat(11)}</div>`:''}${p.tier===4?`<div class="ur-motes" aria-hidden="true">${UR_MOTES}</div>`:''}<div class="portrait"><canvas width="672" height="352" aria-hidden="true"></canvas><div class="portrait-meta">${serial(p)}</div></div>
-    <div class="record"><div class="record-content"><div class="name-row"><span class="rarity name-grade ${grade}">${grade}</span><h2 id="personName" tabindex="-1">${safe(nameOf(p))}</h2><span class="card-score" aria-label="${p.score} 分">${p.score}</span></div><p class="origin"><span>${birthLabel(p)}出生</span> · ${origin}<br>${calendar(p.year)} · ${p.female?'女':'男'}${role}</p>
+    <div class="record"><div class="record-content"><div class="name-row"><span class="rarity name-grade ${grade}">${grade}</span><h2 id="personName" tabindex="-1"${p.custom?' translate="no"':''}>${safe(nameOf(p))}</h2><span class="card-score" aria-label="${p.score} 分">${p.score}</span></div><p class="origin"><span>${birthLabel(p)}出生</span> · ${origin}<br>${calendar(p.year)} · ${p.female?'女':'男'}${role}</p>
     <dl class="life"><div><dt>抽到时</dt><dd>${formatAge(p.age)}</dd></div><div><dt>还能活</dt><dd>${lifeKnown?ageApprox+formatRemaining(p.remaining):'—'}</dd></div><div class="life-span ${lifeTier?'rare-life '+lifeRarity:''}"><dt><button type="button" class="life-rank-trigger" data-life-rank aria-label="一生寿命，查看寿命排名">一生寿命${badge(lifeTier)}</button></dt><dd>${lifeKnown?ageApprox+formatAge(p.life):'未详'}</dd></div></dl>
-    ${lifeKnown?`<div class="life-line ${lifeTier?lifeRarity:''}" role="progressbar" aria-label="已度过的寿命" aria-valuenow="${Math.round(100*p.age/p.life)}"><i style="width:${(100*p.age/p.life).toFixed(2)}%"></i></div>`: ''}
-    ${p.wish?`<p class="wish"><b>此时的愿望</b>「${safe(p.wish)}」</p>`:''}
+    ${lifeKnown?`<div class="life-line ${lifeTier?lifeRarity:''}" role="progressbar" aria-label="已度过的寿命" aria-valuenow="${p.life?Math.round(100*p.age/p.life):0}"><i style="width:${p.life?(100*p.age/p.life).toFixed(2):0}%"></i></div>`: ''}
+    ${p.wish?`<p class="wish"><b>此时的愿望</b>${p.custom?`<span translate="no">「${safe(p.wish)}」</span>`:`「${safe(p.wish)}」`}</p>`:''}
     ${radarMarkup(p.attributes)}
     <div class="tags-heading"><strong>天赋</strong></div>${tags?`<div class="tag-row${shown===2?' two':''}">${tags}</div>`:`<p class="no-rare">无</p>`}</div></div></div></div>`;
   if(LANG!=='zh')trNode(card);
   if(reveal&&p.tier)prepareCardBackArt();
   const portraitBox=card.querySelector('.portrait'),baseCanvas=portraitBox.querySelector('canvas');
+  if(p.custom)portraitBox.insertAdjacentHTML('beforeend','<span class="hb-custom-badge">自制</span>');
   portrait(baseCanvas,p);
   byId('resultBackLabel').textContent=source==='binder'?'返回图鉴':source==='gift'?'返回':'返回开包';
   updateAgain(source);
   ctaRow.hidden=source==='binder'||source==='gift'||batchOpening;
   card.inert=batchOpening;
   byId('favoriteButton').disabled=batchOpening;
-  byId('shareRow').hidden=source!=='binder'||isNamesakeCard(personKey(p));
+  byId('shareRow').hidden=source!=='binder'||!p.custom&&isNamesakeCard(personKey(p));
+  shareButton.hidden=!!p.custom;
+  for(const id of ['hb-edit-card','hb-share-card']){
+    const button=byId(id);
+    button.hidden=!p.custom;
+    button.dataset.id=p.custom?p.id:'';
+  }
   favoriteState();counters();show('result');
   fitCardText();
   if(!batchOpening)byId('personName').focus({preventScroll:true});
@@ -12488,8 +13507,9 @@ function drawFromPack(key,state=save.drama,lv=save.level.lv){
   const baseWeights=pityWeights(kind.weights),weights=urPityWeights(baseWeights,lv);
   const keepUR=weights!==baseWeights;
   if(kind.filter)return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};
-  const recentNames=new Set(save.keys.slice(-99).map(item=>identityOf(Number(item.split(':')[0])).name));
-  if(!save.draws&&!save.keys.length){ // a new player's very first card is always an N
+  const nativeKeys=save.keys.filter(key=>!isCustomKey(key));
+  const recentNames=new Set(nativeKeys.slice(-99).map(item=>identityOf(idFromKey(item)).name));
+  if(!save.draws&&!nativeKeys.length){ // a new player's very first card is always an N
     for(let i=0;i<12;i++){const first=drawDramaticPack(state,save.wishHistory,[1,0,0,0,0],recentNames,new Set(),kind.groups);if(first.person.tier===0)return first;}
   }
   const got=drawDramaticPack(state,save.wishHistory,weights,recentNames,ownedHistoricalStages(save.keys),kind.groups,keepUR);
@@ -12976,6 +13996,7 @@ function renderBinder(){
   const list=byId('binderList');
   const favored=new Set(save.favorites);
   let keys=binderFilter?save.keys.filter(key=>favored.has(key)):save.keys;
+  if(binderCustom)keys=keys.filter(isCustomKey);
   if(binderTier!==null)keys=keys.filter(key=>keyTier(key)===binderTier);
   const sortIndex=Number(binderSortSelect.value)-1;
   const ordered=keys.slice().reverse();
@@ -12984,8 +14005,9 @@ function renderBinder(){
   }
   tierFilter.classList.toggle('active',binderTier!==null);
   tierFilter.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.tier)===binderTier)));
-  byId('allTab').setAttribute('aria-pressed',String(!binderFilter));
+  byId('allTab').setAttribute('aria-pressed',String(!binderFilter&&!binderCustom));
   byId('favoritesTab').setAttribute('aria-pressed',String(binderFilter));
+  byId('hb-custom-tab').setAttribute('aria-pressed',String(binderCustom));
   updateBinderCount();
   const pages=Math.max(1,Math.ceil(keys.length/BINDER_PAGE));binderPage=Math.min(binderPage,pages-1);
   const pager=byId('binderPager');pager.hidden=pages<=1;
@@ -13000,8 +14022,8 @@ function renderBinder(){
     const label=active?'取消收藏':'收藏档案';
     return `<article class="binder-card rarity-frame ${RARITIES[p.tier].key}" style="--i:${Math.min(i,12)}">
       <button type="button" class="binder-open" data-person="${key}">
-        <span class="thumb"><canvas width="336" height="176" aria-hidden="true"></canvas></span>
-        <span class="binder-meta"><strong>${safe(nameOf(p))}</strong><small>${birthplaceMarkup(p)} · <span>${Math.floor(p.age/12)||p.age}${p.age>=12?'岁':'个月'}</span></small></span>
+        <span class="thumb"><canvas width="336" height="176" aria-hidden="true"></canvas>${p.custom?'<span class="hb-custom-badge">自制</span>':''}</span>
+        <span class="binder-meta"><strong${p.custom?' translate="no"':''}>${safe(nameOf(p))}</strong><small>${birthplaceMarkup(p)} · <span>${Math.floor(p.age/12)||p.age}${p.age>=12?'岁':'个月'}</span></small></span>
       </button>
       <div class="portrait-meta binder-portrait-meta">${serial(p)}${cardGrade(p,key)}</div>
       <button type="button" class="binder-favorite favorite" data-favorite="${key}" aria-pressed="${active}" aria-label="${label}" title="${label}">${icon('heart')}</button>
@@ -13178,8 +14200,8 @@ byId('binderButton').addEventListener('click',()=>{
   if(opening||chestBusy||screen==='binder')return;
   sfx('nav');showBinder();
 });
-byId('allTab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderPage=0;renderBinder();});
-byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true;binderPage=0;renderBinder();});
+byId('allTab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=false;binderPage=0;renderBinder();});
+byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true;binderCustom=false;binderPage=0;renderBinder();});
 tierFilter.addEventListener('click',event=>{
   const button=event.target.closest('[data-tier]');
   if(!button)return;
@@ -13287,11 +14309,11 @@ const ENTRY_ICONS={
 };
 for(const el of document.querySelectorAll('[data-entry]'))el.innerHTML=ENTRY_ICONS[el.dataset.entry];
 
-/* ---------- market: the shelf resets every three minutes ---------- */
+/* ---------- market: the shelf resets every 5 minutes ---------- */
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const SHELF_INTERVAL=3*60*1000;
+const SHELF_INTERVAL=5*60*1000;
 const shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);
-const slotKey=now=>'3m#'+shelfSlot(now);
+const slotKey=now=>'5m#'+shelfSlot(now);
 const SHELF_WEIGHTS=[[30,'normal'],[12,'blue'],[6,'purple'],[2,'gold']];
 const shelfKinds=shelf=>Object.keys(PACK_KINDS).filter(k=>PACK_KINDS[k].shelf===shelf);
 const SHELF_TIER={normal:0,blue:1,purple:2,gold:3};
@@ -13322,13 +14344,14 @@ function readGoldClaimLevel(m){
   if(Number.isSafeInteger(m.goldClaimLevel)&&m.goldClaimLevel>=0)return m.goldClaimLevel;
   return Number.isSafeInteger(m.goldClaims)&&m.goldClaims>=0?m.goldClaims*10:0;
 }
+const GOLD_CLAIM_INTERVAL=10;
 function goldNeed(m){
-  // One free reward pack per level: claim each unlocked level sequentially without skipping.
-  return ((m.goldClaimLevel??0)|0)+1;
+  // Claim each unlocked milestone in order, including after a multi-level jump.
+  return (Math.floor((m.goldClaimLevel??0)/GOLD_CLAIM_INTERVAL)+1)*GOLD_CLAIM_INTERVAL;
 }
 const goldTaken=m=>save.level.lv<goldNeed(m);
-// five basic packs, taken again one minute after each claim
-const BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=60*1000;
+// five basic packs, taken again 2 minutes after each claim
+const BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=2*60*1000;
 const baseLeft=m=>Math.max(0,(m.baseAt??0)+BASE_CD-Date.now());
 function updateMarketDot(){
   const m=marketState(),free=(goldTaken(m)?0:1)+(baseLeft(m)?0:1)+m.offers.length-m.claimed.length,button=byId('marketButton');
@@ -13557,7 +14580,7 @@ const giftSeal=(()=>{
     const [ph,pl]=crypt(hi,lo,true),v=BigInt(ph)<<32n|BigInt(pl);
     if(v>>61n!==5n)return null;
     const id=Number(v&(1n<<37n)-1n)+1,age=Number(v>>37n&2047n),wish=Number(v>>48n&8191n);
-    if(!supportedPersonId(id)||wish>=WISH_BY_ID.length)return null;
+    if(!nativePersonId(id)||wish>=WISH_BY_ID.length)return null;
     return {id,age,wish};
   }
   const bits=code=>{let all=0n;for(const ch of code.replace(/-/g,''))all=all<<5n|BigInt(ALPHA.indexOf(ch));const out=[];for(let i=124;i>=0;i--)out.push(Number(all>>BigInt(i)&1n));return out;};
@@ -13567,7 +14590,7 @@ const giftSeal=(()=>{
 const isGifted=key=>(save.gifted??[]).includes(key);
 // ---- the picture: card art, name, the code, and a 12x12 mark that holds the code's bits ----
 const GIFT_W=600,GIFT_H=800,MARK={x:186,y:470,cell:19,n:12};
-function giftPicture(person,code,displayName=tr(nameOf(person))){
+function giftPicture(person,code,displayName=tr(nameOf(person)),art=null){
   const c=document.createElement('canvas');c.width=GIFT_W;c.height=GIFT_H;const g=c.getContext('2d');
   const tier=person.tier,F='system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif';
   const TINT=[['#eef1f6','#c7cfdc','#5d6678'],['#8cc4ff','#2f6fe0','#163f99'],['#d2b0ff','#7a3fe0','#3f1a8f'],['#ffe08a','#f39a1c','#9a4e05'],null][tier];
@@ -13582,15 +14605,16 @@ function giftPicture(person,code,displayName=tr(nameOf(person))){
   }
   const dark=TINT?TINT[2]:'#2a1450',light=tier>0;
   g.fillStyle=dark;g.fillRect(0,0,GIFT_W,14);g.fillRect(0,GIFT_H-14,GIFT_W,14);
-  const art=document.createElement('canvas');pxPaint(art,pxBuild(person),0);
+  if(!art){art=document.createElement('canvas');pxPaint(art,pxBuild(person),0);}
   g.fillStyle='#ffffff';g.fillRect(40,36,520,280);
-  g.imageSmoothingEnabled=false;g.drawImage(art,48,44,504,264);
+  g.imageSmoothingEnabled=person.custom?.image?.mode==='photo';g.drawImage(art,48,44,504,264);
   g.strokeStyle=dark;g.lineWidth=4;g.strokeRect(46,42,508,268);
   g.textAlign='center';g.textBaseline='middle';
   g.shadowColor=light?'#00000055':'transparent';g.shadowBlur=light?6:0;g.shadowOffsetY=light?2:0;
   g.fillStyle=light?'#ffffff':'#231c3a';g.font=`800 40px ${F}`;g.fillText(displayName,GIFT_W/2,358,500);
   g.font=`900 30px ${F}`;g.fillText(`${RARITIES[tier].key} · ${person.score}`,GIFT_W/2,408);
   g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
+  if(person.custom){g.font=`700 24px ${F}`;g.fillText(tr('自制'),GIFT_W/2,474);return c;}
   // the mark: a dark frame, then bits (dark = 1)
   const {x,y,cell,n}=MARK,size=cell*n;
   g.fillStyle='#ffffff';g.fillRect(x-cell*2,y-cell*2,size+cell*4,size+cell*4);
@@ -13635,7 +14659,7 @@ const shareButton=byId('shareButton');
 shareButton.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 7.5v11a2 2 0 0 0 2 2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>分享</span>`;
 let sharePicture=null;
 shareButton.addEventListener('click',()=>{
-  if(!viewed)return;
+  if(!viewed||viewed.custom)return;
   const key=personKey(viewed);
   if(isNamesakeCard(key))return;
   if(isGifted(key)){openDialog('分享','<p>只能分享自己打开卡包获得的卡片</p>');return;}
@@ -14208,7 +15232,7 @@ const TW=0,TB=1,TP=2,TO=3,TX=4;
 const attrTrack=(id,i,name,steps)=>({id,name,goal:n=>`拥有 ${n} 张${ATTRIBUTES[i].name}达到 R 的卡`,steps,value:s=>s.attr[i]});
 const TROPHY_TRACKS=[
   {id:'open',name:'开包',goal:n=>`开启 ${n} 包`,steps:[[50,TW],[300,TB],[1000,TP],[2500,TO],[3600,TX]],value:s=>save.draws},
-  {id:'cards',name:'收藏',goal:n=>`拥有 ${n} 张卡`,steps:[[50,TW],[300,TB],[1000,TP],[2500,TO],[3600,TX]],value:s=>save.keys.length},
+  {id:'cards',name:'收藏',goal:n=>`拥有 ${n} 张卡`,steps:[[50,TW],[300,TB],[1000,TP],[2500,TO],[3600,TX]],value:s=>s.cards},
   {id:'level',name:'等级',goal:n=>`升到 ${n} 级`,steps:[[10,TW],[30,TB],[80,TP],[110,TO],[160,TX]],value:s=>levelShown.lv},
   {id:'r',name:'R',goal:n=>`拥有 ${n} 张 R`,steps:[[10,TW],[100,TB],[300,TP],[800,TO],[1200,TX]],value:s=>s.tiers[1]},
   {id:'sr',name:'SR',goal:n=>`拥有 ${n} 张 SR`,steps:[[1,TW],[20,TB],[80,TP],[250,TO],[350,TX]],value:s=>s.tiers[2]},
@@ -14246,7 +15270,7 @@ const TROPHY_TRACKS=[
   {id:'refresh',retired:true,name:'挑剔',goal:n=>`刷新货架 ${n} 次`,steps:[[5,TW],[20,TB],[60,TP],[150,TO],[180,TX]],value:s=>tn('refresh')},
   {id:'past',name:'前世',goal:n=>`回忆起 ${n} 个前世`,steps:[[1,TB],[5,TP],[15,TO],[24,TX]],value:s=>Object.keys(save.pastLives??{}).length},
   {id:'namesake',name:'同名',goal:n=>`找到 ${n} 个同名的人`,steps:[[1,TB],[5,TP],[15,TO],[24,TX]],value:s=>Object.keys(save.nameOverrides??{}).length},
-  {id:'fav',name:'心头好',goal:n=>`收藏 ${n} 张卡`,steps:[[5,TW],[20,TB],[50,TP],[100,TO],[120,TX]],value:s=>save.favorites.length},
+  {id:'fav',name:'心头好',goal:n=>`收藏 ${n} 张卡`,steps:[[5,TW],[20,TB],[50,TP],[100,TO],[120,TX]],value:s=>save.favorites.filter(key=>!isCustomKey(key)).length},
   {id:'shares',name:'分享',goal:n=>`分享 ${n} 次卡片`,steps:[[1,TW],[5,TB],[20,TP],[50,TO],[60,TX]],value:s=>tn('shares')},
   {id:'gifts',name:'礼物',goal:n=>`领取 ${n} 份礼物`,steps:[[1,TB],[5,TP],[15,TO],[24,TX]],value:s=>tn('gifts')},
   {id:'ads',retired:true,name:'支持',goal:n=>`${n} 次`,steps:[[3,TW],[10,TB],[30,TP],[80,TO],[120,TX]],value:s=>tn('ads')},
@@ -14255,9 +15279,11 @@ const TROPHY_TRACKS=[
 const stepGoal=(track,k)=>track.steps[k][0],stepGrade=(track,k)=>k<0?-1:track.steps[k][1];
 const trophyMemo=new Map();
 function trophyStats(){
-  const s={tiers:[0,0,0,0,0],attr:[0,0,0,0,0,0],famous:0,old:0,now:0,elders:0,century:0,babies:0,gifted:0,genius:0,peak:0,hex:0,total:0};
+  const s={cards:0,tiers:[0,0,0,0,0],attr:[0,0,0,0,0,0],famous:0,old:0,now:0,elders:0,century:0,babies:0,gifted:0,genius:0,peak:0,hex:0,total:0};
   const places=new Map(),roles=new Set(),talents=new Set(),eras=[0,0,0,0,0];
   for(const key of save.keys){
+    if(isCustomKey(key))continue;
+    s.cards++;
     let m=trophyMemo.get(key);
     if(!m){
       try{const p=loadPerson(key);m={tier:p.tier,place:p.place,birth:p.birth,era:TROPHY_ERAS.filter(y=>p.birth>=y).length,life:p.life,age:p.age,role:p.role,hist:!!p.historical,attr:p.attributes.map(a=>a.tier),low:Math.min(...p.attributes.map(a=>a.score)),tags:p.tags.map(t=>[t.i,t.tier])};}
@@ -14355,7 +15381,7 @@ byId('trophyButton').addEventListener('click',showTrophies);
 document.body.dataset.screen??=screen;
 trophyReady=true;
 checkTrophies(trophyFirstRun);
-if(!save.draws&&!save.keys.length&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}
+if(!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}
 if(!save.sound){save.sound=true;storeSave();}
 document.addEventListener('keydown',event=>{if(event.key==='Tab')document.body.classList.add('kbd');});document.addEventListener('pointerdown',()=>document.body.classList.remove('kbd'));
 
@@ -14413,6 +15439,7 @@ function showAbout(){
   openDialog('关于',`<nav class="about-links">
     <a class="about-nav" href="/privacy" target="_blank" rel="noopener"><span class="about-nav-icon">${icon('shield')}</span><span>隐私政策</span><span class="about-chevron" aria-hidden="true">›</span></a>
     <a class="about-nav" href="/contact" target="_blank" rel="noopener"><span class="about-nav-icon">${icon('mail')}</span><span>联系</span><span class="about-chevron" aria-hidden="true">›</span></a>
+    <button type="button" class="about-nav" id="hb-backup"><span class="about-nav-icon">${icon('file')}</span><span>存档备份</span><span class="about-chevron" aria-hidden="true">›</span></button>
   </nav>`);
 }
 byId('aboutButton').addEventListener('click',()=>{
@@ -14559,6 +15586,1074 @@ initAuthorNote();
 fitTitle();
 fitDock();
 window.requestIdleCallback?.(prepareCardBackArt);
+
+// Workshop and backup bridge. Definitions are loaded before the archive's card keys.
+function closeDialog(){
+  dialogBack=null;
+  dialog.close();
+}
+function customError(zh,en){
+  return new Error(LANG==='en'?en:zh);
+}
+const badCard=()=>customError('自制卡数据无效。','Invalid custom card data.');
+const badBackup=()=>customError('存档格式无效。','Invalid archive format.');
+function writeArchiveEntries(entries){
+  const written=[];
+  try{
+    for(const [key,value] of entries){
+      const old=localStorage.getItem(key);
+      if(old===value)continue;
+      localStorage.setItem(key,value);
+      written.push([key,old]);
+    }
+  }catch{
+    let restored=true;
+    for(const [key,old] of written.reverse()){
+      try{if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);}
+      catch{restored=false;}
+    }
+    if(!restored)throw customError('保存失败，浏览器也未能恢复旧数据。','Storage write and rollback both failed.');
+    throw customError('写入失败，请检查浏览器存储空间或设置。','Could not write to browser storage. Check its settings or free space.');
+  }
+}
+function replaceSave(raw,{custom,language}={}){
+  if(!raw||!Array.isArray(raw.keys)||raw.keys.some(key=>typeof key!=='string'))throw badBackup();
+  const stored=JSON.stringify(raw);
+  if(stored.length>24*1024*1024)throw badBackup();
+  const copy=JSON.parse(stored),entries=[];
+  let registry=customCards;
+  if(custom!==undefined){
+    if(custom?.v!==1||!Array.isArray(custom.cards)||custom.cards.length>customCore.MAX_CARDS)throw badBackup();
+    const {cards}=customCore.normalizeRegistry(custom,ABILITY_INDEX_BY_NAME);
+    if(cards.length!==custom.cards.length)throw badBackup();
+    registry=new Map(cards.map(card=>[card.id,card]));
+    if(copy.keys.some(key=>!validKey(key,registry)))throw badBackup();
+    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,nextCustomId)})]);
+  }
+  if(language!==undefined){
+    if(!LANGS.some(([code])=>code===language))throw badBackup();
+    entries.push([LANG_KEY,language]);
+  }
+  let loaded;
+  try{loaded=load(copy,registry);}catch{throw badBackup();}
+  entries.push([STORE,stored]);
+  writeArchiveEntries(entries);
+  notifySaved(loaded);
+  location.reload();
+}
+function migrateCustomKeys(id,newKey){
+  const matches=key=>idFromKey(key)===id;
+  const replace=keys=>[...new Set(keys.flatMap(key=>matches(key)?newKey?[newKey]:[]:[key]))];
+  const remap=values=>Object.fromEntries(Object.entries(values).flatMap(([key,value])=>
+    matches(key)?newKey?[[newKey,value]]:[]:[[key,value]]));
+  const keys=replace(save.keys);
+  if(newKey&&!keys.includes(newKey))keys.push(newKey);
+  return {...save,keys,favorites:replace(save.favorites),gifted:replace(save.gifted),
+    cardWishes:remap(save.cardWishes),pastLives:remap(save.pastLives),nameOverrides:remap(save.nameOverrides)};
+}
+function commitCustom(id,card){
+  const registry=new Map(customCards),selected=viewed?.id===id&&screen==='result';
+  if(card)registry.set(id,card);else registry.delete(id);
+  const key=card?`${id}:${card.age}`:null;
+  const nextSave=migrateCustomKeys(id,key),nextId=Math.max(nextCustomId,id+1);
+  const data=JSON.stringify({v:1,cards:[...registry.values()],nextId});
+  if(localStorage.getItem(CUSTOM_STORE)!==customRaw){
+    throw customError('另一个页面已修改自制卡，请刷新后重试。','Custom cards changed in another tab. Reload and try again.');
+  }
+  writeArchiveEntries([[CUSTOM_STORE,data],[STORE,JSON.stringify(nextSave)]]);
+  customRaw=data;
+  if(card)customCards.set(id,card);else customCards.delete(id);
+  nextCustomId=nextId;save=nextSave;storageIssue=false;
+  for(const cache of [binderStats,portraitCache]){
+    for(const cachedKey of cache.keys())if(idFromKey(cachedKey)===id)cache.delete(cachedKey);
+  }
+  customPortraits.delete(id);
+  notifySaved(nextSave);
+  if(selected){
+    if(card)renderPerson(loadCollectedPerson(key),'binder');else showBinder();
+  }else if(screen==='binder')renderBinder();
+  counters();
+}
+function upsertCustom(input){
+  if(!input||typeof input!=='object'||Array.isArray(input))throw badCard();
+  const editing=input.id!==undefined&&input.id!==null;
+  const previous=editing?customCards.get(input.id):null;
+  if(editing&&!previous)throw badCard();
+  if(!editing&&customCards.size>=customCore.MAX_CARDS){
+    throw customError('自制卡已达 200 张。','The 200-card limit has been reached.');
+  }
+  const now=Date.now(),id=previous?.id??nextCustomId;
+  if(!customCore.isCustomId(id))throw customError('自制卡编号已用完。','Custom card IDs have been exhausted.');
+  const card=customCore.normalizeCard({...input,created:previous?.created??now},ABILITY_INDEX_BY_NAME,{id,now});
+  if(!card)throw badCard();
+  commitCustom(id,card);
+  return structuredClone(card);
+}
+async function importCustom(code){
+  const input=await customCore.importCode(code,ABILITY_INDEX_BY_NAME);
+  if(!input)throw badCard();
+  const original=customRaw,cards=[...customCards.values()];
+  const hashes=await Promise.all([input,...cards].map(card=>customCore.hashCard(card)));
+  const content=customCore.contentKey(input);
+  const existing=original===customRaw
+    ?cards.find((card,i)=>hashes[i+1]===hashes[0]&&customCore.contentKey(card)===content)
+    :[...customCards.values()].find(card=>customCore.contentKey(card)===content);
+  if(existing){
+    if(!save.keys.includes(`${existing.id}:${existing.age}`))commitCustom(existing.id,existing);
+    return structuredClone(existing);
+  }
+  return upsertCustom({...input,id:undefined});
+}
+async function exportCustom(input){
+  const source=typeof input==='number'?customCards.get(input):input;
+  const card=source&&customCore.normalizeCard(source,ABILITY_INDEX_BY_NAME,{id:customCore.ID_BASE+1,now:Date.now()});
+  const code=card&&await customCore.exportCode(card,ABILITY_INDEX_BY_NAME);
+  if(!code)throw badCard();
+  return code;
+}
+async function shareCustomImage(id){
+  const card=customCards.get(id);
+  if(!card)throw badCard();
+  const person=loadPerson(`${id}:${card.age}`),art=document.createElement('canvas');
+  art.width=336;art.height=176;
+  await portrait(art,person,{still:true});
+  return giftPicture(person,null,nameOf(person),art).toDataURL('image/png');
+}
+function publicStats(){
+  const gifted=new Set(save.gifted),memes=new Set(),weights=[1,3,10,40,200];
+  const stats={cards:0,score:0,level:save.level.lv,meme:0,ur:0,ssr:0};
+  for(const key of save.keys){
+    if(gifted.has(key)||isCustomKey(key))continue;
+    const tier=keyTier(key),id=idFromKey(key);
+    stats.cards++;stats.score+=weights[tier];
+    if(tier===4)stats.ur++;
+    if(tier===3)stats.ssr++;
+    if(MEME_IDS.has(id))memes.add(id);
+  }
+  stats.meme=memes.size;
+  return stats;
+}
+Object.assign(I18N.en.words,{
+  '＋ 自制卡牌':'+ Custom card','自制':'Custom','编辑':'Edit',
+  '分享自制卡代码':'Share custom card code','存档备份':'Save backup',
+});
+byId('binderTitle').insertAdjacentHTML('afterend','<button type="button" class="hb-workshop-entry" id="hb-workshop">＋ 自制卡牌</button>');
+byId('allTab').parentElement.insertAdjacentHTML('beforeend','<button type="button" id="hb-custom-tab" aria-pressed="false">自制</button>');
+byId('hb-custom-tab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=true;binderPage=0;renderBinder();});
+shareButton.insertAdjacentHTML('afterend','<button type="button" id="hb-edit-card" class="share-button" hidden>编辑</button><button type="button" id="hb-share-card" class="share-button" hidden>分享自制卡代码</button>');
+window.HB=Object.freeze({
+  version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,
+  onSave(cb){
+    if(typeof cb!=='function')throw new TypeError('onSave requires a function');
+    saveListeners.add(cb);
+    return ()=>saveListeners.delete(cb);
+  },
+  custom:Object.freeze({
+    list:()=>structuredClone([...customCards.values()]),get:id=>structuredClone(customCards.get(id)??null),
+    upsert:upsertCustom,remove(id){if(!customCards.has(id))return false;commitCustom(id,null);return true;},
+    exportCode:exportCustom,importCode:importCustom,shareImage:shareCustomImage,
+  }),
+  stats:publicStats,language:()=>LANG,attributes:()=>ATTRIBUTES.map(({name})=>tr(name)),
+  abilities:()=>ABILITIES.map(({name})=>({name,label:tr(name)})),
+  rankForScore(score){
+    const rank=rankForScore(clamp(Number(score)||0,0,199));
+    return {rank,tier:tierForRank(rank)};
+  },
+  showCard(id){
+    const card=customCards.get(id);
+    if(!card)throw badCard();
+    renderPerson(loadCollectedPerson(`${id}:${card.age}`),'binder');
+  },
+});
+
+})();
+</script>
+<script>
+(() => {
+const pixelate = (() => {
+const WIDTH=84, HEIGHT=44;
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
+const LINEAR=Array.from({length:256},(_,i)=>{
+  const value=i/255;
+  return value<=.04045?value/12.92:((value+.055)/1.055)**2.4;
+});
+const srgb=value=>Math.round(255*(value<=.0031308?12.92*value:1.055*value**(1/2.4)-.055));
+
+function boxDownsample(rgba,width,height,outWidth=WIDTH,outHeight=HEIGHT){
+  if(![width,height,outWidth,outHeight].every(n=>Number.isSafeInteger(n)&&n>0)||
+      !(rgba instanceof Uint8ClampedArray)||rgba.length!==width*height*4){
+    throw new TypeError('Invalid RGBA image dimensions');
+  }
+  const output=new Uint8ClampedArray(outWidth*outHeight*4);
+  // Measure both axes in integer units so adjacent output cells have identical boundaries.
+  for(let y=0;y<outHeight;y++){
+    const top=y*height,bottom=top+height;
+    for(let x=0;x<outWidth;x++){
+      const left=x*width,right=left+width;
+      let r=0,g=0,b=0,alpha=0;
+      for(let sy=Math.floor(top/outHeight);sy<Math.ceil(bottom/outHeight);sy++){
+        const dy=Math.min(bottom,(sy+1)*outHeight)-Math.max(top,sy*outHeight);
+        for(let sx=Math.floor(left/outWidth);sx<Math.ceil(right/outWidth);sx++){
+          const i=4*(sy*width+sx);
+          if(rgba[i+3]<128)continue;
+          const dx=Math.min(right,(sx+1)*outWidth)-Math.max(left,sx*outWidth);
+          const weight=dx*dy*rgba[i+3];
+          r+=rgba[i]*weight;g+=rgba[i+1]*weight;b+=rgba[i+2]*weight;alpha+=weight;
+        }
+      }
+      const i=4*(y*outWidth+x),opacity=Math.round(alpha/(width*height));
+      if(opacity>=128){
+        output[i]=r/alpha;output[i+1]=g/alpha;output[i+2]=b/alpha;output[i+3]=opacity;
+      }
+    }
+  }
+  return output;
+}
+
+function centroid(points){
+  let r=0,g=0,b=0;
+  for(const p of points){r+=p[0];g+=p[1];b+=p[2];}
+  return [r/points.length,g/points.length,b/points.length];
+}
+
+function colorBox(points){
+  const min=[1,1,1],max=[0,0,0];
+  for(const p of points)for(let c=0;c<3;c++){
+    min[c]=Math.min(min[c],p[c]);max[c]=Math.max(max[c],p[c]);
+  }
+  const spread=max.map((v,i)=>v-min[i]),axis=spread.indexOf(Math.max(...spread));
+  return {points,axis,priority:spread[axis]*points.length};
+}
+
+const distance=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+
+function closest(point,palette){
+  let index=0,best=Infinity,second=-1,next=Infinity;
+  for(let i=0;i<palette.length;i++){
+    const d=distance(point,palette[i]);
+    if(d<best){second=index;next=best;index=i;best=d;}
+    else if(d<next){second=i;next=d;}
+  }
+  return [index,next===Infinity?-1:second];
+}
+
+function buildPalette(points,size){
+  const boxes=[colorBox(points)];
+  while(boxes.length<size){
+    boxes.sort((a,b)=>b.priority-a.priority);
+    const box=boxes.shift();
+    if(box.priority===0){boxes.unshift(box);break;}
+    const {points,axis}=box;
+    const ordered=points.slice().sort((a,b)=>a[axis]-b[axis]);
+    const mid=Math.floor(ordered.length/2);
+    boxes.push(colorBox(ordered.slice(0,mid)),colorBox(ordered.slice(mid)));
+  }
+  let palette=boxes.map(box=>centroid(box.points));
+  // Linear RGB keeps the centroid in light-intensity space and has an inexpensive inverse.
+  for(let round=0;round<3;round++){
+    const groups=palette.map(()=>[]);
+    for(const p of points)groups[closest(p,palette)[0]].push(p);
+    palette=palette.map((color,i)=>groups[i].length?centroid(groups[i]):color);
+  }
+  return palette;
+}
+
+function pixelate(rgba,width,height,{colors=24,dither=false,contrast=.1,saturation=.1}={}){
+  if(!Number.isInteger(colors)||colors<1||colors>32||![contrast,saturation].every(Number.isFinite)){
+    throw new RangeError('Invalid pixelation options');
+  }
+  const output=boxDownsample(rgba,width,height),pixels=new Array(WIDTH*HEIGHT),points=[];
+  for(let i=0;i<pixels.length;i++){
+    const offset=4*i;
+    if(!output[offset+3])continue;
+    const [r,g,b]=output.subarray(offset,offset+3);
+    const luma=.2126*r+.7152*g+.0722*b;
+    const color=[r,g,b].map(v=>{
+      const adjusted=((v-luma)*(1+saturation)+luma-127.5)*(1+contrast)+127.5;
+      return LINEAR[clamp(Math.round(adjusted),0,255)];
+    });
+    pixels[i]=color;points.push(color);
+  }
+  if(!points.length)return output;
+  const palette=buildPalette(points,colors),encoded=palette.map(color=>color.map(srgb));
+  for(let i=0;i<pixels.length;i++){
+    const color=pixels[i];
+    if(!color)continue;
+    let [first,second]=closest(color,palette);
+    if(dither&&second!==-1){
+      const a=palette[first],b=palette[second],span=distance(a,b);
+      const mix=span&&a.reduce((sum,v,c)=>sum+(color[c]-v)*(b[c]-v),0)/span;
+      if(mix>(BAYER[(Math.floor(i/WIDTH)%4)*4+i%WIDTH%4]+.5)/16)first=second;
+    }
+    output.set(encoded[first],4*i);
+  }
+  return output;
+}
+
+if(typeof window!=='undefined')window.HBPixelate=Object.freeze({pixelate,boxDownsample,WIDTH,HEIGHT});
+
+return pixelate;
+})();
+
+const HB = window.HB;
+const tiers = ['N', 'R', 'SR', 'SSR', 'UR'];
+const maxCodeFileBytes = 180 * 1024;
+const maxBackupFileBytes = 42 * 1024 * 1024;
+const chinese = () => HB.language().startsWith('zh');
+const tr = (zh, en) => chinese() ? zh : en;
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const button = (action, label, style = '', extra = '') =>
+  `<button type="button" class="hb-button ${style}" data-hb-action="${action}" ${extra}>${label}</button>`;
+
+function openPanel(title, html, back) {
+  HB.openDialog(title, `<div class="hb-panel" translate="no">${html}</div>`, back);
+  const panel = document.querySelector('#dialogBody > .hb-panel');
+  panel.closest('dialog').querySelector('#dialogTitle').focus({ preventScroll: true });
+  return panel;
+}
+
+function action(panel, name) {
+  return panel.querySelector(`[data-hb-action="${name}"]`);
+}
+
+function tell(panel, message, error = false) {
+  const status = panel.querySelector('[data-hb-status]');
+  status.textContent = message;
+  status.classList.toggle('hb-error', error);
+  status.hidden = !message;
+}
+
+function failure(panel, error) {
+  tell(panel, error?.message || tr('操作失败，请重试。', 'Could not complete the operation. Try again.'), true);
+}
+
+function download(name, source) {
+  const url = source instanceof Blob ? URL.createObjectURL(source) : source;
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  if (source instanceof Blob) setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const status = '<p class="hb-status" data-hb-status role="status" hidden></p>';
+const textField = (name, label, value, length, extra = '') =>
+  `<label class="hb-field">${label}<input name="${name}" value="${escapeHtml(value)}" maxlength="${length}" ${extra}></label>`;
+const numberField = (name, label, value, min, max, required = true) =>
+  `<label class="hb-field">${label}<input type="number" name="${name}" value="${escapeHtml(value)}"
+    min="${min}" max="${max}" step="1" ${required ? 'required' : ''}></label>`;
+const section = (title, html, style = '') =>
+  `<section class="hb-section ${style}"><h3>${title}</h3>${html}</section>`;
+const tierOptions = selected => tiers.map((tier, index) =>
+  `<option value="${index}" ${index === selected ? 'selected' : ''}>${tier}</option>`).join('');
+
+function ageFields(name, label, value, required) {
+  return `<fieldset class="hb-age"><legend>${label}</legend><div class="hb-grid">
+    ${numberField(name + 'Years', tr('岁', 'Years'), value == null ? '' : Math.floor(value / 12), 0, 121, required)}
+    ${numberField(name + 'Months', tr('月', 'Months'), value == null ? '' : value % 12, 0, 11, required)}
+    </div></fieldset>`;
+}
+
+function editorMarkup(card) {
+  const basic = `<div class="hb-grid">
+    ${textField('name', tr('名字', 'Name'), card.name, 20, 'required')}
+    ${textField('latin', tr('英文名', 'English name'), card.latin, 40)}
+    <label class="hb-field">${tr('性别', 'Gender')}<select name="female">
+      <option value="0" ${card.female ? '' : 'selected'}>${tr('男', 'Male')}</option>
+      <option value="1" ${card.female ? 'selected' : ''}>${tr('女', 'Female')}</option>
+    </select></label>
+    ${numberField('birthYear', tr('出生年份', 'Birth year'), card.birthYear, -3000, 2026)}
+    ${ageFields('age', tr('抽到时年龄', 'Age on card'), card.age, true)}
+    ${ageFields('life', tr('寿命（留空为未知）', 'Lifespan (blank if unknown)'), card.life, false)}
+    ${textField('role', tr('职业', 'Occupation'), card.role, 12)}
+    ${textField('region', tr('出生地', 'Birthplace'), card.region, 12)}
+  </div>
+  <fieldset class="hb-tiers"><legend>${tr('稀有度', 'Rarity')}</legend><div>
+    ${tiers.map((tier, index) => `<label class="hb-tier"><input name="tier" type="radio" value="${index}"
+      ${card.tier === index ? 'checked' : ''}><span class="rarity ${tier}">${tier}</span></label>`).join('')}
+  </div></fieldset>`;
+  const scores = HB.attributes().map((label, index) => `<div class="hb-score" data-score="${index}">
+    <label for="hb-attr-${index}">${escapeHtml(label)}</label>
+    <output class="hb-score-rank" for="hb-attr-${index}"></output>
+    <input type="range" id="hb-attr-${index}" value="${card.attr[index]}" min="0" max="199" step="1">
+    <input type="number" name="attr${index}" value="${card.attr[index]}" min="0" max="199" step="1" required
+      aria-label="${escapeHtml(label)}">
+  </div>`).join('');
+  return `<form id="hb-editor" class="hb-editor">
+    ${button('close', '×', 'hb-dismiss', `aria-label="${tr('关闭', 'Close')}"`)}
+    <div class="hb-editor-content">
+      <div class="hb-stack">
+        ${section(tr('基本信息', 'Card details'), basic)}
+        ${section(tr('属性', 'Attributes'), `${scores}<div class="hb-actions">${button('random', tr('随机属性', 'Randomize attributes'))}</div>`)}
+        ${section(tr('天赋', 'Talents'), `<label class="hb-field">${tr('搜索天赋', 'Search talents')}
+          <input id="hb-talent-search" type="search" autocomplete="off"></label>
+          <div id="hb-talent-choices" class="hb-talent-choices" aria-label="${tr('搜索结果', 'Search results')}"></div>
+          <div id="hb-talents" class="hb-talents"></div>`)}
+        ${section(tr('文字', 'Card text'), `<div class="hb-stack">${textField('wish', tr('愿望', 'Wish'), card.wish, 40)}
+          <label class="hb-field">${tr('设计说明', 'Design notes')}
+          <textarea name="note" maxlength="120" rows="3">${escapeHtml(card.note)}</textarea></label></div>`)}
+      </div>
+      ${section(tr('卡面图片', 'Card artwork'), imageMarkup(card.image), 'hb-image-section')}
+    </div>
+    <footer class="hb-editor-footer">${status}
+      <div class="hb-actions">
+        <button type="submit" class="hb-button hb-primary" data-hb-action="save">${tr('保存', 'Save')}</button>
+        <button type="submit" class="hb-button" data-hb-action="save-show">${tr('保存并查看卡面', 'Save and view card')}</button>
+        ${button('export', tr('导出分享代码', 'Export share code'))}
+        ${button('import', tr('导入分享代码', 'Import share code'))}
+        ${card.id ? button('delete', tr('删除', 'Delete'), 'hb-danger') : ''}
+      </div>
+    </footer>
+  </form>`;
+}
+
+function imageMarkup(image) {
+  return `<div class="hb-image-controls">
+    <label class="hb-field hb-image-file">${tr('选择图片', 'Choose image')}
+      <input id="hb-image-file" type="file" accept="image/*"></label>
+    <div id="hb-crop" class="hb-crop" tabindex="0" aria-label="${tr('图片裁剪预览', 'Image crop preview')}">
+      <canvas id="hb-crop-preview" width="336" height="176" hidden></canvas>
+      <span>${tr('拖入或粘贴图片', 'Drop or paste an image')}</span>
+    </div>
+    <p class="hb-hint" id="hb-crop-help" hidden>${tr('拖动图片或使用方向键调整，滑动或滚轮缩放。', 'Drag or use arrow keys to pan. Use the slider or scroll wheel to zoom.')}</p>
+    <label class="hb-field hb-image-dependent" hidden>${tr('缩放', 'Zoom')}
+      <input name="zoom" type="range" min="1" max="6" value="1" step=".01"></label>
+    <label class="hb-field">${tr('图片模式', 'Artwork mode')}<select name="imageMode">
+      <option value="pixel">${tr('像素化（推荐）', 'Pixel art (recommended)')}</option>
+      <option value="photo" ${image?.mode === 'photo' ? 'selected' : ''}>${tr('原图', 'Photo')}</option>
+    </select></label>
+    <div class="hb-stack" id="hb-pixel-controls" ${image?.mode === 'photo' ? 'hidden' : ''}>
+      <label class="hb-field">${tr('调色板颜色数', 'Palette colors')}<select name="colors">
+        <option>8</option><option>16</option><option selected>24</option><option>32</option>
+      </select></label>
+      <label class="hb-check"><input name="dither" type="checkbox">${tr('Bayer 4×4 抖动', 'Bayer 4×4 dithering')}</label>
+      <label class="hb-field"><span>${tr('对比度', 'Contrast')} <output id="hb-contrast">+10%</output></span>
+        <input name="contrast" type="range" min="-50" max="50" value="10"></label>
+      <label class="hb-field"><span>${tr('饱和度', 'Saturation')} <output id="hb-saturation">+10%</output></span>
+        <input name="saturation" type="range" min="-50" max="50" value="10"></label>
+    </div>
+    <div class="hb-image-output hb-image-dependent" hidden>
+      <figure class="hb-pixel-figure"><figcaption>${tr('像素预览 · 84×44', 'Pixel preview · 84×44')}</figcaption>
+        <canvas id="hb-pixel-preview" width="84" height="44" aria-label="${tr('像素预览', 'Pixel preview')}"></canvas></figure>
+      <figure><figcaption>${tr('游戏卡面尺寸', 'In-game portrait size')}</figcaption>
+        <div class="hb-card-preview"><canvas id="hb-card-preview" width="84" height="44"
+          aria-label="${tr('游戏卡面尺寸预览', 'In-game portrait preview')}"></canvas></div></figure>
+      <div class="hb-actions">${button('clear-image', tr('移除图片', 'Remove image'))}</div>
+    </div>
+    ${status}
+  </div>`;
+}
+
+function bindScores(form) {
+  const rows = [...form.querySelectorAll('[data-score]')];
+  function update(row, value) {
+    const { rank, tier } = HB.rankForScore(value);
+    const text = rank.toLocaleString(chinese() ? 'zh-CN' : 'en');
+    row.querySelector('output').textContent = tr(`约第 ${text} 名 · ${tiers[tier]}`, `Approx. #${text} · ${tiers[tier]}`);
+  }
+  for (const row of rows) {
+    const range = row.querySelector('input[type=range]');
+    const number = row.querySelector('input[type=number]');
+    update(row, range.valueAsNumber);
+    range.addEventListener('input', () => {
+      number.value = range.value;
+      update(row, range.valueAsNumber);
+    });
+    number.addEventListener('input', () => {
+      if (number.validity.valid) {
+        range.value = number.value;
+        update(row, number.valueAsNumber);
+      } else {
+        row.querySelector('output').textContent = '0–199';
+      }
+    });
+  }
+  action(form, 'random').addEventListener('click', () => {
+    for (const row of rows) {
+      const range = row.querySelector('input[type=range]');
+      range.value = Math.floor(Math.random() * 200);
+      range.dispatchEvent(new Event('input'));
+    }
+  });
+}
+
+function bindTalents(form, existing) {
+  const choices = form.querySelector('#hb-talent-choices');
+  const selected = form.querySelector('#hb-talents');
+  const search = form.querySelector('#hb-talent-search');
+  const abilities = HB.abilities();
+  const labels = new Map(abilities.map(({ name, label }) => [name, label]));
+  const tags = new Map(existing);
+
+  function paintChoices() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const available = abilities.filter(({ name, label }) => !tags.has(name) &&
+      (name.toLocaleLowerCase().includes(query) || label.toLocaleLowerCase().includes(query)));
+    choices.innerHTML = tags.size >= 9 ? `<p>${tr('已选满 9 项天赋。', 'All 9 talent slots are full.')}</p>` :
+      available.map(({ name, label }) => `<button type="button" data-talent-add="${escapeHtml(name)}">${escapeHtml(label)}</button>`).join('') ||
+      `<p>${tr('未找到匹配的天赋。', 'No matching talents.')}</p>`;
+  }
+
+  function paintSelected() {
+    selected.innerHTML = `<p class="hb-hint">${tr(`已选 ${tags.size} / 9`, `${tags.size} of 9 selected`)}</p>` +
+      Array.from(tags, ([name, tier]) => {
+        const label = escapeHtml(labels.get(name) ?? name);
+        const encoded = escapeHtml(name);
+        return `<div class="hb-talent">
+          <span>${label}</span>
+          <select data-talent-tier="${encoded}" aria-label="${tr('等级', 'Tier')} · ${label}">${tierOptions(tier)}</select>
+          <button type="button" class="hb-button" data-talent-remove="${encoded}"
+            aria-label="${tr('移除', 'Remove')} · ${label}">×</button>
+        </div>`;
+      }).join('');
+  }
+
+  search.addEventListener('input', paintChoices);
+  choices.addEventListener('click', event => {
+    const item = event.target.closest('[data-talent-add]');
+    if (!item || tags.size >= 9) return;
+    tags.set(item.dataset.talentAdd, 0);
+    paintChoices();
+    paintSelected();
+    search.focus();
+  });
+  selected.addEventListener('change', event => {
+    const name = event.target.dataset.talentTier;
+    if (name) tags.set(name, Number(event.target.value));
+  });
+  selected.addEventListener('click', event => {
+    const item = event.target.closest('[data-talent-remove]');
+    if (!item) return;
+    tags.delete(item.dataset.talentRemove);
+    paintChoices();
+    paintSelected();
+    search.focus();
+  });
+  paintChoices();
+  paintSelected();
+  return tags;
+}
+
+function bindArtwork(form, savedImage) {
+  const controls = form.querySelector('.hb-image-controls');
+  const drop = controls.querySelector('#hb-crop');
+  const crop = controls.querySelector('#hb-crop-preview');
+  const pixel = controls.querySelector('#hb-pixel-preview');
+  const preview = controls.querySelector('#hb-card-preview');
+  const cropContext = crop.getContext('2d', { willReadFrequently: true });
+  const pixelContext = pixel.getContext('2d');
+  const previewContext = preview.getContext('2d');
+  const fields = form.elements;
+  const dependents = controls.querySelectorAll('.hb-image-dependent, #hb-crop-help');
+  let original = null;
+  let changed = false;
+  let loading = false;
+  let loadNumber = 0;
+  let frame = 0;
+  let panX = 0;
+  let panY = 0;
+  let drag = null;
+
+  function paint() {
+    const pixelMode = fields.imageMode.value === 'pixel';
+    controls.querySelector('#hb-pixel-controls').hidden = !pixelMode;
+    controls.querySelector('.hb-pixel-figure').hidden = !pixelMode;
+    for (const key of ['contrast', 'saturation']) {
+      const value = Number(fields[key].value);
+      controls.querySelector(`#hb-${key}`).textContent = `${value > 0 ? '+' : ''}${value}%`;
+    }
+    if (!original) return;
+
+    const scale = Math.max(crop.width / original.naturalWidth, crop.height / original.naturalHeight) * Number(fields.zoom.value);
+    const width = original.naturalWidth * scale;
+    const height = original.naturalHeight * scale;
+    const limitX = Math.max(0, (width - crop.width) / 2);
+    const limitY = Math.max(0, (height - crop.height) / 2);
+    panX = clamp(panX, -limitX, limitX);
+    panY = clamp(panY, -limitY, limitY);
+    cropContext.clearRect(0, 0, crop.width, crop.height);
+    cropContext.imageSmoothingEnabled = changed || savedImage?.mode !== 'pixel';
+    cropContext.drawImage(original, panX - limitX, panY - limitY, width, height);
+
+    preview.classList.toggle('hb-pixel-art', pixelMode);
+    if (pixelMode) {
+      if (!changed && savedImage?.mode === 'pixel') {
+        pixelContext.clearRect(0, 0, pixel.width, pixel.height);
+        pixelContext.drawImage(original, 0, 0);
+      } else {
+        const { data } = cropContext.getImageData(0, 0, crop.width, crop.height);
+        const output = pixelate(data, crop.width, crop.height, {
+          colors: Number(fields.colors.value), dither: fields.dither.checked,
+          contrast: Number(fields.contrast.value) / 100, saturation: Number(fields.saturation.value) / 100,
+        });
+        pixelContext.putImageData(new ImageData(output, pixel.width, pixel.height), 0, 0);
+      }
+      preview.width = pixel.width;
+      preview.height = pixel.height;
+      previewContext.drawImage(pixel, 0, 0);
+    } else {
+      preview.width = crop.width;
+      preview.height = crop.height;
+      previewContext.fillStyle = '#2a2740';
+      previewContext.fillRect(0, 0, preview.width, preview.height);
+      previewContext.drawImage(crop, 0, 0);
+    }
+  }
+
+  function queuePaint() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      paint();
+    });
+  }
+
+  function updateCropControls() {
+    for (const element of dependents) element.hidden = !original;
+    crop.hidden = !original;
+    drop.querySelector('span').hidden = !!original;
+    drop.classList.toggle('hb-has-image', !!original);
+    if (original) drop.setAttribute('aria-describedby', 'hb-crop-help');
+    else drop.removeAttribute('aria-describedby');
+  }
+
+  async function loadImage(source, isNew) {
+    const current = ++loadNumber;
+    const mime = source instanceof Blob ? source.type : '';
+    if (isNew && mime && (!mime.startsWith('image/') || mime === 'image/svg+xml')) {
+      tell(controls, tr('请选择浏览器可读取的位图。', 'Choose a supported raster image.'), true);
+      loading = false;
+      return;
+    }
+    loading = true;
+    const url = isNew ? URL.createObjectURL(source) : source;
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (loadNumber !== current) return;
+      original = image;
+      fields.zoom.value = '1';
+      panX = panY = 0;
+      changed = isNew;
+      updateCropControls();
+      tell(controls, '');
+      queuePaint();
+    } catch {
+      if (loadNumber === current) {
+        tell(controls, tr('无法读取这张图片。', 'Could not read this image.'), true);
+      }
+    } finally {
+      if (isNew) URL.revokeObjectURL(url);
+      if (loadNumber === current) loading = false;
+    }
+  }
+
+  const file = controls.querySelector('#hb-image-file');
+  file.addEventListener('change', () => {
+    if (file.files[0]) void loadImage(file.files[0], true);
+    file.value = '';
+  });
+  function dragFiles(event, active) {
+    if (!event.dataTransfer.types.includes('Files')) return;
+    event.preventDefault();
+    drop.classList.toggle('hb-drag-over', active);
+  }
+  drop.addEventListener('dragover', event => dragFiles(event, true));
+  drop.addEventListener('dragleave', () => drop.classList.remove('hb-drag-over'));
+  drop.addEventListener('drop', event => {
+    dragFiles(event, false);
+    if (event.dataTransfer.files[0]) void loadImage(event.dataTransfer.files[0], true);
+  });
+  form.addEventListener('hb-paste-image', event => void loadImage(event.detail, true));
+  controls.addEventListener('input', event => {
+    if (event.target === file) return;
+    if (original) changed = true;
+    queuePaint();
+  });
+  drop.addEventListener('wheel', event => {
+    if (!original) return;
+    event.preventDefault();
+    const direction = Math.sign(event.deltaY);
+    fields.zoom.value = clamp(Number(fields.zoom.value) * (direction > 0 ? .9 : 1.1), 1, 6);
+    changed = true;
+    queuePaint();
+  }, { passive: false });
+  drop.addEventListener('keydown', event => {
+    const offsets = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] };
+    const offset = offsets[event.key];
+    if (!original || !offset) return;
+    event.preventDefault();
+    panX += offset[0];
+    panY += offset[1];
+    changed = true;
+    queuePaint();
+  });
+  drop.addEventListener('pointerdown', event => {
+    if (!original || drag || event.button !== 0) return;
+    drop.setPointerCapture(event.pointerId);
+    const bounds = crop.getBoundingClientRect();
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      panX, panY, scaleX: crop.width / bounds.width, scaleY: crop.height / bounds.height };
+  });
+  drop.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const x = event.clientX - drag.x;
+    const y = event.clientY - drag.y;
+    if (!x && !y) return;
+    panX = drag.panX + x * drag.scaleX;
+    panY = drag.panY + y * drag.scaleY;
+    changed = true;
+    queuePaint();
+  });
+  drop.addEventListener('lostpointercapture', () => { drag = null; });
+  action(controls, 'clear-image').addEventListener('click', () => {
+    loadNumber++;
+    loading = false;
+    original = null;
+    savedImage = null;
+    updateCropControls();
+    tell(controls, '');
+  });
+  if (savedImage) void loadImage(savedImage.data, false);
+
+  return () => {
+    if (loading) throw new Error(tr('图片正在读取，请稍后重试。', 'The image is loading. Try again in a moment.'));
+    if (!changed) return savedImage;
+    if (!original) return null;
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      paint();
+    }
+    const mode = fields.imageMode.value;
+    const canvas = mode === 'pixel' ? pixel : preview;
+    const type = mode === 'pixel' ? 'image/png' : 'image/jpeg';
+    let quality = .92;
+    let data = canvas.toDataURL(type, quality);
+    while (mode === 'photo' && data.length > 80 * 1024 && quality > .2) {
+      quality -= .1;
+      data = canvas.toDataURL(type, quality);
+    }
+    if (data.length > 80 * 1024 || !data.startsWith(`data:${type};base64,`)) {
+      throw new Error(tr('无法将图片编码到 80 KB 以内。', 'Could not encode the image within 80 KB.'));
+    }
+    return { mode, data };
+  };
+}
+
+function openEditor(id) {
+  const existing = id ? HB.custom.get(id) : null;
+  if (id && !existing) return;
+  const card = existing ?? {
+    name: '', latin: '', female: false, birthYear: 2000, age: 216, life: null,
+    role: '', region: '', tier: 0, attr: [50, 50, 50, 50, 50, 50],
+    tags: [], wish: '', note: '', image: null,
+  };
+  const title = existing ? tr('编辑自制卡牌', 'Edit custom card') : tr('自制卡牌工坊', 'Card workshop');
+  const panel = openPanel(title, editorMarkup(card));
+  const form = panel.querySelector('form');
+  const fields = form.elements;
+  bindScores(form);
+  const tags = bindTalents(form, card.tags);
+  const readArtwork = bindArtwork(form, card.image);
+
+  function readCard() {
+    const age = fields.ageYears.valueAsNumber * 12 + fields.ageMonths.valueAsNumber;
+    const life = fields.lifeYears.value === '' && fields.lifeMonths.value === '' ? null :
+      Number(fields.lifeYears.value) * 12 + Number(fields.lifeMonths.value);
+    if (!fields.name.value.trim()) throw new Error(tr('请输入卡牌名字。', 'Enter a card name.'));
+    if (life !== null && life < age) throw new Error(tr('寿命不能小于抽到时年龄。', 'Lifespan must be at least the age on the card.'));
+    return {
+      ...card,
+      name: fields.name.value, latin: fields.latin.value, female: fields.female.value === '1',
+      birthYear: fields.birthYear.valueAsNumber, age, life,
+      role: fields.role.value, region: fields.region.value, tier: Number(fields.tier.value),
+      attr: card.attr.map((_, index) => fields[`attr${index}`].valueAsNumber),
+      tags: [...tags], wish: fields.wish.value, note: fields.note.value, image: readArtwork(),
+    };
+  }
+
+  function returnToEditor() {
+    const scroll = form.closest('dialog').scrollTop;
+    const focus = document.activeElement;
+    return () => {
+      const restored = openPanel(title, '');
+      restored.append(form);
+      restored.closest('dialog').scrollTop = scroll;
+      if (form.contains(focus)) focus.focus({ preventScroll: true });
+    };
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    tell(form.querySelector('.hb-editor-footer'), '');
+    try {
+      const saved = HB.custom.upsert(readCard());
+      HB.closeDialog();
+      if (event.submitter?.dataset.hbAction === 'save-show') HB.showCard(saved.id);
+    } catch (error) {
+      failure(form.querySelector('.hb-editor-footer'), error);
+    }
+  });
+  action(form, 'close').addEventListener('click', HB.closeDialog);
+  action(form, 'export').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    try {
+      const draft = readCard();
+      shareCode(draft, returnToEditor());
+    } catch (error) {
+      failure(form.querySelector('.hb-editor-footer'), error);
+    }
+  });
+  action(form, 'import').addEventListener('click', () => openCodeImport(returnToEditor()));
+  action(form, 'delete')?.addEventListener('click', () => {
+    const back = returnToEditor();
+    const confirm = openPanel(tr('删除自制卡牌', 'Delete custom card'), `
+      <p>${tr(`删除「${escapeHtml(card.name)}」？这张卡也会从图鉴移除。`,
+        `Delete “${escapeHtml(card.name)}”? It will also be removed from your collection.`)}</p>
+      ${status}<div class="hb-actions">${button('confirm-delete', tr('确认删除', 'Delete card'), 'hb-danger')}
+      ${button('back', tr('取消', 'Cancel'))}</div>`, back);
+    action(confirm, 'back').addEventListener('click', back);
+    action(confirm, 'confirm-delete').addEventListener('click', () => {
+      try {
+        HB.custom.remove(id);
+        HB.closeDialog();
+      } catch (error) {
+        failure(confirm, error);
+      }
+    });
+  });
+}
+
+function shareCode(value, back = HB.closeDialog, withImage = false) {
+  const card = typeof value === 'object' ? value : HB.custom.get(value);
+  if (!card) return;
+  const panel = openPanel(tr('分享自制卡代码', 'Share custom card code'), `
+    <label class="hb-field">${tr('分享代码', 'Share code')}
+      <textarea id="hb-code" rows="5" readonly spellcheck="false" placeholder="${tr('正在生成…', 'Generating…')}"></textarea></label>
+    <div class="hb-actions">${button('copy-code', tr('复制代码', 'Copy code'), 'hb-primary', 'disabled')}
+      ${button('download-code', tr('下载代码 .txt', 'Download code .txt'), '', 'disabled')}
+      ${button('back', tr('返回', 'Back'))}</div>
+    ${status}
+    ${withImage ? `<figure class="hb-share-figure" hidden><img alt="${tr('分享卡面', 'Card share image')}">
+      <div class="hb-actions">${button('download-picture', tr('下载卡面图片', 'Download card image'))}</div></figure>` : ''}`,
+    withImage ? undefined : back);
+  const code = panel.querySelector('#hb-code');
+  const copy = action(panel, 'copy-code');
+  const save = action(panel, 'download-code');
+  action(panel, 'back').addEventListener('click', back);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.value);
+      tell(panel, tr('已复制分享代码。', 'Share code copied.'));
+    } catch {
+      code.focus();
+      code.select();
+      tell(panel, tr('代码已选中，可以手动复制或下载。', 'Code selected. Copy it manually or download it.'));
+    }
+  });
+  save.addEventListener('click', () => download('100b-card.txt', new Blob([code.value], { type: 'text/plain;charset=utf-8' })));
+  (async () => {
+    try {
+      code.value = await HB.custom.exportCode(value);
+      code.placeholder = '';
+      copy.disabled = save.disabled = false;
+    } catch (error) {
+      code.placeholder = '';
+      failure(panel, error);
+    }
+  })();
+  if (withImage) {
+    (async () => {
+      const figure = panel.querySelector('figure');
+      try {
+        const data = await HB.custom.shareImage(card.id);
+        if (!data || !panel.isConnected) return;
+        figure.querySelector('img').src = data;
+        figure.hidden = false;
+        action(panel, 'download-picture').addEventListener('click', () => download('100b-card.png', data));
+      } catch {
+        if (panel.isConnected && panel.querySelector('[data-hb-status]').hidden) {
+          tell(panel, tr('卡面图片生成失败。', 'Could not generate the card image.'), true);
+        }
+      }
+    })();
+  }
+}
+
+function openCodeImport(back) {
+  const panel = openPanel(tr('导入自制卡代码', 'Import custom card code'), `
+    <label class="hb-field">${tr('粘贴分享代码', 'Paste a share code')}<textarea id="hb-code" rows="5"
+      spellcheck="false" autocomplete="off" placeholder="100B-CARD1:…"></textarea></label>
+    <label class="hb-field">${tr('或选择代码文件', 'Or choose a code file')}
+      <input id="hb-code-file" type="file" accept=".txt,text/plain"></label>
+    ${status}
+    <div class="hb-actions">${button('import-code', tr('导入并查看', 'Import and view'), 'hb-primary')}
+    ${button('back', tr('返回', 'Back'))}</div>`, back);
+  const code = panel.querySelector('#hb-code');
+  const file = panel.querySelector('#hb-code-file');
+  const submit = action(panel, 'import-code');
+  const backButton = action(panel, 'back');
+  file.addEventListener('change', async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    if (selected.size > maxCodeFileBytes) {
+      tell(panel, tr('代码文件超过 180 KB。', 'The code file exceeds 180 KB.'), true);
+      file.value = '';
+      return;
+    }
+    tell(panel, '');
+    submit.disabled = file.disabled = true;
+    try { code.value = await selected.text(); }
+    catch (error) { failure(panel, error); }
+    finally {
+      file.value = '';
+      submit.disabled = file.disabled = false;
+    }
+  });
+  backButton.addEventListener('click', back);
+  submit.addEventListener('click', async () => {
+    tell(panel, '');
+    if (!code.value.trim()) {
+      tell(panel, tr('请粘贴或选择要导入的代码。', 'Paste or choose a share code to import.'), true);
+      code.focus();
+      return;
+    }
+    submit.disabled = file.disabled = backButton.disabled = true;
+    try {
+      const imported = await HB.custom.importCode(code.value.trim());
+      if (panel.isConnected && panel.closest('dialog').open) {
+        HB.closeDialog();
+        HB.showCard(imported.id);
+      }
+    } catch (error) {
+      failure(panel, error);
+    } finally {
+      submit.disabled = file.disabled = backButton.disabled = false;
+    }
+  });
+}
+
+function readBackup(text) {
+  const invalid = () => new Error(tr('这不是有效的 1000 亿分之一存档备份。', 'This backup file is invalid.'));
+  let backup;
+  try { backup = JSON.parse(text.replace(/^\uFEFF/, '')); }
+  catch { throw invalid(); }
+  const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  const card = value => record(value) && Number.isSafeInteger(value.id) && typeof value.name === 'string' &&
+    !!value.name.trim() && Number.isInteger(value.age) && Array.isArray(value.attr) &&
+    value.attr.length === 6 && Array.isArray(value.tags);
+  if (!record(backup) || backup.v !== 1 || typeof backup.created !== 'string' || !Number.isFinite(Date.parse(backup.created)) ||
+      !record(backup.save) || !Array.isArray(backup.save.keys) ||
+      !backup.save.keys.every(key => typeof key === 'string' && /^\d{1,12}:\d{1,4}$/.test(key)) ||
+      !record(backup.custom) || backup.custom.v !== 1 || !Array.isArray(backup.custom.cards) ||
+      backup.custom.cards.length > 200 || !backup.custom.cards.every(card) ||
+      new Set(backup.custom.cards.map(value => value.id)).size !== backup.custom.cards.length ||
+      typeof backup.language !== 'string' || !/^[a-z]{2,3}(?:-[A-Za-z]{2,8})*$/.test(backup.language)) {
+    throw invalid();
+  }
+  return backup;
+}
+
+function openBackup() {
+  const panel = openPanel(tr('存档备份', 'Save backup'), `
+    <p>${tr('备份包含游戏进度、自制卡牌和语言设置。', 'A backup includes your game progress, custom cards, and language setting.')}</p>
+    <div class="hb-actions">${button('export-backup', tr('下载备份 JSON', 'Download backup JSON'), 'hb-primary')}</div>
+    <label class="hb-field">${tr('选择备份文件', 'Choose backup file')}
+      <input id="hb-backup-file" type="file" accept=".json,application/json"></label>
+    <div class="hb-confirm" hidden>
+      <p></p><div class="hb-actions">${button('restore-backup', tr('确认覆盖当前存档', 'Replace current save'), 'hb-danger')}
+      ${button('cancel-restore', tr('取消导入', 'Cancel import'))}</div>
+    </div>
+    ${status}<div class="hb-actions">${button('back', tr('关闭', 'Close'))}</div>`);
+  const file = panel.querySelector('#hb-backup-file');
+  const confirm = panel.querySelector('.hb-confirm');
+  const restore = action(panel, 'restore-backup');
+  let backup = null;
+  let selection = 0;
+  action(panel, 'back').addEventListener('click', HB.closeDialog);
+  action(panel, 'export-backup').addEventListener('click', () => {
+    try {
+      const created = new Date().toISOString();
+      const data = {
+        v: 1, created, save: HB.getSave(), custom: { v: 1, cards: HB.custom.list() }, language: HB.language(),
+      };
+      download(`100b-backup-${created.slice(0, 10)}.json`, new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    } catch (error) {
+      failure(panel, error);
+    }
+  });
+  file.addEventListener('change', async () => {
+    const current = ++selection;
+    confirm.hidden = true;
+    backup = null;
+    tell(panel, '');
+    const selected = file.files[0];
+    file.value = '';
+    if (!selected) return;
+    if (selected.size > maxBackupFileBytes) {
+      tell(panel, tr('备份文件超过 42 MB。', 'The backup file exceeds 42 MB.'), true);
+      return;
+    }
+    try {
+      const data = readBackup(await selected.text());
+      if (selection !== current) return;
+      backup = data;
+      const date = new Date(backup.created).toLocaleString(chinese() ? 'zh-CN' : 'en');
+      const cards = backup.save.keys.length;
+      const custom = backup.custom.cards.length;
+      confirm.querySelector('p').textContent = tr(
+        `${date} 的备份包含 ${cards} 张收藏和 ${custom} 张自制卡。导入会覆盖当前进度、自制卡牌和语言设置。`,
+        `The backup from ${date} includes ${cards} collected cards and ${custom} custom cards. Restoring it replaces your current progress, custom cards, and language setting.`);
+      restore.disabled = false;
+      confirm.hidden = false;
+    } catch (error) {
+      if (selection === current) failure(panel, error);
+    }
+  });
+  action(panel, 'cancel-restore').addEventListener('click', () => {
+    selection++;
+    backup = null;
+    confirm.hidden = true;
+    file.focus();
+  });
+  restore.addEventListener('click', async () => {
+    if (!backup) return;
+    restore.disabled = file.disabled = action(panel, 'cancel-restore').disabled = true;
+    try {
+      await HB.replaceSave(backup.save, { custom: backup.custom, language: backup.language });
+      HB.closeDialog();
+    } catch (error) {
+      failure(panel, error);
+    } finally {
+      restore.disabled = file.disabled = action(panel, 'cancel-restore').disabled = false;
+    }
+  });
+}
+
+if (HB) {
+  document.addEventListener('click', event => {
+    const element = event.target.closest?.('#hb-workshop, #hb-edit-card, #hb-share-card, #hb-backup');
+    if (!element) return;
+    const id = Number(element.dataset.id);
+    if (element.id === 'hb-backup') openBackup();
+    else if (element.id === 'hb-share-card') shareCode(id, HB.closeDialog, true);
+    else openEditor(id);
+  });
+  document.addEventListener('paste', event => {
+    const editor = document.querySelector('#dialog[open] #hb-editor');
+    if (!editor || !editor.closest('dialog').contains(event.target)) return;
+    const item = [...(event.clipboardData?.items ?? [])].find(entry => entry.kind === 'file' && entry.type.startsWith('image/'));
+    const pasted = item?.getAsFile();
+    if (!pasted) return;
+    event.preventDefault();
+    editor.dispatchEvent(new CustomEvent('hb-paste-image', { detail: pasted }));
+  });
+}
 
 })();
 </script>

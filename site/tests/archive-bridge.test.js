@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createContext,Script} from 'node:vm';
-import '../ext/custom-core.js';
 
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const body=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const html=readFileSync(new URL('../../100bcards.html',import.meta.url),'utf8');
+const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(blocks.length,3);
+const core=new Script(blocks[0][1],{filename:'custom-core (inline)'});
+const body=blocks[1][1];
 const archiveStart=body.indexOf('const LEVEL_START=');
 const bridgeStart=body.indexOf('// Workshop and backup bridge.');
 const bridgeEnd=body.indexOf('Object.assign(I18N.en.words,{',bridgeStart);
@@ -36,10 +38,13 @@ function openArchive(seed=new Map()){
     removeItem:key=>seed.delete(key),
   };
   const ctx=createContext({
-    window:{HBCustomCore:globalThis.HBCustomCore},document:{addEventListener(){}},
+    document:{addEventListener(){}},
     localStorage,location:{reload(){reloaded=true;}},structuredClone,
+    atob,btoa,TextDecoder,TextEncoder,CompressionStream,DecompressionStream,
     navigator:{userAgent:'',platform:''},matchMedia:()=>({matches:false}),addEventListener(){},
   });
+  ctx.window=ctx;
+  core.runInContext(ctx);
   return {archive:program.runInContext(ctx), seed, block:key=>{blockedKey=key;}, reloaded:()=>reloaded};
 }
 

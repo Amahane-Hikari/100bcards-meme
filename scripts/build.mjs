@@ -3,6 +3,7 @@
  * Build script for 100bcards-meme.
  * Reads `100bcards-原版.html` and `data/memes.json`, then deterministically generates:
  *   - 100bcards.html       (single-file offline game with built-in free-pack mode switch)
+ *   - site/index.html      (identical game for static deployment)
  *   - 礼物码生成器.html     (offline gift-code generator synced with all 2032 characters)
  *   - 梗人物礼物码.txt      (ready-to-use gift codes for all 50 meme cards)
  */
@@ -10,9 +11,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inlineWorkshopAssets, patchWorkshop } from './patches/workshop.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const SHELF_MINUTES = 5;
+const BASE_CD_MINUTES = 2;
+const GOLD_CLAIM_INTERVAL = 10;
 
 const origHtml = fs.readFileSync(path.join(ROOT, '100bcards-原版.html'), 'utf8').replace(/\r\n/g, '\n');
 const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
@@ -239,14 +244,14 @@ out = replaceOnce(
 out = replaceOnce(
   out,
   `/* ---------- market: the shelf resets on each quarter hour ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=15*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'15m#'+shelfSlot(now);`,
-  `/* ---------- market: the shelf resets every three minutes ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=3*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'3m#'+shelfSlot(now);`,
-  'Market shelf 3m interval'
+  `/* ---------- market: the shelf resets every ${SHELF_MINUTES} minutes ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=${SHELF_MINUTES}*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'${SHELF_MINUTES}m#'+shelfSlot(now);`,
+  'Market shelf interval and compatible slot key'
 );
 
 out = replaceOnce(
   out,
   `function goldNeed(m){\n  // Continue above the last claimed milestone, including claims from the old schedule.\n  return (Math.floor((m.goldClaimLevel??0)/10)+1)*10;\n}\nconst goldTaken=m=>save.level.lv<goldNeed(m);\n// five basic packs, taken again five minutes after each claim\nconst BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=5*60*1000;`,
-  `function goldNeed(m){\n  // One free reward pack per level: claim each unlocked level sequentially without skipping.\n  return ((m.goldClaimLevel??0)|0)+1;\n}\nconst goldTaken=m=>save.level.lv<goldNeed(m);\n// five basic packs, taken again one minute after each claim\nconst BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=60*1000;`,
+  `const GOLD_CLAIM_INTERVAL=${GOLD_CLAIM_INTERVAL};\nfunction goldNeed(m){\n  // Claim each unlocked milestone in order, including after a multi-level jump.\n  return (Math.floor((m.goldClaimLevel??0)/GOLD_CLAIM_INTERVAL)+1)*GOLD_CLAIM_INTERVAL;\n}\nconst goldTaken=m=>save.level.lv<goldNeed(m);\n// five basic packs, taken again ${BASE_CD_MINUTES} minutes after each claim\nconst BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=${BASE_CD_MINUTES}*60*1000;`,
   'Market goldNeed & BASE_CD'
 );
 
@@ -341,8 +346,13 @@ out = replaceOnce(
   'I18N.en.words patch'
 );
 
-fs.writeFileSync(path.join(ROOT, '100bcards.html'), out, 'utf8');
-console.log(`Built 100bcards.html (${(Buffer.byteLength(out, 'utf8') / 1024 / 1024).toFixed(2)} MB)`);
+// 1r. Install the workshop after the meme data, gameplay and translation patches.
+out = patchWorkshop(out, replaceOnce);
+out = inlineWorkshopAssets(out, replaceOnce);
+for (const page of ['100bcards.html', 'site/index.html']) {
+  fs.writeFileSync(path.join(ROOT, page), out, 'utf8');
+  console.log(`Built ${page} (${Buffer.byteLength(out, 'utf8')} bytes)`);
+}
 
 // ---------- 2. Extract all active historical people to generate 礼物码生成器.html & 梗人物礼物码.txt ----------
 const origLines = origHtml.split('\n');

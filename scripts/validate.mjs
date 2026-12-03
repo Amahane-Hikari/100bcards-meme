@@ -7,11 +7,13 @@
  *   3. Runtime logic inside isolated VM:
  *      - All 50 meme cards render valid snapshots, tiers, fame ranks, uncapped living maxAge, wishes, and pixel props
  *      - drawFiltered() on PACK_KINDS.meme never stalls or falls back to ordinary non-meme cards
- *      - claimGoldPack() grants every skipped level sequentially & toggles between goldFamous:1 and meme:1
+ *      - The market preserves 5-minute shelf slots and grants each unlocked 10-level milestone
+ *      - Workshop cards persist without affecting ordinary draws, gifts or leaderboard stats
  *      - All 50 codes in 梗人物礼物码.txt round-trip through giftSeal.decode() cleanly
  */
 
 import assert from 'node:assert/strict';
+import { webcrypto } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -41,16 +43,16 @@ check('No third-party analytics/trackers in 100bcards.html', () => {
 });
 
 // 2. Extract inline scripts and check JS syntax
-const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-assert.ok(scriptMatch, 'Expected inline <script> in 100bcards.html');
-const gameScript = scriptMatch[1];
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
+assert.equal(scripts.length, 3, 'Expected registry core, game and workshop scripts in order');
+const [coreScript, gameScript, workshopScript] = scripts;
 
 const genScriptMatch = genHtml.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(genScriptMatch, 'Expected inline <script> in 礼物码生成器.html');
 const genScript = genScriptMatch[1];
 
 check('Valid JavaScript syntax in 100bcards.html and 礼物码生成器.html', () => {
-  new vm.Script(gameScript, { filename: '100bcards.html' });
+  for (const script of scripts) new vm.Script(script, { filename: '100bcards.html' });
   new vm.Script(genScript, { filename: '礼物码生成器.html' });
 });
 
@@ -99,6 +101,7 @@ function createSandbox() {
       },
       children: [],
       childNodes: [],
+      parentElement: { insertAdjacentHTML() {} },
       attributes: [],
       textContent: '',
       innerHTML: '',
@@ -199,6 +202,8 @@ function createSandbox() {
     Int32Array,
     URLSearchParams,
     Event,
+    crypto: webcrypto,
+    structuredClone,
     document,
     location: { search: '', href: 'http://localhost/100bcards.html', origin: 'http://localhost' },
     navigator: { languages: ['zh-CN'], language: 'zh-CN', clipboard: { writeText: async () => {} } },
@@ -238,13 +243,17 @@ function createSandbox() {
     HISTORICAL_ROWS,HISTORICAL_OCCUPATION_NAMES,HISTORICAL_OCCUPATIONS,HISTORICAL_PROFILES,
     MEME_IDS,MEME_FAME,MEME_SCORE,PACK_KINDS,I18N,LANGS,ABILITIES,PRESENT_MONTH,
     historicalFame,memeTierOf,identityOf,snapshot,famousWish,pxFigure,
-    drawFiltered,personKey,giftSeal,save,marketState,goldNeed,goldTaken,claimGoldPack,
+    drawFiltered,drawFromPack,personKey,giftSeal,save,load,validPack,keyTier,isCustomKey,ownedHistoricalStages,
+    marketState,goldNeed,goldTaken,claimGoldPack,SHELF_INTERVAL,BASE_CD,GOLD_CLAIM_INTERVAL,GIFT_DAILY_LIMIT,slotKey,
+    currentSave:()=>save,HB:window.HB,
     getMarketFree:()=>MARKET_FREE,setMarketFree
   };`;
   const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
   assert.notEqual(instrumented, gameScript, 'Expected IIFE ending in gameScript');
   vm.createContext(ctx);
+  vm.runInContext(coreScript, ctx, { filename: 'custom-core (inline)' });
   vm.runInContext(instrumented, ctx, { filename: '100bcards.html' });
+  vm.runInContext(workshopScript, ctx, { filename: 'workshop (inline)' });
   return ctx.__TEST__;
 }
 
@@ -338,10 +347,30 @@ check('drawFiltered() on PACK_KINDS.meme never stalls and never drops ordinary c
   assert.ok(elapsed < 1000, `drawFiltered stress test took too long: ${elapsed}ms`);
 });
 
-check('claimGoldPack() grants every skipped level sequentially and respects gold/meme mode toggle', () => {
+check('Market uses 5m slots, a 2m basic pack cooldown and unlimited daily gifts', () => {
+  assert.equal(T.SHELF_INTERVAL, 5 * 60 * 1000);
+  assert.equal(T.BASE_CD, 2 * 60 * 1000);
+  assert.equal(T.GIFT_DAILY_LIMIT, Infinity);
+  const slot = 1234, now = slot * T.SHELF_INTERVAL;
+  assert.equal(T.slotKey(now - 1), '5m#1233');
+  const saved = T.load({ market: {
+    slot: '5m#1234', offers: Array(6).fill('base:1'), claimed: [2], goldClaimLevel: 10, baseAt: now,
+  } }).market;
+  T.save.market = saved;
+  assert.equal(T.marketState(now), saved);
+  assert.deepEqual([...saved.claimed], [2]);
+  T.marketState(now + T.SHELF_INTERVAL);
+  assert.equal(saved.slot, '5m#1235');
+  assert.deepEqual([...saved.claimed], []);
+  assert.equal(saved.baseAt, now);
+  assert.equal(saved.goldClaimLevel, 10);
+});
+
+check('claimGoldPack() grants each unlocked 10-level milestone in the selected mode', () => {
+  assert.equal(T.GOLD_CLAIM_INTERVAL, 10);
   const m = T.marketState();
-  m.goldClaimLevel = 1;
-  T.save.level.lv = 4;
+  m.goldClaimLevel = 10;
+  T.save.level.lv = 35;
   T.setMarketFree('meme:1');
   assert.equal(T.getMarketFree(), 'meme:1');
   const before = T.save.packs['meme:1'] ?? 0;
@@ -354,19 +383,27 @@ check('claimGoldPack() grants every skipped level sequentially and respects gold
     }),
   };
 
-  assert.equal(T.goldNeed(m), 2);
+  assert.equal(T.goldNeed(m), 20);
   T.claimGoldPack(dummyBtn, m);
-  assert.equal(m.goldClaimLevel, 2, 'Should advance to Lv 2, not skip to Lv 4');
+  assert.equal(m.goldClaimLevel, 20);
   T.claimGoldPack(dummyBtn, m);
-  assert.equal(m.goldClaimLevel, 3, 'Should advance to Lv 3');
+  assert.equal(m.goldClaimLevel, 30);
+  assert.equal(T.goldNeed(m), 40);
+  assert.equal(T.goldTaken(m), true);
   T.claimGoldPack(dummyBtn, m);
-  assert.equal(m.goldClaimLevel, 4, 'Should advance to Lv 4');
-  assert.equal(T.goldTaken(m), true, 'Should lock after claiming Lv 4');
-  assert.equal(T.save.packs['meme:1'], before + 3, 'Should award all 3 packs for Lv 2-4');
+  assert.equal(m.goldClaimLevel, 30);
+  assert.equal(T.save.packs['meme:1'], before + 2);
 
   // Switch back to goldFamous:1
   T.setMarketFree('goldFamous:1');
   assert.equal(T.getMarketFree(), 'goldFamous:1');
+  T.save.level.lv = 40;
+  const goldBefore = T.save.packs['goldFamous:1'] ?? 0;
+  assert.equal(T.goldTaken(m), false);
+  T.claimGoldPack(dummyBtn, m);
+  assert.equal(m.goldClaimLevel, 40);
+  assert.equal(T.goldTaken(m), true);
+  assert.equal(T.save.packs['goldFamous:1'], goldBefore + 1);
 });
 
 check('All 50 gift codes in 梗人物礼物码.txt decode cleanly and match meme identities & maxAge', () => {
@@ -395,6 +432,41 @@ check('礼物码生成器.html fixes active highlight and supports uncapped ages
   assert.equal(dec.id, ma.id);
   assert.equal(dec.age, 68 * 12);
   assert.ok(dec.age <= T.identityOf(ma.id).maxAge);
+});
+
+check('Workshop cards survive loading and stay out of packs, gifts and leaderboard stats', () => {
+  const { HB } = T;
+  const card = HB.custom.upsert({ name: '工坊校验', birthYear: 2000, age: 240, life: null,
+    female: false, role: '画家', region: '中国', tier: 4, attr: [50, 50, 50, 50, 50, 50], tags: [] });
+  const key = T.personKey(T.snapshot(T.identityOf(card.id), card.age));
+  assert.deepEqual([...T.load().keys], [key]);
+  assert.equal(T.load().urPity, 0);
+  assert.equal(T.validPack([key]), false);
+  assert.equal(T.ownedHistoricalStages([key]).size, 0);
+  assert.equal(T.giftSeal.decode(T.giftSeal.encode(card.id, card.age, 0)), null);
+
+  const save = T.currentSave();
+  save.level.lv = 1;
+  const first = T.drawFromPack('base:1').person;
+  assert.equal(first.tier, 0);
+  assert.equal(T.isCustomKey(T.personKey(first)), false);
+  for (const kind of [T.PACK_KINDS.meme, T.PACK_KINDS.cn, T.PACK_KINDS.cnRare]) {
+    for (let i = 0; i < 10; i++) {
+      const person = T.drawFiltered(kind, kind.weights, 1, false);
+      assert.equal(T.isCustomKey(T.personKey(person)), false, kind.name);
+    }
+  }
+
+  const [meme, gift] = memes;
+  const eligible = [meme.id + ':72', meme.id + ':73'];
+  const gifted = gift.id + ':72';
+  save.keys.push(...eligible, gifted);
+  save.gifted.push(gifted);
+  const tiers = eligible.map(T.keyTier), weights = [1, 3, 10, 40, 200];
+  assert.deepEqual({ ...HB.stats() }, {
+    cards: 2, score: tiers.reduce((sum, tier) => sum + weights[tier], 0), level: 1, meme: 1,
+    ur: tiers.filter(tier => tier === 4).length, ssr: tiers.filter(tier => tier === 3).length,
+  });
 });
 
 console.log(`\nAll ${passed} checks passed!`);
