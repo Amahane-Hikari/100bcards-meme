@@ -393,7 +393,58 @@
     return sha256Fallback(bytes);
   }
 
+  const PACK_TYPE = '100b-custom-pack';
+
+  function exportPack(cards, abilityIndex, { title = '' } = {}) {
+    if (!Array.isArray(cards) || !cards.length || cards.length > MAX_CARDS) return null;
+    const normalized = [];
+    const seen = new Set();
+    for (const item of cards) {
+      const card = normalizeCard({ ...item, id: ID_BASE + 1, created: 0, updated: 0 }, abilityIndex);
+      if (!card) return null;
+      const key = contentKey(card);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      normalized.push(JSON.parse(key));
+    }
+    if (!normalized.length) return null;
+    const cleanTitle = typeof title === 'string' ? title.replace(/\p{Cc}/gu, '').trim().slice(0, 60) : '';
+    return {
+      v: 1,
+      type: PACK_TYPE,
+      created: new Date().toISOString(),
+      ...(cleanTitle ? { title: cleanTitle } : {}),
+      cards: normalized,
+    };
+  }
+
+  function importPack(raw, abilityIndex) {
+    let data = raw;
+    if (typeof raw === 'string') {
+      try { data = JSON.parse(raw.replace(/^\uFEFF/, '')); } catch { return null; }
+    }
+    if (!object(data) || data.v !== 1 || data.type !== PACK_TYPE ||
+        !Array.isArray(data.cards) || !data.cards.length || data.cards.length > MAX_CARDS) {
+      return null;
+    }
+    const cards = [];
+    const seen = new Set();
+    for (const entry of data.cards) {
+      if (!object(entry)) return null;
+      const card = normalizeCard({ ...entry, id: ID_BASE + 1, created: 0, updated: 0 }, abilityIndex);
+      if (!card) return null;
+      const key = contentKey(card);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      cards.push(card);
+    }
+    const title = typeof data.title === 'string' ? data.title.replace(/\p{Cc}/gu, '').trim().slice(0, 60) : '';
+    const created = typeof data.created === 'string' && Number.isFinite(Date.parse(data.created)) ? data.created : null;
+    return { title, created, cards };
+  }
+
   root.HBCustomCore = Object.freeze({
-    ID_BASE, ID_MAX, MAX_CARDS, isCustomId, normalizeCard, normalizeRegistry, contentKey, hashCard, exportCode, importCode
+    ID_BASE, ID_MAX, MAX_CARDS, isCustomId, normalizeCard, normalizeRegistry, contentKey, hashCard,
+    exportCode, importCode, exportPack, importPack,
   });
 })(globalThis);

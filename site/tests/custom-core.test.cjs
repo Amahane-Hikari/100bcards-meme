@@ -197,3 +197,18 @@ test('rejects invalid or oversized untrusted share payloads', async () => {
   const imported = await api.importCode(plainCode(JSON.stringify(forgedIdentity)), abilityIndex);
   assert.deepEqual(imported, { ...forgedIdentity, id: api.ID_BASE + 1, created: 0, updated: 0 });
 });
+
+test('exports and imports custom card packs with deduplication and validation', async () => {
+  const api = await core;
+  const a = fixture({ name: '角色甲' });
+  const b = fixture({ name: '角色乙', age: 240 });
+  const pack = api.exportPack([a, b, a], abilityIndex, { title: '测试包' });
+  assert.equal(pack.type, '100b-custom-pack');
+  assert.equal(pack.title, '测试包');
+  assert.equal(pack.cards.length, 2);
+  const parsed = api.importPack(JSON.stringify(pack), abilityIndex);
+  assert.equal(parsed.title, '测试包');
+  assert.equal(parsed.cards.length, 2);
+  assert.equal(api.importPack('{"v":1,"type":"bad","cards":[]}', abilityIndex), null);
+  assert.equal(api.importPack(JSON.stringify({ v: 1, type: '100b-custom-pack', cards: [] }), abilityIndex), null);
+});

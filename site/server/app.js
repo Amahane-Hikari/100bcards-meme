@@ -1,4 +1,6 @@
-import { authenticate, deleteAccount, login, readProfile, register, updateProfile } from './account.js';
+import {
+  authenticate, changePassword, deleteAccount, login, logoutOthers, readProfile, register, updateProfile,
+} from './account.js';
 import { ApiError, json, readJson, unauthorized } from './http.js';
 import { leaderboard, readSave, writeSave } from './sync.js';
 
@@ -21,6 +23,15 @@ export async function handle(request, { sql, now, random }) {
         await readJson(request, { optional: true });
         await sql('DELETE FROM bcards.sessions WHERE token_hash = $1', [tokenHash]);
         return json({ ok: true });
+      }
+      case 'POST /api/auth/logout-others': {
+        const { userId, tokenHash } = await authenticate(request, deps);
+        await readJson(request, { optional: true });
+        return json(await logoutOthers(sql, userId, tokenHash));
+      }
+      case 'POST /api/auth/password': {
+        const { userId, tokenHash } = await authenticate(request, deps);
+        return json(await changePassword(deps, userId, tokenHash, await readJson(request)));
       }
       case 'GET /api/me': {
         const { userId } = await authenticate(request, deps);

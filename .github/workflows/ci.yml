@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build offline and site artifacts
+        run: node scripts/build.mjs
+      - name: Run offline validation suite
+        run: node scripts/validate.mjs
+      - name: Verify inline workshop & sync bundles
+        run: node site/tools/check-inline.mjs
+      - name: Install site dependencies
+        run: npm --prefix site ci
+      - name: Run site unit & API tests
+        run: npm --prefix site test
+      - name: Build static deployment bundle & SW hash
+        run: node site/tools/build-static.mjs

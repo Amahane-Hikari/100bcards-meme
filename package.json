@@ -1,0 +1,17 @@
+{
+  "name": "100bcards-meme",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:static": "node site/tools/build-static.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check:inline": "node site/tools/check-inline.mjs",
+    "test:site": "npm --prefix site test",
+    "test": "npm run validate && npm run check:inline && npm run test:site",
+    "dev": "node site/tools/dev-server.mjs"
+  }
+}

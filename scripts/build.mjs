@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stripLocales } from './patches/strip-locales.mjs';
+import { patchEnhancements } from './patches/enhancements.mjs';
 import { inlineWorkshopAssets, patchWorkshop } from './patches/workshop.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -473,8 +474,9 @@ out = replaceOnce(
   'I18N.en.words patch'
 );
 
-// 1r. Install the workshop after the meme data, gameplay and translation patches.
+// 1r. Install the workshop and gameplay/binder enhancements after data & translation patches.
 out = patchWorkshop(out, replaceOnce);
+out = patchEnhancements(out, replaceOnce, { memes, acg });
 out = replaceOnce(
   out,
   "if(!LANGS.some(([code])=>code===language))throw badBackup();\n    entries.push([LANG_KEY,language]);",
@@ -831,6 +833,9 @@ console.log(`Built 梗人物礼物码.txt (${memes.length} codes)`);
 writeOutput('site/server/meme-ids.js',
   '// Generated from data/memes.json by scripts/build.mjs.\n' +
   `export const MEME_IDS = new Set([\n${memes.map(({ id }) => `  ${id},`).join('\n')}\n]);\n`);
+writeOutput('site/server/acg-ids.js',
+  '// Generated from data/acg.json by scripts/build.mjs.\n' +
+  `export const ACG_IDS = new Set([\n${acg.map(({ id }) => `  ${id},`).join('\n')}\n]);\n`);
 
 // 3b. 二次元礼物码.txt (grouped by category: 动漫 / 小说 / 二游 / Galgame, ordered UR -> SSR -> SR)
 const acgCats = ['动漫', '小说', '二游', 'Galgame'];
