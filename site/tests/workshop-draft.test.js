@@ -154,9 +154,15 @@ function openWorkshop({
   };
 }
 
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+
 for (const trigger of ['manual', 'automatic']) {
   test(`${trigger} stale reload waits for the selected image and stashes it before reload`, async () => {
-    const { promise, resolve } = Promise.withResolvers();
+    const { promise, resolve } = deferred();
     const writes = [];
     const game = openWorkshop({
       useReloadBridge: true, decode: () => promise,
@@ -200,7 +206,7 @@ for (const trigger of ['manual', 'automatic']) {
 }
 
 test('a failed image decode uses the stale draft export or discard prompt', async () => {
-  const { promise, reject } = Promise.withResolvers();
+  const { promise, reject } = deferred();
   const game = openWorkshop({ useReloadBridge: true, decode: () => promise, language: 'en' });
   game.open();
   game.editor.elements.name.value = 'Keep this text';
@@ -224,7 +230,7 @@ test('a failed image decode uses the stale draft export or discard prompt', asyn
 
 for (const succeeded of [true, false]) {
   test(`persisted pageshow settles a stale draft after image decode ${succeeded ? 'succeeds' : 'fails'}`, async () => {
-    const { promise, resolve, reject } = Promise.withResolvers();
+    const { promise, resolve, reject } = deferred();
     const game = openWorkshop({ useReloadBridge: true, decode: () => promise });
     game.open();
     game.editor.elements.name.value = 'Keep this draft';
