@@ -299,7 +299,8 @@
     showPhase('conflict');
     if (choice ? choiceIsOpen(current, choice) : !current.choice &&
         document.querySelector('#hb-cloud-conflict, #hb-cloud-account')?.closest('dialog')?.open) {
-      openConflict(current);
+      const root = openConflict(current);
+      if (choice) tell(root, tr('云存档刚刚更新，请重新确认。', 'The cloud save just changed. Review it again.'), true);
     }
   }
 
@@ -436,8 +437,11 @@
       if (current.rev === null) await initialize(current);
       if (current !== session || current.reloading || (current.choice ?? undefined) !== choice || stopIfStale(current)) return;
       if (current.blocked) {
-        if (choice && current.conflict) await upload(current, current.conflict.rev, hidden, choice);
-        else if (!current.conflict) await loadConflict(current);
+        if (choice && choiceIsOpen(current, choice) && current.conflict?.rev === choice.cloudRev) {
+          await upload(current, choice.cloudRev, hidden, choice);
+        } else if (choice || !current.conflict) {
+          await loadConflict(current, choice);
+        }
       } else if (current.lastSynced !== undefined && (current.dirty || force) &&
           comparableData(snapshot()) === current.lastSynced) {
         current.dirty = false;
@@ -718,6 +722,7 @@
       button('use-cloud', tr('使用云端（本地将被覆盖）', 'Use cloud save (replaces local save)'), 'hb-primary') +
       actions + button('back', tr('返回', 'Back')) + '</div>', openAccount);
     choice.root = root;
+    choice.cloudRev = cloud.rev;
     describe(root, '#hb-cloud-local', snapshot(), localTime);
     describe(root, '#hb-cloud-remote', cloud.data, cloud.updatedAt);
     root.querySelector('[data-cloud="use-cloud"]').disabled = !cloud.data;

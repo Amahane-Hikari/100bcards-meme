@@ -44,7 +44,7 @@ function control() {
 function openGame({
   local = before, cloud = cloudAt(1, before), baseline, username = 'Player',
   localStorage = storage([[AUTH, 'test-token'], [BASE, JSON.stringify(baseline) ?? null]]),
-  sessionStorage = storage(), put, onDigest, replaceError, online = true, secure = true,
+  sessionStorage = storage(), put, get, onDigest, replaceError, online = true, secure = true,
   initialMarket = local.save.market, checkStale = false, loginError,
 } = {}) {
   const document = new EventTarget();
@@ -98,6 +98,8 @@ function openGame({
         return response;
       }
       reads++;
+      const response = get?.(reply);
+      if (response) return response;
       return cloud ? reply(200, cloud) : reply(404, { error: { code: 'NO_SAVE' } });
     },
   };
@@ -531,6 +533,49 @@ test('changed cloud revision redisplays both restore and conflict choices before
     await game.clickCloud('use-cloud');
     assert.deepEqual(game.local, newer);
   }
+});
+
+test('a 409 and failed detail read require another confirmation after the conflict preview refreshes', async () => {
+  let failNextRead = false;
+  const game = openGame({
+    local: after, cloud: cloudAt(2, before),
+    put(upload, reply) {
+      if (upload.baseRev === 2) {
+        failNextRead = true;
+        return reply(409, { error: { code: 'CONFLICT' } });
+      }
+      return reply(200, { rev: upload.baseRev + 1, updatedAt });
+    },
+    get(reply) {
+      if (!failNextRead) return;
+      failNextRead = false;
+      return reply(503, { error: { code: 'UNAVAILABLE' } });
+    },
+  });
+  await settle();
+  await game.badge.dispatch('click');
+  await game.clickCloud('sync');
+  const original = game.dialog.root;
+  assert.match(original.querySelector('#hb-cloud-remote').textContent, /1 张卡/);
+  const newer = { ...before, save: { keys: ['3:22', '4:23', '5:24'] } };
+  game.setCloud(cloudAt(3, newer));
+
+  await game.clickCloud('use-local');
+  assert.deepEqual(game.uploads.map(upload => upload.baseRev), [2]);
+  assert.equal(game.dialog.root, original);
+  assert.ok(original.querySelector('.hb-status').textContent);
+
+  await game.clickCloud('use-local');
+  assert.deepEqual(game.uploads.map(upload => upload.baseRev), [2]);
+  assert.notEqual(game.dialog.root, original);
+  assert.match(game.dialog.root.querySelector('#hb-cloud-remote').textContent, /3 张卡/);
+  await original.querySelector('[data-cloud="use-local"]').dispatch('click');
+  assert.deepEqual(game.uploads.map(upload => upload.baseRev), [2]);
+  assert.equal(game.cloud.rev, 3);
+
+  await game.clickCloud('use-local');
+  assert.deepEqual(game.uploads.map(upload => upload.baseRev), [2, 3]);
+  assert.deepEqual(game.cloud, cloudAt(4, after));
 });
 
 test('closing or backing out of a restore preview reschedules edits made while paused', async () => {

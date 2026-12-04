@@ -119,12 +119,12 @@ out = replaceOnce(
   'HISTORICAL_ROWS_ALL append'
 );
 
-// 1c. Append expansion raw IDs to HISTORICAL_FAME_ORDER_ALL
-const customRawIdsCsv = allCustom.map(c => c.rawId).join(',');
+// 1c. Keep the pre-ACG fame order for historical scores and population estimates.
+const memeRawIdsCsv = memes.map(c => c.rawId).join(',');
 out = replaceOnce(
   out,
   `94678834761,6958958595,73550429300].map(__u);`,
-  `94678834761,6958958595,73550429300,${customRawIdsCsv}].map(__u);`,
+  `94678834761,6958958595,73550429300,${memeRawIdsCsv}].map(__u);`,
   'HISTORICAL_FAME_ORDER_ALL append'
 );
 
@@ -217,6 +217,18 @@ out = replaceOnce(
   `historicalFame.set(BUFFETT_ID,937);`,
   `historicalFame.set(BUFFETT_ID,937);\nfor(const [id,rank] of CUSTOM_FAME)historicalFame.set(id,rank);`,
   'historicalFame override for custom cards'
+);
+out = replaceOnce(
+  out,
+  'const famousOrder=id=>HISTORICAL_FAME_INDEX.get(id)??HISTORICAL_ROWS.length;',
+  'const famousOrder=id=>HISTORICAL_FAME_INDEX.get(id)??REAL_HISTORICAL_ROWS.length;',
+  'Exclude ACG from the historical order fallback'
+);
+out = replaceOnce(
+  out,
+  'const HISTORICAL_LIFETIMES=HISTORICAL_ROWS.flatMap',
+  'const HISTORICAL_LIFETIMES=REAL_HISTORICAL_ROWS.flatMap',
+  'Exclude ACG from lifespan population estimates'
 );
 
 // 1k. Fixed tier target for all custom cards

@@ -21,8 +21,9 @@ function writeDraft(draft) {
     try {
       const { source, ...artwork } = draft.artwork;
       window.sessionStorage.setItem(draftKey, JSON.stringify({ ...draft, artwork }));
-    } catch { /* Keep editing even when session storage is full or disabled. */ }
+    } catch { return false; }
   }
+  return true;
 }
 
 function discardDraft() {
@@ -558,20 +559,23 @@ function openEditor(id, restored) {
     clearTimeout(draftTimer);
     draftTimer = undefined;
   }
-  function flushDraft() {
-    stopDraftTimer();
-    if (activeDraft?.flush !== flushDraft) return;
+  function collectDraft() {
     const fields = Object.fromEntries(draftFields.map(field => [
       fieldKey(field), checkable(field) ? field.checked : field.value,
     ]));
-    writeDraft({ id: existing?.id, fingerprint: existing ? fingerprint : undefined,
-      fields, tags: [...tags], artwork: artwork.draft() });
+    return { id: existing?.id, fingerprint: existing ? fingerprint : undefined,
+      fields, tags: [...tags], artwork: artwork.draft() };
+  }
+  function flushDraft() {
+    stopDraftTimer();
+    if (activeDraft?.flush !== flushDraft) return true;
+    return writeDraft(collectDraft());
   }
   function draftChanged() {
     if (draftTimer === undefined) draftTimer = setTimeout(flushDraft, 300);
   }
   activeDraft?.stop();
-  activeDraft = { flush: flushDraft, stop: stopDraftTimer };
+  activeDraft = { collect: collectDraft, flush: flushDraft, stop: stopDraftTimer };
   bindScores(form);
   const tags = bindTalents(form, restored?.tags ?? card.tags, draftChanged);
   const artwork = bindArtwork(form, savedImage, draftChanged, restored?.artwork);
@@ -619,9 +623,10 @@ function openEditor(id, restored) {
   const footer = form.querySelector('.hb-editor-footer');
   function keepStaleDraft() {
     if (!HB.isStale()) return false;
-    flushDraft();
-    tell(footer, tr('存档已更新，请刷新。工坊草稿会保留。',
-      'Your save changed. Reload to continue editing this draft.'), true);
+    const saved = flushDraft();
+    tell(footer, saved
+      ? tr('存档已更新，请刷新后继续编辑草稿。', 'Your save changed. Reload to continue editing this draft.')
+      : tr('工坊草稿暂存失败。请在过期提示中导出草稿。', 'The draft could not be saved. Export it from the reload prompt.'), true);
     return true;
   }
   form.addEventListener('submit', event => {
@@ -875,9 +880,15 @@ function openBackup() {
 }
 
 if (HB) {
-  const flushDraft = () => activeDraft?.flush();
+  const flushDraft = () => activeDraft?.flush() ?? true;
   HB.onBeforeReload(flushDraft);
   window.addEventListener('pagehide', flushDraft);
+  document.querySelector('#hb-stale-export').addEventListener('click', () => {
+    if (!activeDraft) return;
+    const json = JSON.stringify(activeDraft.collect());
+    download('100b-workshop-draft.json', new Blob([json], { type: 'application/json' }));
+  });
+  document.querySelector('#hb-archive-stale').addEventListener('hb-discard-draft', discardDraft);
   const dialog = document.querySelector('#dialog');
   dialog.addEventListener('close', () => { if (!dialog.open && activeDraft) discardDraft(); });
   document.addEventListener('click', event => {

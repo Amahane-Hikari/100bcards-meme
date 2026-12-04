@@ -7,6 +7,8 @@ import { runInNewContext } from 'node:vm';
 const source = readFileSync(new URL('../ext/workshop.js', import.meta.url), 'utf8')
   .replace(/^import .*\n/, '');
 const core = readFileSync(new URL('../ext/custom-core.js', import.meta.url), 'utf8');
+const gameHtml = readFileSync(new URL('../../100bcards.html', import.meta.url), 'utf8');
+const reloadBridge = gameHtml.slice(gameHtml.indexOf('function reloadArchive('), gameHtml.indexOf('function writeArchiveEntries('));
 const key = '100b-workshop-draft-v1';
 
 function element(properties = {}) {
@@ -23,8 +25,9 @@ function element(properties = {}) {
 
 function openWorkshop({
   stored, rejectWrite = () => false, registry = new Map(), stale = false, language = 'zh',
+  useReloadBridge = false,
 } = {}) {
-  let beforeReload, editor, timer, submitted;
+  let beforeReload, editor, timer, submitted, download, reloads = 0, confirmDiscard = false;
   const document = element(), window = element();
   const modal = document.querySelector('#dialog');
   function fields(markup) {
@@ -86,11 +89,33 @@ function openWorkshop({
     },
     removeItem() { stored = null; },
   };
-  runInNewContext(core + '\nwindow.HBCustomCore = HBCustomCore;\n' + source, {
+  const staleDialog = document.querySelector('#hb-archive-stale');
+  staleDialog.showModal = () => { staleDialog.open = true; };
+  document.createElement = () => ({ click() {} });
+  const ctx = {
     window, document, Event, Blob, Image: class { async decode() {} },
+    location: { reload() { reloads++; } },
+    confirm: () => confirmDiscard,
+    URL: { createObjectURL(blob) { download = blob; return 'blob:draft'; }, revokeObjectURL() {} },
+    addEventListener: window.addEventListener.bind(window),
     setTimeout(callback) { timer = callback; return 1; },
     clearTimeout() { timer = null; }, requestAnimationFrame: () => 1,
-  });
+  };
+  if (useReloadBridge) {
+    Object.assign(ctx, {
+      LANG: language, reloadListeners: new Set(), STORE: 'save', CUSTOM_STORE: 'custom',
+      saveRaw: null, customRaw: null, archiveNeedsRepair: false, localStorage: { getItem: () => null },
+      byId: id => id === 'hb-editor' ? editor : document.querySelector('#' + id),
+    });
+    runInNewContext(`
+      let archiveReloading=false, reloadWhenVisible=false, archiveStale=false, archiveWatchReady=false;
+      ${reloadBridge}
+      window.HB.isStale = isStale;
+      window.HB.onBeforeReload = cb => reloadListeners.add(cb);
+      watchArchive();
+    `, ctx);
+  }
+  runInNewContext(core + '\nwindow.HBCustomCore = HBCustomCore;\n' + source, ctx);
   return {
     get editor() { return editor; },
     get rawDraft() { return stored; },
@@ -100,10 +125,23 @@ function openWorkshop({
       document.dispatchEvent(Object.defineProperty(new Event('click'), 'target', { value: entry }));
     },
     submit() { editor.dispatchEvent(new Event('submit', { cancelable: true })); },
-    beforeReload() { beforeReload(); },
+    beforeReload() { return beforeReload(); },
     pagehide() { window.dispatchEvent(new Event('pagehide')); },
     tick() { timer?.(); },
     draft() { return JSON.parse(window.sessionStorage.getItem(key)); },
+    get reloads() { return reloads; },
+    get download() { return download; },
+    confirmDiscard() { confirmDiscard = true; },
+    staleAction(action) { document.querySelector('#hb-stale-' + action).dispatchEvent(new Event('click')); },
+    staleButton(action) { return document.querySelector('#hb-stale-' + action); },
+    staleText() { return document.querySelector('#hb-stale-detail').textContent; },
+    setHidden(hidden) {
+      document.hidden = hidden;
+      document.dispatchEvent(new Event('visibilitychange'));
+    },
+    staleEvent() {
+      window.dispatchEvent(Object.assign(new Event('storage'), { storageArea: ctx.localStorage, key: 'save' }));
+    },
   };
 }
 
@@ -223,8 +261,57 @@ test('workshop draft falls back to result artwork on quota failure and preserves
   assert.equal(game.draft().artwork.source, undefined);
   const full = openWorkshop({ stored: JSON.stringify(initial), rejectWrite: () => true });
   await settle();
-  full.beforeReload();
+  assert.equal(full.beforeReload(), false);
   assert.deepEqual(full.draft(), initial);
   full.editor.querySelector('[data-hb-action="close"]').dispatchEvent(new Event('click'));
   assert.equal(full.rawDraft, null);
 });
+
+for (const [trigger, language] of [['manual', 'zh'], ['automatic', 'en']]) {
+  test(`${trigger} stale reload preserves the latest edits when both draft writes fail`, async () => {
+    let reject = false;
+    const attempts = [];
+    const game = openWorkshop({
+      useReloadBridge: true, language,
+      rejectWrite(draft) { attempts.push(draft.fields.name); return reject; },
+    });
+    game.open();
+    game.editor.elements.name.value = 'First draft';
+    game.editor.dispatchEvent(new Event('input'));
+    game.tick();
+    assert.equal(game.draft().fields.name, 'First draft');
+    game.editor.elements.name.value = 'Latest edit';
+    reject = true;
+
+    if (trigger === 'automatic') game.setHidden(true);
+    game.staleEvent();
+    assert.equal(game.reloads, 0);
+    if (trigger === 'manual') {
+      assert.equal(game.staleButton('export').hidden, true);
+      assert.equal(game.staleButton('discard').hidden, true);
+      game.staleAction('reload');
+    } else game.setHidden(false);
+    assert.deepEqual(attempts, ['First draft', 'Latest edit', 'Latest edit']);
+    assert.equal(game.reloads, 0);
+    assert.equal(game.editor.elements.name.value, 'Latest edit');
+    assert.equal(game.draft().fields.name, 'First draft');
+    assert.match(game.staleText(), language === 'zh' ? /暂存失败/ : /could not be saved/);
+    assert.equal(game.staleButton('reload').hidden, true);
+    assert.equal(game.staleButton('export').hidden, false);
+    assert.equal(game.staleButton('discard').hidden, false);
+
+    game.setHidden(true);
+    game.setHidden(false);
+    game.staleAction('export');
+    assert.equal(JSON.parse(await game.download.text()).fields.name, 'Latest edit');
+    game.staleAction('discard');
+    assert.equal(game.reloads, 0);
+    assert.equal(game.editor.elements.name.value, 'Latest edit');
+    game.confirmDiscard();
+    game.staleAction('discard');
+    game.pagehide();
+    assert.equal(game.reloads, 1);
+    assert.equal(game.rawDraft, null);
+    assert.equal(attempts.length, 3);
+  });
+}

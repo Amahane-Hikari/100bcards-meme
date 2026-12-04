@@ -422,7 +422,9 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
   );
   patch("keep the first native draw at N",
     `if(!save.draws&&!save.keys.length&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}`,
-    `if(!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}`,
+    `// Like drawFromPack, apply the first-draw guarantee only to ordinary packs.
+const startingPackKind=packKind(save.currentPack);
+if(!startingPackKind.famous&&!startingPackKind.filter&&!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0){pending=null;save.pending=null;createPending();}`,
   );
 
   // Backup and workshop bridge.
@@ -430,7 +432,11 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
     '<dialog id="dialog" aria-labelledby="dialogTitle">',
     `<dialog id="hb-archive-stale" role="alertdialog" translate="no" closedby="none" aria-labelledby="hb-stale-title" aria-describedby="hb-stale-detail">
   <div class="dialog-head"><h2 id="hb-stale-title"></h2></div>
-  <div class="dialog-body"><p id="hb-stale-detail"></p><div class="hb-actions"><button type="button" class="hb-button hb-primary" id="hb-stale-reload" autofocus></button></div></div>
+  <div class="dialog-body"><p id="hb-stale-detail" aria-live="polite"></p><div class="hb-actions">
+    <button type="button" class="hb-button hb-primary" id="hb-stale-reload" autofocus></button>
+    <button type="button" class="hb-button hb-primary" id="hb-stale-export" hidden></button>
+    <button type="button" class="hb-button hb-danger" id="hb-stale-discard" hidden></button>
+  </div></div>
 </dialog>
 <dialog id="dialog" aria-labelledby="dialogTitle">`,
   );
@@ -476,22 +482,40 @@ function validateArchive(raw,registry){
 function reloadArchive(){
   if(archiveReloading)return;
   archiveReloading=true;
-  for(const listener of reloadListeners){try{listener();}catch{}}
   location.reload();
 }
-function showStaleArchive(){
+function stashBeforeReload(){
+  try{
+    for(const listener of reloadListeners)if(listener()===false)return false;
+    return true;
+  }catch{return false;}
+}
+function reloadStaleArchive(){
+  if(archiveReloading)return;
+  if(stashBeforeReload()){reloadArchive();return;}
+  reloadWhenVisible=false;
+  showStaleArchive(true);
+}
+function showStaleArchive(draftFailed=false){
   if(document.hidden)return;
-  if(reloadWhenVisible){reloadArchive();return;}
+  if(reloadWhenVisible){reloadStaleArchive();return;}
   const dialog=byId('hb-archive-stale');
-  if(dialog.open)return;
+  if(dialog.open&&!draftFailed)return;
   const en=LANG==='en';
   dialog.lang=LANG;
   byId('hb-stale-title').textContent=en?'Save updated in another tab':'存档已在其他标签页更新';
-  byId('hb-stale-detail').textContent=byId('hb-editor')
-    ?en?'Reload to continue. Your workshop draft will be kept in this tab.':'刷新后可继续编辑，工坊草稿会保留在此标签页。'
-    :en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
+  byId('hb-stale-detail').textContent=draftFailed
+    ?en?'Your latest workshop draft could not be saved. Export the draft or discard it to reload.':'最新的工坊草稿暂存失败。你可以导出草稿，或放弃草稿后刷新。'
+    :byId('hb-editor')
+      ?en?'Reload to continue. This tab will first try to save your workshop draft.':'刷新前，此标签页会先尝试暂存工坊草稿。'
+      :en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
   byId('hb-stale-reload').textContent=en?'Reload':'刷新';
-  dialog.showModal();
+  byId('hb-stale-export').textContent=en?'Export draft':'导出草稿';
+  byId('hb-stale-discard').textContent=en?'Discard draft and reload':'放弃草稿并刷新';
+  byId('hb-stale-reload').hidden=draftFailed;
+  byId('hb-stale-export').hidden=byId('hb-stale-discard').hidden=!draftFailed;
+  if(!dialog.open)dialog.showModal();
+  if(draftFailed)byId('hb-stale-export').focus();
 }
 function markArchiveStale(){
   if(archiveStale)return;
@@ -510,8 +534,15 @@ function isStale(){
   return archiveStale;
 }
 function watchArchive(){
-  byId('hb-archive-stale').addEventListener('cancel',event=>event.preventDefault());
-  byId('hb-stale-reload').addEventListener('click',reloadArchive);
+  const staleDialog=byId('hb-archive-stale');
+  staleDialog.addEventListener('cancel',event=>event.preventDefault());
+  byId('hb-stale-reload').addEventListener('click',reloadStaleArchive);
+  byId('hb-stale-discard').addEventListener('click',()=>{
+    const en=LANG==='en';
+    if(!confirm(en?'Discard your workshop draft and reload?':'确定放弃工坊草稿并刷新吗？'))return;
+    staleDialog.dispatchEvent(new Event('hb-discard-draft'));
+    reloadArchive();
+  });
   addEventListener('storage',event=>{
     if(event.storageArea!==localStorage)return;
     if(event.key===STORE||event.key===CUSTOM_STORE)markArchiveStale();
@@ -606,6 +637,7 @@ function replaceSave(raw,{custom,language}={}){
     entries.unshift([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom?.nextId??nextCustomId)})]);
   }
   entries.push([STORE,stored]);
+  if(!stashBeforeReload())throw customError('无法暂存工坊草稿，存档未恢复。','Could not save the workshop draft. The archive was not restored.');
   if(!writeArchiveEntries(entries))throw staleArchiveError();
   notifySaved(loaded);
   reloadArchive();

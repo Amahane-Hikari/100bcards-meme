@@ -106,8 +106,8 @@ check(`${memes.length + acg.length} unique custom cards (${memes.length} meme + 
   assert.deepEqual([...acgCats].sort(), ['Galgame', '二游', '动漫', '小说']);
 });
 
-function createSandbox() {
-  const storage = new Map();
+function createSandbox(entries = []) {
+  const storage = new Map(entries);
   const makeEl = (tag = 'div', id = '') => {
     const classes = new Set();
     const el = {
@@ -115,7 +115,7 @@ function createSandbox() {
       tagName: tag.toUpperCase(),
       id,
       dataset: {},
-      style: { setProperty() {}, removeProperty() {} },
+      style: { setProperty() {}, removeProperty() {}, getPropertyValue() { return ''; } },
       classList: {
         add: (...cs) => cs.forEach(c => classes.add(c)),
         remove: (...cs) => cs.forEach(c => classes.delete(c)),
@@ -138,6 +138,11 @@ function createSandbox() {
       width: 200,
       height: 200,
       appendChild(c) { this.children.push(c); return c; },
+      insertBefore(c, next) {
+        const index = next ? this.children.indexOf(next) : this.children.length;
+        this.children.splice(index, 0, c);
+        return c;
+      },
       removeChild(c) { return c; },
       after() {},
       before() {},
@@ -273,7 +278,8 @@ function createSandbox() {
     drawFiltered,drawFromPack,personKey,giftSeal,save,load,validPack,keyTier,isCustomKey,ownedHistoricalStages,
     marketState,goldNeed,goldTaken,claimGoldPack,SHELF_INTERVAL,BASE_CD,GOLD_CLAIM_INTERVAL,GIFT_DAILY_LIMIT,slotKey,
     currentSave:()=>save,HB:window.HB,FAMOUS_BY_NAME,idForTicket,TOTAL,HISTORICAL_BONUS,DRAW_WEIGHT,
-    getMarketFree:()=>MARKET_FREE,setMarketFree
+    getMarketFree:()=>MARKET_FREE,setMarketFree,
+    activePending:()=>pending,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement
   };`;
   const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
   assert.notEqual(instrumented, gameScript, 'Expected IIFE ending in gameScript');
@@ -285,6 +291,63 @@ function createSandbox() {
 }
 
 const T = createSandbox();
+
+for (const [kind, cards] of [['acg', acg], ['meme', memes]]) {
+  check(`Full startup preserves the first ${kind} pack's pre-drawn card and wish`, () => {
+    const card = cards.find(card => card.score >= 120 && card.wishes.length > 1);
+    const person = T.snapshot(T.identityOf(card.id), 72);
+    const pack = `${kind}:1`;
+    assert.ok(T.PACK_KINDS[kind].curated && !T.PACK_KINDS[kind].famous && person.tier > 0);
+    const saved = { cards: [T.personKey(person)], queue: [], pack, wishId: person.wishId, rest: [] };
+    const key = 'human-archive-pixel-2';
+    const booted = createSandbox([[key, JSON.stringify({
+      keys: [], draws: 0, packs: { [pack]: 1 }, currentPack: pack, pending: saved, sound: false,
+    })]]);
+    assert.equal(booted.personKey(booted.activePending()), saved.cards[0]);
+    assert.equal(booted.activePending().wishId, saved.wishId);
+    assert.ok(person.wish);
+    assert.equal(booted.activePending().wish, person.wish);
+    assert.equal(booted.currentSave().currentPack, pack);
+    assert.deepEqual(JSON.parse(JSON.stringify(booted.currentSave().pending)), saved);
+    const persisted = JSON.parse(booted.storage.getItem(key));
+    assert.equal(persisted.sound, true, 'Startup wrote the save back to storage');
+    assert.equal(persisted.currentPack, pack);
+    assert.deepEqual(persisted.pending, saved);
+  });
+}
+
+check('Historical scores, rarities and population rankings match the pre-ACG baseline', () => {
+  // Captured by running the game script from git show 7f5d097:100bcards.html in the VM.
+  const baseline = JSON.parse(fs.readFileSync(new URL('./historical-baseline.json', import.meta.url), 'utf8'));
+  assert.equal(baseline.revision, '7f5d097');
+  assert.equal(T.HISTORICAL_FAME_ORDER.length, 2031);
+  assert.deepEqual([...T.HISTORICAL_FAME_ORDER], baseline.fameOrder);
+  assert.equal(T.ORDINARY_POPULATION, baseline.ordinaryPopulation);
+  const ids = new Set([...T.HISTORICAL_ROWS.map(([id]) => id).filter(id => !T.ACG_IDS.has(id)),
+    ...T.HISTORICAL_FAME_ORDER]);
+  assert.equal(ids.size, 2032);
+  assert.deepEqual(ids, new Set(baseline.cards.map(([id]) => id)));
+  for (const [id, score, tier, fameRank] of baseline.cards) {
+    const actual = T.snapshot(T.identityOf(id), baseline.age);
+    assert.deepEqual([actual.score, actual.tier, actual.attributes[3].rank],
+      [score, tier, fameRank], `Historical card ${id}:${baseline.age}`);
+  }
+  for (const [score, placement] of baseline.scorePlacements) {
+    assert.deepEqual({ ...T.scorePlacement(score) }, placement);
+  }
+  for (const [months, placement] of baseline.lifespanPlacements) {
+    assert.deepEqual({ ...T.lifespanPlacement(months) }, placement);
+  }
+});
+
+check('All ACG card scores, rarities and fame ranks match the catalog', () => {
+  for (const card of acg) {
+    const person = T.snapshot(T.identityOf(card.id), 72);
+    const tier = [0, 100, 120, 140, 160].findLastIndex(min => card.score >= min);
+    assert.deepEqual([person.score, person.tier, person.attributes[3].rank],
+      [card.score, tier, card.fameRank], card.name);
+  }
+});
 
 check('Language selection preserves bilingual output and normalizes legacy preferences', () => {
   assert.deepEqual(Object.keys(T.I18N).sort(), ['en', 'zh-Hant']);

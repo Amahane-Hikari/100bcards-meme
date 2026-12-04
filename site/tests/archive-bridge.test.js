@@ -61,8 +61,8 @@ function openArchive(seed=new Map(),archiveLanguage='en'){
     removeItem(key){writes++;seed.delete(key);},
   };
   const windowEvents=new EventTarget(),document=Object.assign(new EventTarget(),{hidden:false});
-  const elements=new Map(['hb-archive-stale','hb-stale-title','hb-stale-detail','hb-stale-reload']
-    .map(id=>[id,new EventTarget()]));
+  const elements=new Map(['hb-archive-stale','hb-stale-title','hb-stale-detail','hb-stale-reload','hb-stale-export','hb-stale-discard']
+    .map(id=>[id,Object.assign(new EventTarget(),{focus(){}})]));
   document.getElementById=id=>elements.get(id);
   document.createElement=()=>({click(){}});
   const dialog=elements.get('hb-archive-stale');
@@ -179,6 +179,15 @@ test('validates full backups before writes and restores three storage values bef
   assert.equal(seed.get('archive-lang'),'en');
   assert.deepEqual(plain(openArchive(seed).archive.save().keys),[key]);
   assert.equal(openArchive(seed).archive.upsertCustom(draft).id,ID+5);
+});
+
+test('refuses to replace an archive when the active draft cannot be stashed for reload',()=>{
+  const {archive,seed,reloaded,writes}=openArchive();
+  archive.HB.onBeforeReload(()=>false);
+  assert.throws(()=>archive.replaceSave({keys:[]},{language:'zh'}),/Could not save the workshop draft/);
+  assert.equal(writes(),0);
+  assert.equal(seed.size,0);
+  assert.equal(reloaded(),false);
 });
 
 test('restores legacy backup locales with English and simplified Chinese fallbacks',()=>{
