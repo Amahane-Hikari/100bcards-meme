@@ -264,13 +264,13 @@ out = replaceOnce(
   'NATION_ICONS.acg starlight emblem'
 );
 
-// 1m. Add PACK_KINDS.meme & PACK_KINDS.acg
+// 1m. Add PACK_KINDS.meme & PACK_KINDS.acg (with 3x purple-shelf pool weight across 10 purple packs)
 out = replaceOnce(
   out,
   `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};`,
   `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};\n` +
-    `PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',curated:true,filter:{ids:MEME_IDS}};\n` +
-    `PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',curated:true,filter:{ids:ACG_IDS}};`,
+    `PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:3,curated:true,filter:{ids:MEME_IDS}};\n` +
+    `PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:3,curated:true,filter:{ids:ACG_IDS}};`,
   'PACK_KINDS.meme & PACK_KINDS.acg'
 );
 
@@ -368,6 +368,35 @@ out = replaceOnce(
   `/* ---------- market: the shelf resets on each quarter hour ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=15*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'15m#'+shelfSlot(now);`,
   `/* ---------- market: the shelf resets every ${SHELF_MINUTES} minutes ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=${SHELF_MINUTES}*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'${SHELF_MINUTES}m#'+shelfSlot(now);`,
   'Market shelf interval and compatible slot key'
+);
+
+// 1q-2. Slightly boost purple tier and give meme/acg packs 3x weight within the 10-pack purple shelf pool
+//       (each goes from 1.2% -> 4.3% per slot, ~7% -> ~23.3% per 6-slot shelf; other 8 purple packs ~1.43% unchanged).
+out = replaceOnce(
+  out,
+  `const SHELF_WEIGHTS=[[30,'normal'],[12,'blue'],[6,'purple'],[2,'gold']];`,
+  `const SHELF_WEIGHTS=[[27,'normal'],[11,'blue'],[10,'purple'],[2,'gold']];`,
+  'Market shelf tier weights'
+);
+out = replaceOnce(
+  out,
+  `    // Reuse a kind once this tier has run out of distinct packs.\n    const kind=pick(unused.length?unused:pool,Math.random);`,
+  `    // Reuse a kind once this tier has run out of distinct packs.\n    const choices=unused.length?unused:pool;\n    const kind=weighted(choices.map(k=>[PACK_KINDS[k].shelfWeight??1,k]),Math.random);`,
+  'Market weighted shelf kind pick'
+);
+
+// 1q-3. Let level-up chests drop meme & ACG packs noticeably (purple 5% -> 16%, weighted 3x -> ~3.4% each, ~6.9% combined)
+out = replaceOnce(
+  out,
+  `const CHEST_ODDS=[['base',60],['normal',20],['blue',10],['purple',5],['gold',5]];`,
+  `const CHEST_ODDS=[['base',50],['normal',18],['blue',11],['purple',16],['gold',5]];`,
+  'Level-up chest odds'
+);
+out = replaceOnce(
+  out,
+  `  const pool=shelfKinds(cat),kind=pool[Math.floor(Math.random()*pool.length)];`,
+  `  const pool=shelfKinds(cat),kind=weighted(pool.map(k=>[PACK_KINDS[k].shelfWeight??1,k]),Math.random);`,
+  'Level-up chest weighted kind pick'
 );
 
 out = replaceOnce(
