@@ -16,9 +16,12 @@
   const boards = {
     score: ['收藏分', 'Collection score'], cards: ['收藏数', 'Cards'],
     level: ['等级', 'Level'], meme: ['迷因图鉴', 'Meme collection'],
+    acg: ['二次元图鉴', 'ACG collection'],
   };
   const errors = {
     INVALID_CREDENTIALS: ['用户名或密码错误。', 'Incorrect username or password.'],
+    INVALID_CURRENT_PASSWORD: ['当前密码错误。', 'Current password is incorrect.'],
+    SAME_PASSWORD: ['新密码不能与当前密码相同。', 'New password must be different from the current password.'],
     INVALID_USERNAME: ['用户名须为 2–20 个汉字、英文字母、数字或下划线。', 'Use 2–20 Chinese characters, English letters, digits, or underscores.'],
     USERNAME_TAKEN: ['该用户名已被使用。', 'That username is already taken.'],
     RATE_LIMITED: ['操作太频繁，请稍后再试。', 'Too many requests. Try again later.'],
@@ -588,7 +591,9 @@
       tr('参加排行榜', 'Join the leaderboard') + '</label>' +
       '<div class="hb-actions">' + button('sync', tr('立即同步', 'Sync now'), 'hb-primary') +
       button('restore', tr('从云端恢复', 'Restore from cloud')) +
-      button('board', boardTitle()) + button('logout', tr('退出登录', 'Sign out')) +
+      button('board', boardTitle()) + button('password', tr('修改密码', 'Change password')) +
+      button('logout-others', tr('下线其他设备', 'Sign out other devices')) +
+      button('logout', tr('退出登录', 'Sign out')) +
       button('delete', tr('注销账号', 'Delete account'), 'hb-danger') + button('close', tr('关闭', 'Close')) + '</div>');
     root.dataset.view = 'account';
     fillAccount(root, current);
@@ -626,6 +631,21 @@
       }
     });
     click(root, 'board', () => openBoard('score', openAccount));
+    click(root, 'password', () => openPassword(current));
+    click(root, 'logout-others', async event => {
+      const control = event.currentTarget;
+      control.disabled = true;
+      try {
+        const result = await api('auth/logout-others', { method: 'POST', current });
+        tell(root, result.revoked
+          ? tr(`已下线 ${result.revoked} 台其他设备。`, `Signed out ${result.revoked} other ${result.revoked === 1 ? 'device' : 'devices'}.`)
+          : tr('当前没有其他已登录设备。', 'No other signed-in devices were found.'));
+      } catch (error) {
+        tell(root, error.message, true);
+      } finally {
+        control.disabled = false;
+      }
+    });
     click(root, 'close', HB.closeDialog);
     click(root, 'delete', () => openDelete(current));
     click(root, 'logout', async event => {
@@ -659,17 +679,48 @@
     });
   }
 
+  function openPassword(current) {
+    const root = panel(tr('修改密码', 'Change password'), 'account',
+      '<p>' + tr('修改密码后，其他已登录设备会自动下线，当前设备保持登录。',
+        'Changing your password signs out other devices while keeping this device signed in.') + '</p>' +
+      '<form class="hb-stack">' +
+      '<label class="hb-field">' + tr('当前密码', 'Current password') +
+      '<input type="password" name="currentPassword" required maxlength="256" autocomplete="current-password"></label>' +
+      '<label class="hb-field">' + tr('新密码（8–128 位）', 'New password (8–128 chars)') +
+      '<input type="password" name="newPassword" required minlength="8" maxlength="256" autocomplete="new-password"></label>' +
+      '<label class="hb-field">' + tr('确认新密码', 'Confirm new password') +
+      '<input type="password" name="confirmPassword" required minlength="8" maxlength="256" autocomplete="new-password"></label>' +
+      '<button type="submit" class="hb-button hb-primary">' + tr('保存新密码', 'Save new password') + '</button></form>' +
+      '<div class="hb-actions">' + button('back', tr('返回', 'Back')) + '</div>', openAccount);
+    click(root, 'back', openAccount);
+    formAction(root, async fields => {
+      const currentPassword = fields.get('currentPassword');
+      const newPassword = fields.get('newPassword');
+      if (newPassword !== fields.get('confirmPassword')) {
+        throw new Error(tr('两次输入的新密码不一致。', 'The new passwords do not match.'));
+      }
+      const result = await api('auth/password', {
+        method: 'POST', current, body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      current.notice = result.revoked
+        ? tr(`密码已更新，已下线 ${result.revoked} 台其他设备。`, `Password updated. Signed out ${result.revoked} other ${result.revoked === 1 ? 'device' : 'devices'}.`)
+        : tr('密码已更新。', 'Password updated.');
+      openAccount();
+    });
+  }
+
   function describe(root, selector, data, time) {
     if (!data) {
       root.querySelector(selector).textContent = tr('暂无云存档', 'No cloud save');
       return;
     }
     const summary = HB.summarizeSave(data.save);
-    const { cards, level, meme } = summary;
+    const { cards, level, meme, acg = 0 } = summary;
+    const acgPart = acg > 0 ? tr(` · ${acg} 种二次元`, ` · ${acg} ACG`) : '';
     root.querySelector(selector).textContent = tr(
       `${cards} 张卡 · 等级 ${level} · ${meme} 种迷因`,
       `${cards} ${cards === 1 ? 'card' : 'cards'} · Level ${level} · ${meme} ${meme === 1 ? 'meme' : 'memes'}`,
-    ) + ' · ' + formatTime(time);
+    ) + acgPart + ' · ' + formatTime(time);
   }
 
   function applyCloudSave(current, cloud, hash, observedRev, automatic = false) {

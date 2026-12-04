@@ -288,7 +288,8 @@ function createSandbox(entries = []) {
     activePending:()=>pending, pendingName:()=>pastName, createPending, parkPending, collectPendingPack, loadCollectedPerson,
     finishReveal:()=>{pending=null;},
     enterPastName:name=>{pastName=name;},
-    dramaScore,requiredDrama,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement
+    dramaScore,requiredDrama,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement,
+    PX_VISUALS,CURATED_CATALOG,TROPHY_TRACKS,trophyStats
   };`;
   const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
   assert.notEqual(instrumented, gameScript, 'Expected IIFE ending in gameScript');
@@ -945,9 +946,32 @@ check('Workshop cards survive loading and stay out of packs, gifts and leaderboa
   save.gifted.push(gifted);
   const tiers = eligible.map(T.keyTier), weights = [1, 3, 10, 40, 200];
   assert.deepEqual({ ...HB.stats() }, {
-    cards: 2, score: tiers.reduce((sum, tier) => sum + weights[tier], 0), level: 1, meme: 1,
+    cards: 2, score: tiers.reduce((sum, tier) => sum + weights[tier], 0), level: 1, meme: 1, acg: 0,
     ur: tiers.filter(tier => tier === 4).length, ssr: tiers.filter(tier => tier === 3).length,
   });
+});
+
+check('All 158 Meme & ACG cards apply bespoke pixel visuals and curated bond trophies', () => {
+  assert.equal(Object.keys(T.PX_VISUALS).length, memes.length + acg.length);
+  assert.equal(T.CURATED_CATALOG.length, memes.length + acg.length);
+  const byName = name => [...memes, ...acg].find(c => c.name === name);
+  const luffy = T.pxFigure(T.snapshot(T.identityOf(byName('蒙奇·D·路飞').id), 228));
+  assert.equal(luffy.hat, 'straw');
+  assert.equal(luffy.pal.c, '#d83034');
+  const frieren = T.pxFigure(T.snapshot(T.identityOf(byName('芙莉莲').id), 240));
+  assert.equal(frieren.hair, '#eef0f8');
+  assert.equal(frieren.item, 'staff');
+  assert.equal(frieren.pal.e, '#48b878');
+  const murasame = T.pxFigure(T.snapshot(T.identityOf(byName('丛雨').id), 240));
+  assert.equal(murasame.hair, '#48b868');
+  assert.equal(murasame.item, 'sword');
+  const furina = T.pxFigure(T.snapshot(T.identityOf(byName('芙宁娜').id), 240));
+  assert.equal(furina.hat, 'tophat');
+  const trackIds = new Set(T.TROPHY_TRACKS.map(t => t.id));
+  for (const id of ['meme_col', 'acg_col', 'acg_anime', 'acg_novel', 'acg_gacha', 'acg_gal',
+    'bond_yuzu', 'bond_hoyo', 'bond_ba', 'bond_tm', 'bond_key']) {
+    assert.ok(trackIds.has(id), `Missing trophy track ${id}`);
+  }
 });
 
 console.log(`\nAll ${passed} checks passed!`);

@@ -81,7 +81,17 @@
     ],
     "basis": "出自《龙珠》，以纯粹的武道之心与不断突破极限闻名，数值按热血少年漫巅峰战力印象设定。",
     "enBasis": "From Dragon Ball; iconic martial artist famed for pure fighting spirit and breaking limits.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%AD%AB%E6%82%9F%E7%A9%BA_(%E4%B8%83%E9%BE%8D%E7%8F%A0)"
+    "source": "https://zh.wikipedia.org/wiki/%E5%AD%AB%E6%82%9F%E7%A9%BA_(%E4%B8%83%E9%BE%8D%E7%8F%A0)",
+    "visual": {
+      "hair": "#1e1c24",
+      "eye": "#1e1c24",
+      "head": "short",
+      "body": "sash",
+      "cloth": "#f07820",
+      "trim": "#2848a8",
+      "legs": "#f07820",
+      "item": "staff"
+    }
   },
   {
     "rawId": 97800000002,
@@ -165,7 +175,17 @@
     ],
     "basis": "出自《海贼王》，以自由意志与凝聚伙伴的感染力著称，数值取海贼王冒险故事中的表现。",
     "enBasis": "From One Piece; fearless captain renowned for boundless freedom and inspiring loyalty.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%85%B6%C2%B7D%C2%B7%E9%AD%AF%E5%A4%AB"
+    "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%85%B6%C2%B7D%C2%B7%E9%AD%AF%E5%A4%AB",
+    "visual": {
+      "hair": "#201e26",
+      "eye": "#201e26",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#d83034",
+      "trim": "#f0c848",
+      "legs": "#3658a0",
+      "hat": "straw"
+    }
   },
   {
     "rawId": 97800000003,
@@ -249,7 +269,16 @@
     ],
     "basis": "出自《火影忍者》，从吊车尾一路成长为火影，以毅力、羁绊与“嘴遁”感染力著称。",
     "enBasis": "From Naruto; grew from village outcast to Seventh Hokage through unyielding willpower and empathy.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA"
+    "source": "https://zh.wikipedia.org/wiki/%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA",
+    "visual": {
+      "hair": "#f5c840",
+      "eye": "#3888e8",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#f07824",
+      "trim": "#24262e",
+      "legs": "#f07824"
+    }
   },
   {
     "rawId": 97800000004,
@@ -328,7 +357,17 @@
     ],
     "basis": "出自《银魂》，平时懒散吐槽、关键时刻挺身而出的“白夜叉”，兼具剑术与吐槽功底。",
     "enBasis": "From Gintama; laid-back odd-jobs founder hiding a legendary swordsman's resolve.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%9D%82%E7%94%B0%E9%8A%80%E6%99%82"
+    "source": "https://zh.wikipedia.org/wiki/%E5%9D%82%E7%94%B0%E9%8A%80%E6%99%82",
+    "visual": {
+      "hair": "#dce4f2",
+      "eye": "#a83844",
+      "head": "short",
+      "body": "sash",
+      "cloth": "#f2f4f8",
+      "trim": "#3878c8",
+      "legs": "#24242c",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000005,
@@ -407,7 +446,16 @@
     ],
     "basis": "出自《Code Geass 反叛的鲁路修》，以顶级智谋、国际象棋布局与戏剧化指挥著称。",
     "enBasis": "From Code Geass; master tactician and charismatic rebel leader driven by devotion to his sister.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%AD%AF%E8%B7%AF%E4%BF%AE%C2%B7%E8%98%AD%E4%BD%A9%E8%B7%AF%E5%9F%BA"
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%AF%E8%B7%AF%E4%BF%AE%C2%B7%E8%98%AD%E4%BD%A9%E8%B7%AF%E5%9F%BA",
+    "visual": {
+      "hair": "#201e28",
+      "eye": "#8848c8",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#1e1e28",
+      "trim": "#e8c048",
+      "legs": "#1a1a22"
+    }
   },
   {
     "rawId": 97800000006,
@@ -486,7 +534,17 @@
     ],
     "basis": "出自《名侦探柯南》，推理能力与观察力拉满，常年与各种离奇案件相伴。",
     "enBasis": "From Detective Conan; prodigy detective known for razor-sharp deduction and endless cases.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%B7%A5%E8%97%A4%E6%96%B0%E4%B8%80"
+    "source": "https://zh.wikipedia.org/wiki/%E5%B7%A5%E8%97%A4%E6%96%B0%E4%B8%80",
+    "visual": {
+      "hair": "#222430",
+      "eye": "#3868b8",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#2c4c88",
+      "trim": "#d83840",
+      "legs": "#3a4254",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000007,
@@ -565,7 +623,17 @@
     ],
     "basis": "出自《葬送的芙莉莲》，漫长旅途中重新理解时间、回忆与羁绊的精灵魔法使。",
     "enBasis": "From Frieren: Beyond Journey's End; ageless elven mage learning to cherish fleeting human memories.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E7%9A%84%E8%8A%99%E8%8E%89%E8%93%AE"
+    "source": "https://zh.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E7%9A%84%E8%8A%99%E8%8E%89%E8%93%AE",
+    "visual": {
+      "hair": "#eef0f8",
+      "eye": "#48b878",
+      "head": "tails",
+      "body": "dress",
+      "cloth": "#f4f4f8",
+      "trim": "#d8b448",
+      "legs": "#2c2e38",
+      "item": "staff"
+    }
   },
   {
     "rawId": 97800000008,
@@ -644,7 +712,16 @@
     ],
     "basis": "出自《咒术回战》，兼具压倒性战力、六眼洞察力与放荡不羁气场的现代最强咒术师。",
     "enBasis": "From Jujutsu Kaisen; peerless modern sorcerer combining Six Eyes mastery with playful swagger.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%BA%94%E6%A2%9D%E6%82%9F"
+    "source": "https://zh.wikipedia.org/wiki/%E4%BA%94%E6%A2%9D%E6%82%9F",
+    "visual": {
+      "hair": "#f0f4fa",
+      "eye": "#48c8ff",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#202230",
+      "trim": "#2c3044",
+      "legs": "#1c1e28"
+    }
   },
   {
     "rawId": 97800000009,
@@ -723,7 +800,17 @@
     ],
     "basis": "出自《进击的巨人》，以“人类最强士兵”的立体机动战力、冷静决断与洁癖闻名。",
     "enBasis": "From Attack on Titan; humanity's strongest soldier famed for blade mastery, grit, and cleanliness.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%80%B2%E6%93%8A%E7%9A%84%E5%B7%A8%E4%BA%BA%E8%A7%92%E8%89%B2%E5%88%97%E8%A1%A8"
+    "source": "https://zh.wikipedia.org/wiki/%E9%80%B2%E6%93%8A%E7%9A%84%E5%B7%A8%E4%BA%BA%E8%A7%92%E8%89%B2%E5%88%97%E8%A1%A8",
+    "visual": {
+      "hair": "#202228",
+      "eye": "#4c5c6c",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#3c6c4a",
+      "trim": "#f4f2ec",
+      "legs": "#e8e4dc",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000010,
@@ -797,7 +884,16 @@
     ],
     "basis": "出自《新世纪福音战士》，三无少女形象的开山代表，冷静克制却暗藏细腻情感。",
     "enBasis": "From Neon Genesis Evangelion; stoic Eva pilot and archetype of quiet introspection.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%B6%BE%E6%B3%A2%E9%9B%B6"
+    "source": "https://zh.wikipedia.org/wiki/%E7%B6%BE%E6%B3%A2%E9%9B%B6",
+    "visual": {
+      "hair": "#88c4f4",
+      "eye": "#d83844",
+      "head": "bob",
+      "body": "suit",
+      "cloth": "#f4f6fa",
+      "trim": "#3458a8",
+      "legs": "#e8ecf4"
+    }
   },
   {
     "rawId": 97800000011,
@@ -871,7 +967,16 @@
     ],
     "basis": "出自《新世纪福音战士》，傲娇系代表角色，14 岁即大学毕业、自信好胜的王牌驾驶员。",
     "enBasis": "From Neon Genesis Evangelion; fiery prodigy pilot and iconic tsundere archetype.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%83%A3%E6%B5%81%C2%B7%E6%98%8E%E6%97%A5%E9%A6%99%C2%B7%E8%98%AD%E6%A0%BC%E9%9B%B7"
+    "source": "https://zh.wikipedia.org/wiki/%E6%83%A3%E6%B5%81%C2%B7%E6%98%8E%E6%97%A5%E9%A6%99%C2%B7%E8%98%AD%E6%A0%BC%E9%9B%B7",
+    "visual": {
+      "hair": "#d86430",
+      "eye": "#3880d8",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#d83434",
+      "trim": "#f09030",
+      "legs": "#c82c2c"
+    }
   },
   {
     "rawId": 97800000012,
@@ -945,7 +1050,17 @@
     ],
     "basis": "出自《鬼灭之刃》，拥有超常嗅觉与钢铁意志的温柔长兄，始终坚守善意与守护之心。",
     "enBasis": "From Demon Slayer; kindhearted swordsman gifted with acute smell and unbreakable devotion.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%81%B6%E9%96%80%E7%82%AD%E6%B2%BB%E9%83%8E"
+    "source": "https://zh.wikipedia.org/wiki/%E7%81%B6%E9%96%80%E7%82%AD%E6%B2%BB%E9%83%8E",
+    "visual": {
+      "hair": "#4a2028",
+      "eye": "#8a2834",
+      "head": "short",
+      "body": "sash",
+      "cloth": "#2c9868",
+      "trim": "#1e2024",
+      "legs": "#242228",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000013,
@@ -1024,7 +1139,16 @@
     ],
     "basis": "出自《凉宫春日的忧郁》，行动力爆表、不甘平庸的 SOS 团团长，曾掀起现象级二次元热潮。",
     "enBasis": "From The Melancholy of Haruhi Suzumiya; irrepressible brigade chief seeking the extraordinary.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%B6%BC%E5%AE%AE%E6%98%A5%E6%97%A5"
+    "source": "https://zh.wikipedia.org/wiki/%E6%B6%BC%E5%AE%AE%E6%98%A5%E6%97%A5",
+    "visual": {
+      "hair": "#5a3a28",
+      "eye": "#7a5230",
+      "head": "bob",
+      "body": "shirt",
+      "cloth": "#f4f4f8",
+      "trim": "#e8c438",
+      "legs": "#2c4884"
+    }
   },
   {
     "rawId": 97800000014,
@@ -1103,7 +1227,16 @@
     ],
     "basis": "出自《魔法禁书目录 / 某科学的超电磁炮》，学园都市七位超能力者之一，以硬币电磁炮与正义感闻名。",
     "enBasis": "From A Certain Scientific Railgun; Level 5 electro-master famed for her coin railgun and fierce justice.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%BE%A1%E5%9D%82%E7%BE%8E%E7%90%B4"
+    "source": "https://zh.wikipedia.org/wiki/%E5%BE%A1%E5%9D%82%E7%BE%8E%E7%90%B4",
+    "visual": {
+      "hair": "#7a482c",
+      "eye": "#8a5230",
+      "head": "bob",
+      "body": "shirt",
+      "cloth": "#e8d8b8",
+      "trim": "#2c4a80",
+      "legs": "#545864"
+    }
   },
   {
     "rawId": 97800000015,
@@ -1182,7 +1315,17 @@
     ],
     "basis": "出自《孤独摇滚！》，重度社恐却坐拥高超吉他技术的“波奇酱”，是当代动画高人气共鸣角色。",
     "enBasis": "From Bocchi the Rock!; painfully shy 'Guitar Hero' whose shredding lights up Shimokitazawa.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%AD%A4%E7%8D%A8%E6%90%96%E6%BB%BE%EF%BC%81"
+    "source": "https://zh.wikipedia.org/wiki/%E5%AD%A4%E7%8D%A8%E6%90%96%E6%BB%BE%EF%BC%81",
+    "visual": {
+      "hair": "#f49cb8",
+      "eye": "#48a8d8",
+      "head": "long",
+      "body": "shirt",
+      "cloth": "#f088a8",
+      "trim": "#f8f4f8",
+      "legs": "#3a4254",
+      "item": "note"
+    }
   },
   {
     "rawId": 97800000016,
@@ -1256,7 +1399,16 @@
     ],
     "basis": "出自《间谍过家家》，拥有读心术与丰富颜艺的萌系小学生，最爱花生与世界和平。",
     "enBasis": "From Spy × Family; telepathic little girl famous for expressive faces, peanuts, and saving world peace.",
-    "source": "https://zh.wikipedia.org/wiki/SPY%C3%97FAMILY%E9%96%93%E8%AB%9C%E5%AE%B6%E5%AE%B6%E9%85%92"
+    "source": "https://zh.wikipedia.org/wiki/SPY%C3%97FAMILY%E9%96%93%E8%AB%9C%E5%AE%B6%E5%AE%B6%E9%85%92",
+    "visual": {
+      "hair": "#f2a4bc",
+      "eye": "#48a868",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#262630",
+      "trim": "#e8c048",
+      "legs": "#f4f2f8"
+    }
   },
   {
     "rawId": 97800000017,
@@ -1340,7 +1492,18 @@
     ],
     "basis": "出自《诡秘之主》，从历史系毕业生一路成为“愚者”，以严谨推理、扮演法与克制温柔著称。",
     "enBasis": "From Lord of the Mysteries; history graduate turned 'The Fool', famed for deduction and quiet humanity.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%A9%AD%E7%A7%98%E4%B9%8B%E4%B8%BB"
+    "source": "https://zh.wikipedia.org/wiki/%E8%A9%AD%E7%A7%98%E4%B9%8B%E4%B8%BB",
+    "visual": {
+      "hair": "#222028",
+      "eye": "#4a382c",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#22222c",
+      "trim": "#d8c088",
+      "legs": "#1c1c24",
+      "hat": "tophat",
+      "item": "cane"
+    }
   },
   {
     "rawId": 97800000018,
@@ -1424,7 +1587,17 @@
     ],
     "basis": "出自《全职高手》，四冠荣耀教科书，精通全职业打法与战术指挥的电竞传奇人物。",
     "enBasis": "From The King's Avatar; four-time champion and 'Glory Textbook' revered for unmatched esports mastery.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%85%A8%E8%81%B7%E9%AB%98%E6%89%8B"
+    "source": "https://zh.wikipedia.org/wiki/%E5%85%A8%E8%81%B7%E9%AB%98%E6%89%8B",
+    "visual": {
+      "hair": "#242228",
+      "eye": "#2e2a30",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#c8343c",
+      "trim": "#f4f4f8",
+      "legs": "#2a2e38",
+      "item": "spear"
+    }
   },
   {
     "rawId": 97800000019,
@@ -1503,7 +1676,17 @@
     ],
     "basis": "出自《刀剑神域》，轻小说黄金时代最具代表性的主角之一，以二刀流与极速反应闻名。",
     "enBasis": "From Sword Art Online; iconic Black Swordsman known for lightning reflexes and dual-wielding.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%A1%90%E4%BA%BA"
+    "source": "https://zh.wikipedia.org/wiki/%E6%A1%90%E4%BA%BA",
+    "visual": {
+      "hair": "#202028",
+      "eye": "#343844",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#22242e",
+      "trim": "#8c94a4",
+      "legs": "#1c1e26",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000020,
@@ -1582,7 +1765,17 @@
     ],
     "basis": "出自《凡人修仙传》，凡人流开山主角，“韩跑跑”式的极度谨慎、稳健与草药炼丹功底深入人心。",
     "enBasis": "From A Record of a Mortal's Journey to Immortality; pragmatic cultivator famous for caution and grit.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A0"
+    "source": "https://zh.wikipedia.org/wiki/%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A0",
+    "visual": {
+      "hair": "#242228",
+      "eye": "#2c2a30",
+      "head": "topknot",
+      "body": "robe",
+      "cloth": "#386858",
+      "trim": "#d8d0b8",
+      "legs": "#2a4a40",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000021,
@@ -1661,7 +1854,17 @@
     ],
     "basis": "出自《斗破苍穹》，以“莫欺少年穷”的逆袭弧光与炼药师天赋成为网文退婚流里程碑。",
     "enBasis": "From Battle Through the Heavens; alchemist prodigy behind the classic underdog-comeback epic.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9"
+    "source": "https://zh.wikipedia.org/wiki/%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9",
+    "visual": {
+      "hair": "#222028",
+      "eye": "#c85028",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#26242c",
+      "trim": "#e86828",
+      "legs": "#201e26",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000022,
@@ -1740,7 +1943,17 @@
     ],
     "basis": "出自《刀剑神域》，兼具血盟骑士团副团长锋芒与温柔厨艺的“闪光”亚丝娜。",
     "enBasis": "From Sword Art Online; 'The Flash' vice-commander balancing blazing swordsmanship and warmth.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%BA%9E%E7%B5%B2%E5%A8%9C_(%E5%88%80%E5%8A%8D%E7%A5%9E%E5%9F%9F)"
+    "source": "https://zh.wikipedia.org/wiki/%E4%BA%9E%E7%B5%B2%E5%A8%9C_(%E5%88%80%E5%8A%8D%E7%A5%9E%E5%9F%9F)",
+    "visual": {
+      "hair": "#d88848",
+      "eye": "#9a5a30",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f4f8",
+      "trim": "#d83840",
+      "legs": "#f4f4f8",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000023,
@@ -1819,7 +2032,17 @@
     ],
     "basis": "出自《Re:从零开始的异世界生活》，以“从零开始”告白封神的温柔坚毅女仆，高人气轻小说角色。",
     "enBasis": "From Re:ZERO; steadfast maid beloved for her unwavering devotion and 'From Zero' speech.",
-    "source": "https://zh.wikipedia.org/wiki/Re:%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E7%9A%84%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB"
+    "source": "https://zh.wikipedia.org/wiki/Re:%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E7%9A%84%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB",
+    "visual": {
+      "hair": "#68b4f4",
+      "eye": "#4898e8",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#242632",
+      "trim": "#f6f6fa",
+      "legs": "#f4f4f8",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000024,
@@ -1898,7 +2121,17 @@
     ],
     "basis": "出自《狼与香辛料》，精通商战话术与人心洞察的“贤狼”，酷爱苹果与美酒。",
     "enBasis": "From Spice and Wolf; razor-witted 'Wise Wolf' gifted in trade psychology and fond of apples.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%8B%BC%E8%88%87%E8%BE%9B%E9%A6%99%E6%96%99"
+    "source": "https://zh.wikipedia.org/wiki/%E7%8B%BC%E8%88%87%E8%BE%9B%E9%A6%99%E6%96%99",
+    "visual": {
+      "hair": "#c4743c",
+      "eye": "#d84838",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e8d8b8",
+      "trim": "#8a3830",
+      "legs": "#6a4430",
+      "item": "scroll"
+    }
   },
   {
     "rawId": 97800000025,
@@ -1977,7 +2210,17 @@
     ],
     "basis": "出自《三体》，从玩世不恭的学者蜕变为守护地球半世纪的执剑人，黑暗森林法则的发现者。",
     "enBasis": "From The Three-Body Problem; sociologist turned Swordholder who deduced the Dark Forest deterrence.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E4%BD%93II%EF%BC%9A%E9%BB%91%E6%9A%97%E6%A3%AE%E6%9E%97"
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E4%BD%93II%EF%BC%9A%E9%BB%91%E6%9A%97%E6%A3%AE%E6%9E%97",
+    "visual": {
+      "hair": "#28262c",
+      "eye": "#2e2c32",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#343c4c",
+      "trim": "#c8d0dc",
+      "legs": "#282e3c",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000026,
@@ -2051,7 +2294,16 @@
     ],
     "basis": "出自《龙族》，嘴贫吐槽却内心敏感温柔的 S 级“衰仔”，承载了一代读者的青春记忆。",
     "enBasis": "From Dragon Raja; self-deprecating S-rank freshman masking deep loneliness and fierce loyalty.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%BE%8D%E6%97%8F_(%E5%B0%8F%E8%AA%AA)"
+    "source": "https://zh.wikipedia.org/wiki/%E9%BE%8D%E6%97%8F_(%E5%B0%8F%E8%AA%AA)",
+    "visual": {
+      "hair": "#2a262c",
+      "eye": "#342e32",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#2c3c5c",
+      "trim": "#c8a850",
+      "legs": "#263044"
+    }
   },
   {
     "rawId": 97800000027,
@@ -2130,7 +2382,18 @@
     ],
     "basis": "出自《完美世界》，从爱喝兽奶的“小不点”一路独断万古成为荒天帝的玄幻代表主角。",
     "enBasis": "From Perfect World; fearless prodigy who rose from Stone Village to become Emperor Huang.",
-    "source": "https://baike.baidu.com/item/%E7%9F%B3%E6%98%8A/12026604"
+    "source": "https://baike.baidu.com/item/%E7%9F%B3%E6%98%8A/12026604",
+    "visual": {
+      "hair": "#24222c",
+      "eye": "#e8b030",
+      "head": "short",
+      "body": "armor",
+      "cloth": "#d8a838",
+      "trim": "#f4ece0",
+      "legs": "#3a3444",
+      "accent": "#e8c450",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000028,
@@ -2209,7 +2472,16 @@
     ],
     "basis": "出自《Re:从零开始的异世界生活》，以凡人之躯承受无数次死亡回归、靠勇气与谋划破局。",
     "enBasis": "From Re:ZERO; ordinary boy enduring countless loops of Return by Death to save everyone he loves.",
-    "source": "https://zh.wikipedia.org/wiki/Re:%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E7%9A%84%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB"
+    "source": "https://zh.wikipedia.org/wiki/Re:%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E7%9A%84%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB",
+    "visual": {
+      "hair": "#242228",
+      "eye": "#343038",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#24242c",
+      "trim": "#f07824",
+      "legs": "#22222a"
+    }
   },
   {
     "rawId": 97800000029,
@@ -2283,7 +2555,18 @@
     ],
     "basis": "出自《为美好的世界献上祝福！》，把全部技能点砸给“每日一发爆裂魔法”的红魔族天才少女。",
     "enBasis": "From KonoSuba; Crimson Demon archwizard devoted entirely to one glorious Explosion a day.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%82%BA%E7%BE%8E%E5%A5%BD%E7%9A%84%E4%B8%96%E7%95%8C%E7%8D%BB%E4%B8%8A%E7%A5%9D%E7%A6%8F%EF%BC%81"
+    "source": "https://zh.wikipedia.org/wiki/%E7%82%BA%E7%BE%8E%E5%A5%BD%E7%9A%84%E4%B8%96%E7%95%8C%E7%8D%BB%E4%B8%8A%E7%A5%9D%E7%A6%8F%EF%BC%81",
+    "visual": {
+      "hair": "#4a3028",
+      "eye": "#d83038",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#c83038",
+      "trim": "#f0c040",
+      "legs": "#2a2228",
+      "hat": "fedora",
+      "item": "staff"
+    }
   },
   {
     "rawId": 97800000030,
@@ -2357,7 +2640,16 @@
     ],
     "basis": "出自《青春猪头少年系列》，冷静成熟又温柔护短的国民女演员，青春恋爱轻小说高人气女主。",
     "enBasis": "From Rascal Does Not Dream; poised actress beloved for sharp wit and steadfast warmth.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%9D%92%E6%98%A5%E8%B1%AC%E9%A0%AD%E5%B0%91%E5%B9%B4%E7%B3%BB%E5%88%97"
+    "source": "https://zh.wikipedia.org/wiki/%E9%9D%92%E6%98%A5%E8%B1%AC%E9%A0%AD%E5%B0%91%E5%B9%B4%E7%B3%BB%E5%88%97",
+    "visual": {
+      "hair": "#282430",
+      "eye": "#4868a8",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#34384a",
+      "trim": "#d84858",
+      "legs": "#282834"
+    }
   },
   {
     "rawId": 97800000031,
@@ -2441,7 +2733,18 @@
     ],
     "basis": "出自《原神》，以五百年孤身演出的坚韧与极致戏剧感染力成为人气巅峰的枫丹大明星。",
     "enBasis": "From Genshin Impact; Fontaine's dazzling star who endured five centuries on stage to save her people.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%8A%99%E5%AF%A7%E5%A8%9C"
+    "source": "https://zh.wikipedia.org/wiki/%E8%8A%99%E5%AF%A7%E5%A8%9C",
+    "visual": {
+      "hair": "#e4f0fc",
+      "eye": "#3878e0",
+      "head": "bob",
+      "body": "suit",
+      "cloth": "#244488",
+      "trim": "#f0d468",
+      "legs": "#1e2c52",
+      "hat": "tophat",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000032,
@@ -2525,7 +2828,17 @@
     ],
     "basis": "出自《崩坏3》，从元气“草履虫”一路扛起世界重担成长为终焉之律者的经典二游主角。",
     "enBasis": "From Honkai Impact 3rd; spirited Valkyrie who grew into the Herrscher of Finality fighting for all beauty.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%90%AA%E4%BA%9E%E5%A8%9C%C2%B7%E5%8D%A1%E6%96%AF%E8%98%AD%E5%A8%9C"
+    "source": "https://zh.wikipedia.org/wiki/%E7%90%AA%E4%BA%9E%E5%A8%9C%C2%B7%E5%8D%A1%E6%96%AF%E8%98%AD%E5%A8%9C",
+    "visual": {
+      "hair": "#f2f4fa",
+      "eye": "#4898f0",
+      "head": "tails",
+      "body": "dress",
+      "cloth": "#f4f4fa",
+      "trim": "#e85848",
+      "legs": "#2c3858",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000033,
@@ -2609,7 +2922,16 @@
     ],
     "basis": "出自《明日方舟》，以稚嫩双肩扛起罗德岛希望的公开领袖，温柔坚定且共情力极强。",
     "enBasis": "From Arknights; compassionate young leader of Rhodes Island carrying Terra's fragile hope.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F",
+    "visual": {
+      "hair": "#5a4438",
+      "eye": "#48a898",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#385478",
+      "trim": "#e8e4dc",
+      "legs": "#283244"
+    }
   },
   {
     "rawId": 97800000034,
@@ -2688,7 +3010,18 @@
     ],
     "basis": "出自《原神》，执掌雷霆与“无想的一刀”的稻妻神明，威严凛冽又反差嗜甜且不擅下厨。",
     "enBasis": "From Genshin Impact; Inazuma's Electro Archon famed for the Musou no Hitotachi and love of sweets.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E9%9B%BB%E5%B0%87%E8%BB%8D"
+    "source": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E9%9B%BB%E5%B0%87%E8%BB%8D",
+    "visual": {
+      "hair": "#583898",
+      "eye": "#9868e8",
+      "head": "long",
+      "body": "sash",
+      "cloth": "#5a3898",
+      "trim": "#e8c450",
+      "legs": "#34205c",
+      "hat": "flower",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000035,
@@ -2767,7 +3100,17 @@
     ],
     "basis": "出自《原神》，尘世闲游的岩王帝君，博古通今、重守契约，唯一的弱点是出门常忘带摩拉。",
     "enBasis": "From Genshin Impact; scholarly Geo Archon walking among mortals—wise in all things except carrying Mora.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%8D%BE%E9%9B%A2_(%E5%8E%9F%E7%A5%9E)"
+    "source": "https://zh.wikipedia.org/wiki/%E9%8D%BE%E9%9B%A2_(%E5%8E%9F%E7%A5%9E)",
+    "visual": {
+      "hair": "#3c2a22",
+      "eye": "#e8a830",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#3a2c24",
+      "trim": "#e8b840",
+      "legs": "#261e1a",
+      "item": "spear"
+    }
   },
   {
     "rawId": 97800000036,
@@ -2846,7 +3189,16 @@
     ],
     "basis": "出自《崩坏：星穹铁道》，驾驶装甲“萨姆”却向往平凡生活的少女，匹诺康尼篇超高人气角色。",
     "enBasis": "From Honkai: Star Rail; pilot of the SAM armor who cherishes every fleeting moment of ordinary life.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%B5%81%E8%9E%A2_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)"
+    "source": "https://zh.wikipedia.org/wiki/%E6%B5%81%E8%9E%A2_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)",
+    "visual": {
+      "hair": "#d8dce8",
+      "eye": "#78b8d8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#387878",
+      "trim": "#f4f0e4",
+      "legs": "#2c3444"
+    }
   },
   {
     "rawId": 97800000037,
@@ -2925,7 +3277,17 @@
     ],
     "basis": "出自《崩坏3》，逐火十三英桀第二位“真我”之铭，以浪漫、温柔与无条件热爱人类深入人心。",
     "enBasis": "From Honkai Impact 3rd; radiant Flame-Chaser cherished for boundless warmth and love for humanity.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E3rd"
+    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E3rd",
+    "visual": {
+      "hair": "#f4a4c4",
+      "eye": "#68a8e8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f6eef8",
+      "trim": "#d868a8",
+      "legs": "#e8d8f0",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000038,
@@ -3004,7 +3366,17 @@
     ],
     "basis": "出自《明日方舟》，医学、历史与战略全能的罗德岛医疗总监，以冷静克制和标志性“谜语人”长难句著称。",
     "enBasis": "From Arknights; veteran physician and strategist guiding Rhodes Island through Terra's crises.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F",
+    "visual": {
+      "hair": "#dce4dc",
+      "eye": "#58a878",
+      "head": "long",
+      "body": "robe",
+      "cloth": "#384644",
+      "trim": "#68c888",
+      "legs": "#262e2c",
+      "item": "flask"
+    }
   },
   {
     "rawId": 97800000039,
@@ -3083,7 +3455,16 @@
     ],
     "basis": "出自《碧蓝档案》，图标看板娘，热爱骑行、冷静少言，因经典“抢银行”提案出圈。",
     "enBasis": "From Blue Archive; cycling-loving Abydos poster girl famed for her deadpan 'rob a bank' plans.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88",
+    "visual": {
+      "hair": "#bcc4d0",
+      "eye": "#48b8d8",
+      "head": "bob",
+      "body": "suit",
+      "cloth": "#2c4468",
+      "trim": "#58c8e8",
+      "legs": "#283248"
+    }
   },
   {
     "rawId": 97800000040,
@@ -3157,7 +3538,18 @@
     ],
     "basis": "出自《原神》，古灵精怪又通透豁达的往生堂第七十七代堂主，爱作打油诗与搞怪推销。",
     "enBasis": "From Genshin Impact; playful 77th Director of Wangsheng Funeral Parlor with sharp poetic wit.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%83%A1%E6%A1%83_(%E5%8E%9F%E7%A5%9E)"
+    "source": "https://zh.wikipedia.org/wiki/%E8%83%A1%E6%A1%83_(%E5%8E%9F%E7%A5%9E)",
+    "visual": {
+      "hair": "#4a322a",
+      "eye": "#d84838",
+      "head": "tails",
+      "body": "robe",
+      "cloth": "#2c2226",
+      "trim": "#c83430",
+      "legs": "#241c20",
+      "hat": "fedora",
+      "item": "spear"
+    }
   },
   {
     "rawId": 97800000041,
@@ -3231,7 +3623,17 @@
     ],
     "basis": "出自《崩坏：星穹铁道》，优雅危险的星核猎手，擅长言灵与小提琴，以“听我说”名台词出圈。",
     "enBasis": "From Honkai: Star Rail; enigmatic Stellaron Hunter known for Spirit Whisper and poise.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E8%8A%99%E5%8D%A1_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)"
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E8%8A%99%E5%8D%A1_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)",
+    "visual": {
+      "hair": "#883864",
+      "eye": "#a84878",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#302030",
+      "trim": "#d8b0c0",
+      "legs": "#261c28",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000042,
@@ -3305,7 +3707,16 @@
     ],
     "basis": "出自《崩坏：星穹铁道》，元气活泼的列车看板娘，爱拍照、爱吐槽，是旅途中的开心果。",
     "enBasis": "From Honkai: Star Rail; upbeat Astral Express archer and avid photographer.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%9C%88%E4%B8%83_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)"
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%9C%88%E4%B8%83_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)",
+    "visual": {
+      "hair": "#f4a8c0",
+      "eye": "#58a8f0",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#e8f0fa",
+      "trim": "#e870a0",
+      "legs": "#384868"
+    }
   },
   {
     "rawId": 97800000043,
@@ -3379,7 +3790,17 @@
     ],
     "basis": "出自《明日方舟》，开服“真银斩”传奇与商业奇才，以冷峻手腕与“盟友”台词深入人心。",
     "enBasis": "From Arknights; calculating Karlan Trade CEO renowned for Truesilver Slash and grand strategy.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F",
+    "visual": {
+      "hair": "#d8dce4",
+      "eye": "#586878",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#343844",
+      "trim": "#d8dce4",
+      "legs": "#282c36",
+      "item": "cane"
+    }
   },
   {
     "rawId": 97800000044,
@@ -3453,7 +3874,16 @@
     ],
     "basis": "出自《碧蓝档案》，平时自称“大叔”爱摸鱼睡觉、关键时刻独挡千军的阿拜多斯最强前辈。",
     "enBasis": "From Blue Archive; sleepy self-proclaimed 'old-timer' who fiercely shields her juniors in battle.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88",
+    "visual": {
+      "hair": "#f2a4bc",
+      "eye": "#48a8e0",
+      "head": "long",
+      "body": "shirt",
+      "cloth": "#f2f4fa",
+      "trim": "#3868b0",
+      "legs": "#2c3e60"
+    }
   },
   {
     "rawId": 97800000045,
@@ -3527,7 +3957,17 @@
     ],
     "basis": "出自《绝区零》，最年轻的虚狩、对空六课课长，以凌厉拔刀术与“随时随地皆可修行”的呆萌反差闻名。",
     "enBasis": "From Zenless Zone Zero; youngest Void Hunter combining blinding iaijutsu with quirky training habits.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%B5%95%E5%8D%80%E9%9B%B6"
+    "source": "https://zh.wikipedia.org/wiki/%E7%B5%95%E5%8D%80%E9%9B%B6",
+    "visual": {
+      "hair": "#20222c",
+      "eye": "#c8343c",
+      "head": "long",
+      "body": "sash",
+      "cloth": "#24304c",
+      "trim": "#58b8e8",
+      "legs": "#1e2434",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000046,
@@ -3601,7 +4041,17 @@
     ],
     "basis": "出自《鸣潮》，温柔端庄却意志如磐的今州令尹，心怀苍生、以岁主共鸣者之力守护今州。",
     "enBasis": "From Wuthering Waves; graceful yet resolute Magistrate of Jinzhou devoted to her people.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%B3%B4%E6%BD%AE"
+    "source": "https://zh.wikipedia.org/wiki/%E9%B3%B4%E6%BD%AE",
+    "visual": {
+      "hair": "#eef2f8",
+      "eye": "#d8a848",
+      "head": "long",
+      "body": "sash",
+      "cloth": "#e8f0f8",
+      "trim": "#58b8d8",
+      "legs": "#c8dce8",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000047,
@@ -3685,7 +4135,19 @@
     ],
     "basis": "出自《Fate/stay night》，Galgame 与二次元文化最具代表性的“吾王”Saber，高洁坚毅又热爱美食。",
     "enBasis": "From Fate/stay night; the iconic King of Knights 'Saber', noble in battle and famously fond of good food.",
-    "source": "https://zh.wikipedia.org/wiki/Saber_(Fate/stay_night)"
+    "source": "https://zh.wikipedia.org/wiki/Saber_(Fate/stay_night)",
+    "visual": {
+      "hair": "#f0c848",
+      "eye": "#38a868",
+      "head": "bun",
+      "body": "armor",
+      "cloth": "#2858a8",
+      "trim": "#f0c848",
+      "legs": "#2858a8",
+      "accent": "#c8d2dc",
+      "hat": "crown",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000048,
@@ -3769,7 +4231,17 @@
     ],
     "basis": "出自《命运石之门》，18 岁即在顶级期刊发表论文的傲娇天才科学家，Galgame 界公认神作女主。",
     "enBasis": "From Steins;Gate; 18-year-old neuroscience prodigy and beloved tsundere co-creator of time leap tech.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%89%A7%E7%80%A8%E7%B4%85%E8%8E%89%E6%A0%96"
+    "source": "https://zh.wikipedia.org/wiki/%E7%89%A7%E7%80%A8%E7%B4%85%E8%8E%89%E6%A0%96",
+    "visual": {
+      "hair": "#9a3830",
+      "eye": "#4878b8",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#d8c4a8",
+      "trim": "#c83840",
+      "legs": "#2c2a36",
+      "item": "flask"
+    }
   },
   {
     "rawId": 97800000049,
@@ -3848,7 +4320,16 @@
     ],
     "basis": "出自《CLANNAD》，体弱却极其坚强的光坂少女，以“团子大家族”与家庭羁绊感动了无数玩家。",
     "enBasis": "From CLANNAD; gentle yet resilient heroine who embodies family warmth and the Dango Daikazoku.",
-    "source": "https://zh.wikipedia.org/wiki/CLANNAD"
+    "source": "https://zh.wikipedia.org/wiki/CLANNAD",
+    "visual": {
+      "hair": "#a06040",
+      "eye": "#b87048",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#d8b888",
+      "trim": "#e86878",
+      "legs": "#483c38"
+    }
   },
   {
     "rawId": 97800000050,
@@ -3927,7 +4408,17 @@
     ],
     "basis": "出自《Fate/stay night》，才貌双全的优等生兼宝石魔术师，傲娇属性与关键时刻掉链子的反差极具魅力。",
     "enBasis": "From Fate/stay night; brilliant jewel magus famous for elegance, sharp wits, and tech-illiteracy.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%81%A0%E5%9D%82%E5%87%9B"
+    "source": "https://zh.wikipedia.org/wiki/%E9%81%A0%E5%9D%82%E5%87%9B",
+    "visual": {
+      "hair": "#221e26",
+      "eye": "#4888b8",
+      "head": "tails",
+      "body": "shirt",
+      "cloth": "#c82c34",
+      "trim": "#f4f0e8",
+      "legs": "#24222a",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000051,
@@ -4006,7 +4497,17 @@
     ],
     "basis": "出自《命运石之门》，嘴上中二自称“凤凰院凶真”，内心却独自背负无数世界线苦痛守护伙伴。",
     "enBasis": "From Steins;Gate; self-styled mad scientist 'Hououin Kyouma' who braves countless timelines for his friends.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%91%BD%E9%81%8B%E7%9F%B3%E4%B9%8B%E9%96%80"
+    "source": "https://zh.wikipedia.org/wiki/%E5%91%BD%E9%81%8B%E7%9F%B3%E4%B9%8B%E9%96%80",
+    "visual": {
+      "hair": "#282428",
+      "eye": "#4a3830",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#f2f4f8",
+      "trim": "#38404c",
+      "legs": "#2c3038",
+      "item": "flask"
+    }
   },
   {
     "rawId": 97800000052,
@@ -4085,7 +4586,18 @@
     ],
     "basis": "出自柚子社《千恋＊万花》，中文 Galgame 圈国民级人气角色“丛雨”，古风自称“吾辈”且元气可爱。",
     "enBasis": "From Senren * Banka; spirited guardian of the Murasame blade and fan-favorite Yuzusoft heroine.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1",
+    "visual": {
+      "hair": "#48b868",
+      "eye": "#d85848",
+      "head": "long",
+      "body": "sash",
+      "cloth": "#d83848",
+      "trim": "#f8f4e8",
+      "legs": "#f8f4e8",
+      "hat": "flower",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000053,
@@ -4164,7 +4676,17 @@
     ],
     "basis": "出自《白色相簿2》，孤高却深情的天才钢琴少女，“白学”经典名台词的核心主角之一。",
     "enBasis": "From White Album 2; fiercely devoted piano prodigy at the heart of visual novel's most famous love triangle.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E7%9B%B8%E7%B0%BF2"
+    "source": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E7%9B%B8%E7%B0%BF2",
+    "visual": {
+      "hair": "#20222c",
+      "eye": "#384868",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#2c3040",
+      "trim": "#e8e4dc",
+      "legs": "#242634",
+      "item": "note"
+    }
   },
   {
     "rawId": 97800000054,
@@ -4243,7 +4765,16 @@
     ],
     "basis": "出自型月《月姬》，天真烂漫又战力爆表的真祖之公主，型月世界观的原点级女主。",
     "enBasis": "From Tsukihime; cheerful yet overwhelmingly powerful True Ancestor princess and Type-Moon icon.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%9C%88%E5%A7%AC"
+    "source": "https://zh.wikipedia.org/wiki/%E6%9C%88%E5%A7%AC",
+    "visual": {
+      "hair": "#f2d458",
+      "eye": "#d83038",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#f4f4f8",
+      "trim": "#7848a8",
+      "legs": "#683c98"
+    }
   },
   {
     "rawId": 97800000055,
@@ -4322,7 +4853,17 @@
     ],
     "basis": "出自《Fate/stay night》，“冬木核弹级厨艺”与“正义的伙伴”执念兼具的经典 Galgame 男主。",
     "enBasis": "From Fate/stay night; determined 'ally of justice' equally legendary for sword projection and home cooking.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%A1%9B%E5%AE%AE%E5%A3%AB%E9%83%8E"
+    "source": "https://zh.wikipedia.org/wiki/%E8%A1%9B%E5%AE%AE%E5%A3%AB%E9%83%8E",
+    "visual": {
+      "hair": "#b85028",
+      "eye": "#c88038",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#f4f4f8",
+      "trim": "#3860a8",
+      "legs": "#344058",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000056,
@@ -4396,7 +4937,17 @@
     ],
     "basis": "出自《白色相簿2》，歌声动人、渴望留住三人羁绊的峰城大小姐，“白学”另一位灵魂女主。",
     "enBasis": "From White Album 2; charismatic campus vocalist longing to preserve a fragile bond.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E7%9B%B8%E7%B0%BF2"
+    "source": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E7%9B%B8%E7%B0%BF2",
+    "visual": {
+      "hair": "#6a4430",
+      "eye": "#7a5238",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f2e8dc",
+      "trim": "#d84858",
+      "legs": "#3a3440",
+      "item": "note"
+    }
   },
   {
     "rawId": 97800000057,
@@ -4470,7 +5021,17 @@
     ],
     "basis": "出自柚子社《千恋＊万花》，认真负责又爱逞强害羞的穗织神社巫女，外冷内热的经典形象。",
     "enBasis": "From Senren * Banka; dutiful shrine maiden hiding a sweet, easily flustered heart.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1",
+    "visual": {
+      "hair": "#24222c",
+      "eye": "#4868a8",
+      "head": "long",
+      "body": "sash",
+      "cloth": "#f4f4f8",
+      "trim": "#d8343c",
+      "legs": "#d8343c",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000058,
@@ -4544,7 +5105,16 @@
     ],
     "basis": "出自 Key 社《Summer Pockets》，外表冷淡实则呆萌怕生的鸟白岛少女，承载着盛夏与亲情的奇迹。",
     "enBasis": "From Summer Pockets; shy Torishirojima girl at the center of Key's poignant summer tale.",
-    "source": "https://zh.wikipedia.org/wiki/Summer_Pockets"
+    "source": "https://zh.wikipedia.org/wiki/Summer_Pockets",
+    "visual": {
+      "hair": "#dce4f0",
+      "eye": "#6888b8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f8fc",
+      "trim": "#5898d8",
+      "legs": "#e8f0f8"
+    }
   },
   {
     "rawId": 97800000059,
@@ -4618,7 +5188,17 @@
     ],
     "basis": "出自《近月少女的礼仪》，才华横溢又毒舌傲娇的“露娜大人”，中文 Galgame 圈长盛不衰的人气王。",
     "enBasis": "From Tsuki ni Yorisou Otome no Sahou; sharp-tongued fashion prodigy and perennial fan favorite.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%BF%91%E6%9C%88%E5%B0%91%E5%A5%B3%E7%9A%84%E7%A6%AE%E5%84%80"
+    "source": "https://zh.wikipedia.org/wiki/%E8%BF%91%E6%9C%88%E5%B0%91%E5%A5%B3%E7%9A%84%E7%A6%AE%E5%84%80",
+    "visual": {
+      "hair": "#e8ecf6",
+      "eye": "#5888d8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#242230",
+      "trim": "#f4f0f8",
+      "legs": "#201e2a",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000060,
@@ -4692,7 +5272,17 @@
     ],
     "basis": "出自型月《魔法使之夜》，飒爽直率的第五魔法使，以破坏力惊人的魔弹与自由灵魂著称。",
     "enBasis": "From Witch on the Holy Night; spirited Fifth Magician known for explosive magic and fierce independence.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E4%BD%BF%E4%B9%8B%E5%A4%9C"
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E4%BD%BF%E4%B9%8B%E5%A4%9C",
+    "visual": {
+      "hair": "#a84430",
+      "eye": "#7a4834",
+      "head": "long",
+      "body": "shirt",
+      "cloth": "#3858a0",
+      "trim": "#f4f2ec",
+      "legs": "#2c3448",
+      "item": "staff"
+    }
   },
   {
     "rawId": 97800000061,
@@ -4776,7 +5366,17 @@
     ],
     "basis": "出自《JOJO的奇妙冒险》，以“白金之星”欧拉连打、顶级冷静判断与反差温柔著称的标志性主角。",
     "enBasis": "From JoJo's Bizarre Adventure; stoic Star Platinum user famed for icy composure and hidden devotion.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%A9%BA%E6%A2%9D%E6%89%BF%E5%A4%AA%E9%83%8E"
+    "source": "https://zh.wikipedia.org/wiki/%E7%A9%BA%E6%A2%9D%E6%89%BF%E5%A4%AA%E9%83%8E",
+    "visual": {
+      "hair": "#1e2028",
+      "eye": "#388878",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#202434",
+      "trim": "#e8c440",
+      "legs": "#1c202c",
+      "hat": "flatcap"
+    }
   },
   {
     "rawId": 97800000062,
@@ -4860,7 +5460,17 @@
     ],
     "basis": "出自《死神 BLEACH》，三大民工漫代表主角之一，以斩月卍解与“守护身边人”的纯粹信念闻名。",
     "enBasis": "From Bleach; Substitute Soul Reaper renowned for Bankai battles and fierce protection of loved ones.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%BB%91%E5%B4%8E%E4%B8%80%E8%AD%B7"
+    "source": "https://zh.wikipedia.org/wiki/%E9%BB%91%E5%B4%8E%E4%B8%80%E8%AD%B7",
+    "visual": {
+      "hair": "#f08030",
+      "eye": "#885430",
+      "head": "short",
+      "body": "sash",
+      "cloth": "#202028",
+      "trim": "#f0f0f4",
+      "legs": "#1c1c24",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000063,
@@ -4939,7 +5549,17 @@
     ],
     "basis": "出自《海贼王》，草帽团三刀流剑士，以极致自律、恐怖耐痛力与传奇级路痴反差深入人心。",
     "enBasis": "From One Piece; three-sword style swordsman famed for iron loyalty, endurance, and getting lost.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%BE%85%E7%BE%85%E8%AB%BE%E4%BA%9E%C2%B7%E7%B4%A2%E9%9A%86"
+    "source": "https://zh.wikipedia.org/wiki/%E7%BE%85%E7%BE%85%E8%AB%BE%E4%BA%9E%C2%B7%E7%B4%A2%E9%9A%86",
+    "visual": {
+      "hair": "#48a858",
+      "eye": "#384840",
+      "head": "crop",
+      "body": "sash",
+      "cloth": "#2c583c",
+      "trim": "#b8383c",
+      "legs": "#242828",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000064,
@@ -5018,7 +5638,17 @@
     ],
     "basis": "出自《火影忍者》，宇智波一族天才忍者，以写轮眼、凌厉战斗智商与漫长救赎弧光著称。",
     "enBasis": "From Naruto; Sharingan prodigy who walked from vengeance to silently protecting the Hidden Leaf.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%AE%87%E6%99%BA%E6%B3%A2%E4%BD%90%E5%8A%A9"
+    "source": "https://zh.wikipedia.org/wiki/%E5%AE%87%E6%99%BA%E6%B3%A2%E4%BD%90%E5%8A%A9",
+    "visual": {
+      "hair": "#202434",
+      "eye": "#c82834",
+      "head": "short",
+      "body": "sash",
+      "cloth": "#304478",
+      "trim": "#8868b8",
+      "legs": "#242834",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000065,
@@ -5097,7 +5727,17 @@
     ],
     "basis": "出自《进击的巨人》，对自由怀有极致执念的复杂主角，其命运转折引发全球范围热议。",
     "enBasis": "From Attack on Titan; fiercely driven protagonist obsessed with freedom beyond the walls.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%89%BE%E5%80%AB%C2%B7%E8%91%89%E5%8D%A1"
+    "source": "https://zh.wikipedia.org/wiki/%E8%89%BE%E5%80%AB%C2%B7%E8%91%89%E5%8D%A1",
+    "visual": {
+      "hair": "#3a2c24",
+      "eye": "#489868",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#7c5c40",
+      "trim": "#3a6c48",
+      "legs": "#e8e4dc",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000066,
@@ -5176,7 +5816,17 @@
     ],
     "basis": "出自《死亡笔记》，智商与演技拉满的“计划通”代表，智斗漫历史上最具标志性的反英雄主角。",
     "enBasis": "From Death Note; prodigy mastermind famous for razor-sharp mind games and 'just as planned'.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%A4%9C%E7%A5%9E%E6%9C%88"
+    "source": "https://zh.wikipedia.org/wiki/%E5%A4%9C%E7%A5%9E%E6%9C%88",
+    "visual": {
+      "hair": "#7a4e32",
+      "eye": "#8a5838",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#343642",
+      "trim": "#c8343c",
+      "legs": "#282a34",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000067,
@@ -5255,7 +5905,17 @@
     ],
     "basis": "出自《灌篮高手》，拥有惊人弹跳力与体能的红发“天才”，承载了无数人的青春热血记忆。",
     "enBasis": "From Slam Dunk; red-haired athletic prodigy who fell genuinely in love with basketball.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%AB%BB%E6%9C%A8%E8%8A%B1%E9%81%93"
+    "source": "https://zh.wikipedia.org/wiki/%E6%AB%BB%E6%9C%A8%E8%8A%B1%E9%81%93",
+    "visual": {
+      "hair": "#d83034",
+      "eye": "#3a2824",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#d83034",
+      "trim": "#f8f8f8",
+      "legs": "#d83034",
+      "item": "ball"
+    }
   },
   {
     "rawId": 97800000068,
@@ -5329,7 +5989,17 @@
     ],
     "basis": "出自《夏目友人帐》，治愈系动画的温柔标杆，能看见妖怪并始终以善意回应人妖羁绊。",
     "enBasis": "From Natsume's Book of Friends; gentle boy returning spirits' names with quiet compassion.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%A4%8F%E7%9B%AE%E5%8F%8B%E4%BA%BA%E5%B8%B3"
+    "source": "https://zh.wikipedia.org/wiki/%E5%A4%8F%E7%9B%AE%E5%8F%8B%E4%BA%BA%E5%B8%B3",
+    "visual": {
+      "hair": "#d8b478",
+      "eye": "#9a7a48",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#f2efe8",
+      "trim": "#5a7858",
+      "legs": "#485060",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000069,
@@ -5403,7 +6073,17 @@
     ],
     "basis": "出自《名侦探柯南》，理性毒舌却内心柔软的天才化学家，高人气推理漫经典女配。",
     "enBasis": "From Detective Conan; sharp-tongued biochemical prodigy hiding quiet loyalty and warmth.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%81%B0%E5%8E%9F%E5%93%80"
+    "source": "https://zh.wikipedia.org/wiki/%E7%81%B0%E5%8E%9F%E5%93%80",
+    "visual": {
+      "hair": "#a0523c",
+      "eye": "#4898a8",
+      "head": "bob",
+      "body": "robe",
+      "cloth": "#f4f4f8",
+      "trim": "#684888",
+      "legs": "#3a3848",
+      "item": "flask"
+    }
   },
   {
     "rawId": 97800000070,
@@ -5487,7 +6167,17 @@
     ],
     "basis": "出自《遮天》，九龙拉棺踏入星空古路的荒古圣体，以霸气果决与“叶黑”式机敏闻名网文界。",
     "enBasis": "From Shrouding the Heavens; Ancient Desolate Body prodigy who rose across the stars to become Emperor Ye.",
-    "source": "https://baike.baidu.com/item/%E5%8F%B6%E5%87%A1/4894335"
+    "source": "https://baike.baidu.com/item/%E5%8F%B6%E5%87%A1/4894335",
+    "visual": {
+      "hair": "#222028",
+      "eye": "#d8a838",
+      "head": "topknot",
+      "body": "robe",
+      "cloth": "#344878",
+      "trim": "#e8c448",
+      "legs": "#263458",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000071,
@@ -5571,7 +6261,17 @@
     ],
     "basis": "出自《斗罗大陆》，精通唐门暗器、毒理与锻造的双生武魂天才，中文网文普及度最高的代表角色之一。",
     "enBasis": "From Soul Land; Tang Sect prodigy combining hidden weapons, forging, and twin martial souls.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%96%97%E7%BE%85%E5%A4%A7%E9%99%B8"
+    "source": "https://zh.wikipedia.org/wiki/%E6%96%97%E7%BE%85%E5%A4%A7%E9%99%B8",
+    "visual": {
+      "hair": "#3858a8",
+      "eye": "#4888e8",
+      "head": "long",
+      "body": "robe",
+      "cloth": "#2c4c90",
+      "trim": "#e8c448",
+      "legs": "#22386c",
+      "item": "spear"
+    }
   },
   {
     "rawId": 97800000072,
@@ -5650,7 +6350,16 @@
     ],
     "basis": "出自《魔法禁书目录》，右手寄宿“幻想杀手”、嘴上喊着“不幸啊”却总在第一时间冲上去救人的经典男主。",
     "enBasis": "From A Certain Magical Index; catastrophically unlucky student who shatters illusions to save anyone in need.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%A2%9D%E7%95%B6%E9%BA%BB"
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%A2%9D%E7%95%B6%E9%BA%BB",
+    "visual": {
+      "hair": "#222228",
+      "eye": "#2e2e36",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#282a34",
+      "trim": "#f0ece4",
+      "legs": "#242630"
+    }
   },
   {
     "rawId": 97800000073,
@@ -5729,7 +6438,17 @@
     ],
     "basis": "出自《灼眼的夏娜》，钉宫四萌代表之一，手持贽殿遮那、酷爱菠萝包的经典傲娇剑士女主。",
     "enBasis": "From Shakugan no Shana; iconic fiery-haired Flame Haze famed for sword mastery and love of melonpan.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%81%BC%E7%9C%BC%E7%9A%84%E5%A4%8F%E5%A8%9C"
+    "source": "https://zh.wikipedia.org/wiki/%E7%81%BC%E7%9C%BC%E7%9A%84%E5%A4%8F%E5%A8%9C",
+    "visual": {
+      "hair": "#e03838",
+      "eye": "#e83838",
+      "head": "long",
+      "body": "robe",
+      "cloth": "#222028",
+      "trim": "#e84838",
+      "legs": "#1e1c24",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000074,
@@ -5808,7 +6527,17 @@
     ],
     "basis": "出自《春物》，以自爆式破局与毒舌独白封神的“大老师”，校园轻小说最具共鸣的男主角之一。",
     "enBasis": "From Oregairu; sharp-tongued loner 'Hachiman' seeking something truly genuine.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%AF%94%E4%BC%81%E8%B0%B7%E5%85%AB%E5%B9%A1"
+    "source": "https://zh.wikipedia.org/wiki/%E6%AF%94%E4%BC%81%E8%B0%B7%E5%85%AB%E5%B9%A1",
+    "visual": {
+      "hair": "#262830",
+      "eye": "#4a5460",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#2c3244",
+      "trim": "#c83c44",
+      "legs": "#282c38",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000075,
@@ -5887,7 +6616,17 @@
     ],
     "basis": "出自《龙族》，手握村雨的卡塞尔学院狮心会会长，“此亮如昼的黄金瞳”与隐忍克制令人难忘。",
     "enBasis": "From Dragon Raja; stoic Lionheart Society president wielding Murasame with iron discipline.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%BE%8D%E6%97%8F_(%E5%B0%8F%E8%AA%AA)"
+    "source": "https://zh.wikipedia.org/wiki/%E9%BE%8D%E6%97%8F_(%E5%B0%8F%E8%AA%AA)",
+    "visual": {
+      "hair": "#20222a",
+      "eye": "#e8b030",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#263450",
+      "trim": "#e8c048",
+      "legs": "#202a40",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000076,
@@ -5966,7 +6705,17 @@
     ],
     "basis": "出自《剑来》，从泥瓶巷贫寒少年一路修心练剑成为落魄山山主，以讲道理与赤子心著称。",
     "enBasis": "From Sword of Coming; humble kiln boy who walked ten thousand miles upholding conscience and swordsmanship.",
-    "source": "https://baike.baidu.com/item/%E9%99%88%E5%B9%B3%E5%AE%89/22364804"
+    "source": "https://baike.baidu.com/item/%E9%99%88%E5%B9%B3%E5%AE%89/22364804",
+    "visual": {
+      "hair": "#262428",
+      "eye": "#2e2c30",
+      "head": "topknot",
+      "body": "sash",
+      "cloth": "#546858",
+      "trim": "#e8e0cc",
+      "legs": "#3a463c",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000077,
@@ -6045,7 +6794,17 @@
     ],
     "basis": "出自《一念永恒》，怕死爱耍宝的“炸炉狂魔”炼丹天才，轻喜剧仙侠网文的代表人物。",
     "enBasis": "From A Will Eternal; death-fearing comedic alchemy prodigy famous for exploding pill furnaces.",
-    "source": "https://baike.baidu.com/item/%E7%99%BD%E5%B0%8F%E7%BA%AF/19621520"
+    "source": "https://baike.baidu.com/item/%E7%99%BD%E5%B0%8F%E7%BA%AF/19621520",
+    "visual": {
+      "hair": "#26242c",
+      "eye": "#343844",
+      "head": "topknot",
+      "body": "robe",
+      "cloth": "#e8eef4",
+      "trim": "#4888c8",
+      "legs": "#385880",
+      "item": "flask"
+    }
   },
   {
     "rawId": 97800000078,
@@ -6124,7 +6883,17 @@
     ],
     "basis": "出自《蛊真人》，网文黑暗流与智斗流极致代表，以绝对理性、逆流河坚持与极致算计闻名。",
     "enBasis": "From Reverend Insanity; hyper-rational strategist famed for iron perseverance and uncompromising ambition.",
-    "source": "https://baike.baidu.com/item/%E5%8F%A4%E6%9C%88%E6%96%B9%E6%BA%90"
+    "source": "https://baike.baidu.com/item/%E5%8F%A4%E6%9C%88%E6%96%B9%E6%BA%90",
+    "visual": {
+      "hair": "#202028",
+      "eye": "#24242c",
+      "head": "long",
+      "body": "robe",
+      "cloth": "#242630",
+      "trim": "#6c7488",
+      "legs": "#1e2028",
+      "item": "scroll"
+    }
   },
   {
     "rawId": 97800000079,
@@ -6198,7 +6967,17 @@
     ],
     "basis": "出自《春物》，外冷内热、毒舌完美的冰山美人部长，暗地里是个重度爱猫人士。",
     "enBasis": "From Oregairu; poised, sharp-witted Service Club president with a secret soft spot for cats.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%9B%AA%E4%B9%8B%E4%B8%8B%E9%9B%AA%E4%B9%83"
+    "source": "https://zh.wikipedia.org/wiki/%E9%9B%AA%E4%B9%8B%E4%B8%8B%E9%9B%AA%E4%B9%83",
+    "visual": {
+      "hair": "#222434",
+      "eye": "#4878b8",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#2c3448",
+      "trim": "#d84050",
+      "legs": "#242838",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000080,
@@ -6277,7 +7056,17 @@
     ],
     "basis": "出自《魔法科高校的劣等生》，“龙傲天”轻小说代表“司波大爷”，兼具顶格工学天才与绝对冷静。",
     "enBasis": "From The Irregular at Magic High School; unflappable magic engineer prodigy devoted to his sister.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E7%A7%91%E9%AB%98%E6%A0%A1%E7%9A%84%E5%8A%A3%E7%AD%89%E7%94%9F"
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E7%A7%91%E9%AB%98%E6%A0%A1%E7%9A%84%E5%8A%A3%E7%AD%89%E7%94%9F",
+    "visual": {
+      "hair": "#22242c",
+      "eye": "#385888",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#2c3834",
+      "trim": "#68c898",
+      "legs": "#242e2a",
+      "item": "slate"
+    }
   },
   {
     "rawId": 97800000081,
@@ -6361,7 +7150,17 @@
     ],
     "basis": "出自《Fate/Grand Order》，二游史上最具陪伴感的盾阶后辈，始终举盾站在御主身前。",
     "enBasis": "From Fate/Grand Order; steadfast Shielder Demi-Servant standing beside her Senpai across every Singularity.",
-    "source": "https://zh.wikipedia.org/wiki/Fate/Grand_Order"
+    "source": "https://zh.wikipedia.org/wiki/Fate/Grand_Order",
+    "visual": {
+      "hair": "#d8b0c8",
+      "eye": "#9870c8",
+      "head": "bob",
+      "body": "armor",
+      "cloth": "#342c44",
+      "trim": "#c8a0e8",
+      "legs": "#282436",
+      "accent": "#6a5c80"
+    }
   },
   {
     "rawId": 97800000082,
@@ -6445,7 +7244,18 @@
     ],
     "basis": "出自《原神》，智慧之国须弥的小吉祥草王，兼具通透洞察力、高情商比喻与温柔治愈气场。",
     "enBasis": "From Genshin Impact; Sumeru's Dendro Archon blending encyclopedic wisdom with tender empathy.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%B4%8D%E8%A5%BF%E5%A6%B2"
+    "source": "https://zh.wikipedia.org/wiki/%E7%B4%8D%E8%A5%BF%E5%A6%B2",
+    "visual": {
+      "hair": "#f0f6ec",
+      "eye": "#58c868",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4faf0",
+      "trim": "#58b868",
+      "legs": "#e4f0dc",
+      "hat": "flower",
+      "item": "staff"
+    }
   },
   {
     "rawId": 97800000083,
@@ -6524,7 +7334,17 @@
     ],
     "basis": "出自《崩坏：星穹铁道》，虚无令使级拔刀剑客，以极具张力的拔刀演出与迷路反差萌人气爆棚。",
     "enBasis": "From Honkai: Star Rail; Emanator of Nihility famed for devastating iaijutsu and terrible sense of direction.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93"
+    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93",
+    "visual": {
+      "hair": "#785498",
+      "eye": "#d83848",
+      "head": "long",
+      "body": "robe",
+      "cloth": "#2c2238",
+      "trim": "#c83448",
+      "legs": "#221c2c",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000084,
@@ -6603,7 +7423,17 @@
     ],
     "basis": "出自《碧蓝档案》，伊甸条约篇情感核心角色，“公主”外观与徒手破墙的怪力反差极具人气。",
     "enBasis": "From Blue Archive; starry-eyed Tea Party 'princess' combining emotional redemption with immense strength.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88",
+    "visual": {
+      "hair": "#f4a8c4",
+      "eye": "#e8a848",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f6eef8",
+      "trim": "#e898c0",
+      "legs": "#484068",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000085,
@@ -6682,7 +7512,17 @@
     ],
     "basis": "出自《明日方舟》，企鹅物流王牌车手兼叙拉古缄默剑客，冷酷干练、长年稳居高人气梯队。",
     "enBasis": "From Arknights; cool-headed Penguin Logistics driver and dual-blade veteran of Siracusa.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F",
+    "visual": {
+      "hair": "#242632",
+      "eye": "#e8a030",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#2c3448",
+      "trim": "#d84838",
+      "legs": "#222634",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000086,
@@ -6756,7 +7596,17 @@
     ],
     "basis": "出自《崩坏：星穹铁道》，掌管列车智库的沉稳枪客与持明饮月传人，冷峻可靠。",
     "enBasis": "From Honkai: Star Rail; composed spearman and archivist of the Astral Express.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93"
+    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93",
+    "visual": {
+      "hair": "#22262e",
+      "eye": "#48a898",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#2c484c",
+      "trim": "#e8e4d8",
+      "legs": "#222830",
+      "item": "spear"
+    }
   },
   {
     "rawId": 97800000087,
@@ -6830,7 +7680,18 @@
     ],
     "basis": "出自《重返未来：1999》，唯一不受“暴雨”侵蚀的“司辰”，沉静优雅、自带复古英伦氛围。",
     "enBasis": "From Reverse: 1999; the lone Timekeeper immune to the Storm, sheltering arcanists across eras.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%87%8D%E8%BF%94%E6%9C%AA%E4%BE%86%EF%BC%9A1999"
+    "source": "https://zh.wikipedia.org/wiki/%E9%87%8D%E8%BF%94%E6%9C%AA%E4%BE%86%EF%BC%9A1999",
+    "visual": {
+      "hair": "#c4cad6",
+      "eye": "#4878a8",
+      "head": "bob",
+      "body": "suit",
+      "cloth": "#262a34",
+      "trim": "#d8b468",
+      "legs": "#20242c",
+      "hat": "tophat",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000088,
@@ -6904,7 +7765,17 @@
     ],
     "basis": "出自《鸣潮》，黑海岸的神秘守望者，以蓝蝶意象、钢琴曲与跨越漫长时光的深情守候出圈。",
     "enBasis": "From Wuthering Waves; ethereal guardian of the Black Shores defined by piano melodies and timeless devotion.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%B3%B4%E6%BD%AE"
+    "source": "https://zh.wikipedia.org/wiki/%E9%B3%B4%E6%BD%AE",
+    "visual": {
+      "hair": "#d8e8f8",
+      "eye": "#58c8e8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e8f4fc",
+      "trim": "#48a8d8",
+      "legs": "#2a3854",
+      "item": "note"
+    }
   },
   {
     "rawId": 97800000089,
@@ -6978,7 +7849,17 @@
     ],
     "basis": "出自《碧蓝航线》，白鹰阵营看板战力“灰色幽灵”，以超高幸运技能 Lucky E 与飒爽御姐形象闻名。",
     "enBasis": "From Azur Lane; legendary Eagle Union carrier 'Grey Ghost' famed for Lucky E and quiet resolve.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%A2%A7%E8%97%8D%E8%88%AA%E7%B7%9A"
+    "source": "https://zh.wikipedia.org/wiki/%E7%A2%A7%E8%97%8D%E8%88%AA%E7%B7%9A",
+    "visual": {
+      "hair": "#e8ecf4",
+      "eye": "#7868a8",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#2c3448",
+      "trim": "#f4f4f8",
+      "legs": "#242834",
+      "hat": "flatcap"
+    }
   },
   {
     "rawId": 97800000090,
@@ -7057,7 +7938,17 @@
     ],
     "basis": "出自《Fate/stay night》HF 线核心女主，温柔贤惠却背负沉重命运，樱花之约成为经典泪点。",
     "enBasis": "From Fate/stay night (Heaven's Feel); gentle heroine who endures immense darkness toward a spring of cherry blossoms.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%96%93%E6%A1%90%E6%AB%BB"
+    "source": "https://zh.wikipedia.org/wiki/%E9%96%93%E6%A1%90%E6%AB%BB",
+    "visual": {
+      "hair": "#684898",
+      "eye": "#7858a8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f2e8f6",
+      "trim": "#d85078",
+      "legs": "#483c5c",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000091,
@@ -7136,7 +8027,16 @@
     ],
     "basis": "出自 Key 社催泪名作《AIR》，“嘎哦”口头禅与海边奔向终点的名场面载入 Galgame 史册。",
     "enBasis": "From Key's AIR; bright-hearted seaside heroine whose courageous final steps remain a visual novel landmark.",
-    "source": "https://zh.wikipedia.org/wiki/AIR_(%E9%81%8A%E6%88%B2)"
+    "source": "https://zh.wikipedia.org/wiki/AIR_(%E9%81%8A%E6%88%B2)",
+    "visual": {
+      "hair": "#f2d468",
+      "eye": "#58a8c8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f6fa",
+      "trim": "#58a8e8",
+      "legs": "#e8ecf4"
+    }
   },
   {
     "rawId": 97800000092,
@@ -7215,7 +8115,17 @@
     ],
     "basis": "出自柚子社《魔女的夜宴》，中文 Gal 圈经典“0721”名梗出处，温柔可爱又略带呆萌的优等生魔女。",
     "enBasis": "From Sabbat of the Witch; kindhearted Yuzusoft heroine balancing witch duties and sweet school romance.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E5%A5%B3%E7%9A%84%E5%A4%9C%E5%AE%B4"
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E5%A5%B3%E7%9A%84%E5%A4%9C%E5%AE%B4",
+    "visual": {
+      "hair": "#b894c8",
+      "eye": "#9870b8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f0f8",
+      "trim": "#7850a8",
+      "legs": "#383048",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000093,
@@ -7294,7 +8204,16 @@
     ],
     "basis": "出自虚渊玄代表作《沙耶之歌》，黑暗系视觉小说最震撼人心的经典形象，极端反差中的纯粹爱恋。",
     "enBasis": "From Saya no Uta; haunting icon of dark visual novels embodying pure devotion inside a twisted world.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%B2%99%E8%80%B6%E4%B9%8B%E6%AD%8C"
+    "source": "https://zh.wikipedia.org/wiki/%E6%B2%99%E8%80%B6%E4%B9%8B%E6%AD%8C",
+    "visual": {
+      "hair": "#58b878",
+      "eye": "#58b878",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f8f4",
+      "trim": "#78d098",
+      "legs": "#e8f0e8"
+    }
   },
   {
     "rawId": 97800000094,
@@ -7373,7 +8292,17 @@
     ],
     "basis": "出自《命运石之门》，一声“嘟嘟噜”治愈无数玩家的 Labmem 002，也是维系研究所灵魂的温柔光点。",
     "enBasis": "From Steins;Gate; 'Tutturu~' Lab Member 002 whose gentle kindness anchors the entire Future Gadget Lab.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%91%BD%E9%81%8B%E7%9F%B3%E4%B9%8B%E9%96%80"
+    "source": "https://zh.wikipedia.org/wiki/%E5%91%BD%E9%81%8B%E7%9F%B3%E4%B9%8B%E9%96%80",
+    "visual": {
+      "hair": "#282634",
+      "eye": "#4878b8",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#68b4e8",
+      "trim": "#f4f4f8",
+      "legs": "#385888",
+      "hat": "beret"
+    }
   },
   {
     "rawId": 97800000095,
@@ -7452,7 +8381,16 @@
     ],
     "basis": "出自《CLANNAD》，文武双全、一脚 64 连击的传奇学生会长，温柔刚毅兼具的 Key 社超高人气角色。",
     "enBasis": "From CLANNAD; martial-arts powerhouse and devoted student council president fighting to save the sakura trees.",
-    "source": "https://zh.wikipedia.org/wiki/CLANNAD"
+    "source": "https://zh.wikipedia.org/wiki/CLANNAD",
+    "visual": {
+      "hair": "#c8ccd8",
+      "eye": "#5878a8",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#d8b888",
+      "trim": "#384868",
+      "legs": "#343848"
+    }
   },
   {
     "rawId": 97800000096,
@@ -7526,7 +8464,17 @@
     ],
     "basis": "出自枕社名作《樱之诗》，洒脱通透的天才画师与美术教师，探讨艺术、美与幸福的口碑男主。",
     "enBasis": "From Sakura no Uta; free-spirited painting prodigy exploring the meaning of beauty and everyday happiness.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%AB%BB%E4%B9%8B%E8%A9%A9"
+    "source": "https://zh.wikipedia.org/wiki/%E6%AB%BB%E4%B9%8B%E8%A9%A9",
+    "visual": {
+      "hair": "#38302c",
+      "eye": "#4a403c",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#e8e4dc",
+      "trim": "#486078",
+      "legs": "#343a44",
+      "item": "palette"
+    }
   },
   {
     "rawId": 97800000097,
@@ -7600,7 +8548,17 @@
     ],
     "basis": "出自《美好的每一天 ～不连续的存在～》，潇洒帅气又富有哲学思辨气质的灵魂人物，“电波系”神作代表。",
     "enBasis": "From Subarashiki Hibi; charismatic, philosophically sharp senior guiding others toward a wonderful everyday.",
-    "source": "https://zh.wikipedia.org/wiki/%E7%BE%8E%E5%A5%BD%E7%9A%84%E6%AF%8F%E4%B8%80%E5%A4%A9_%EF%BD%9E%E4%B8%8D%E9%80%A3%E7%BA%8C%E7%9A%84%E5%AD%98%E5%9C%A8%EF%BD%9E"
+    "source": "https://zh.wikipedia.org/wiki/%E7%BE%8E%E5%A5%BD%E7%9A%84%E6%AF%8F%E4%B8%80%E5%A4%A9_%EF%BD%9E%E4%B8%8D%E9%80%A3%E7%BA%8C%E7%9A%84%E5%AD%98%E5%9C%A8%EF%BD%9E",
+    "visual": {
+      "hair": "#382a2c",
+      "eye": "#586888",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#2c3448",
+      "trim": "#e8e4dc",
+      "legs": "#242838",
+      "item": "book"
+    }
   },
   {
     "rawId": 97800000098,
@@ -7674,7 +8632,16 @@
     ],
     "basis": "出自 ANIPLEX.EXE 现象级短篇《ATRI》，口头禅“我是高性能的嘛”风靡全网的温柔仿生人少女。",
     "enBasis": "From ATRI -My Dear Moments-; endearing 'high-performance' android discovering a human heart.",
-    "source": "https://zh.wikipedia.org/wiki/ATRI_-My_Dear_Moments-"
+    "source": "https://zh.wikipedia.org/wiki/ATRI_-My_Dear_Moments-",
+    "visual": {
+      "hair": "#a07858",
+      "eye": "#c84858",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e8f0f8",
+      "trim": "#4878b8",
+      "legs": "#384868"
+    }
   },
   {
     "rawId": 97800000099,
@@ -7748,7 +8715,17 @@
     ],
     "basis": "出自柚子社《千恋＊万花》，元气爽朗的护卫忍者“茉子”，以超高人设魅力与反差少女心长年霸榜。",
     "enBasis": "From Senren * Banka; athletic guardian ninja who secretly loves cute fashion and fears ghosts.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1",
+    "visual": {
+      "hair": "#6a4430",
+      "eye": "#78a858",
+      "head": "bob",
+      "body": "sash",
+      "cloth": "#343844",
+      "trim": "#b84048",
+      "legs": "#282a34",
+      "item": "sword"
+    }
   },
   {
     "rawId": 97800000100,
@@ -7822,7 +8799,16 @@
     ],
     "basis": "出自柚子社《RIDDLE JOKER》，中文 Gal 圈人气常青树“七海”，全能家务与元气调皮兼具的义妹角色。",
     "enBasis": "From RIDDLE JOKER; playful undercover operative and beloved all-round sister heroine from Yuzusoft.",
-    "source": "https://zh.wikipedia.org/wiki/RIDDLE_JOKER"
+    "source": "https://zh.wikipedia.org/wiki/RIDDLE_JOKER",
+    "visual": {
+      "hair": "#c48860",
+      "eye": "#68a078",
+      "head": "tails",
+      "body": "suit",
+      "cloth": "#2c3858",
+      "trim": "#e8d8b8",
+      "legs": "#242c44"
+    }
   },
   {
     "rawId": 97800000101,
@@ -7901,7 +8887,17 @@
     ],
     "basis": "出自白玉社《星空列车与白的旅行》，热爱猫咪与蒸汽机车的紫发洛丽塔少女，温柔好奇又带点小毒舌。",
     "enBasis": "From Shiratamaco's Hoshizora Tetsudou to Shiro no Tabi; warm, curious railfan girl who loves cats and steam trains.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E7%A9%BA%E5%88%97%E8%BD%A6%E4%B8%8E%E7%99%BD%E7%9A%84%E6%97%85%E8%A1%8C"
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E7%A9%BA%E5%88%97%E8%BD%A6%E4%B8%8E%E7%99%BD%E7%9A%84%E6%97%85%E8%A1%8C",
+    "visual": {
+      "hair": "#f0eef6",
+      "eye": "#5898e8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#384a78",
+      "trim": "#f5f2ea",
+      "legs": "#2c3248",
+      "hat": "beret"
+    }
   },
   {
     "rawId": 97800000102,
@@ -7980,7 +8976,17 @@
     ],
     "basis": "出自白玉社《星空列车与白的旅行》，银河号上邂逅的神秘黑发猫耳少女，软萌黏人且承载全作核心情感。",
     "enBasis": "From Hoshizora Tetsudou to Shiro no Tabi; shy cat-eared girl met aboard the Ginga Express at the story's emotional heart.",
-    "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E7%A9%BA%E5%88%97%E8%BD%A6%E4%B8%8E%E7%99%BD%E7%9A%84%E6%97%85%E8%A1%8C"
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E7%A9%BA%E5%88%97%E8%BD%A6%E4%B8%8E%E7%99%BD%E7%9A%84%E6%97%85%E8%A1%8C",
+    "visual": {
+      "hair": "#f6f4fa",
+      "eye": "#d84858",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e8eef8",
+      "trim": "#d85060",
+      "legs": "#f5f4f8",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000103,
@@ -8059,7 +9065,17 @@
     ],
     "basis": "出自柚子社《天使☆嚣嚣 RE-BOOT!》，认真却迅速沉迷漫画、薯片与肥宅快乐水的金发碧眼人气天使。",
     "enBasis": "From Yuzusoft's Angelic Chaos RE-BOOT!; earnest angel who quickly falls in love with manga, chips, and soda.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E4%BD%BF%E2%98%86%E5%9B%82%E5%9B%82_RE-BOOT!"
+    "source": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E4%BD%BF%E2%98%86%E5%9B%82%E5%9B%82_RE-BOOT!",
+    "visual": {
+      "hair": "#f4f2f8",
+      "eye": "#58a8e8",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f6fc",
+      "trim": "#68a8e8",
+      "legs": "#e8eef8",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000104,
@@ -8138,7 +9154,16 @@
     ],
     "basis": "出自柚子社《魔女的夜宴》，二次元经典问候语“Ciallo～(∠·ω< )⌒☆”的缔造者，外向装扮下的可爱游戏宅。",
     "enBasis": "From Sabbat of the Witch; creator of the iconic 'Ciallo~' greeting and lovable closet gamer girl.",
-    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E5%A5%B3%E7%9A%84%E5%A4%9C%E5%AE%B4"
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E5%A5%B3%E7%9A%84%E5%A4%9C%E5%AE%B4",
+    "visual": {
+      "hair": "#7a4a34",
+      "eye": "#6898c8",
+      "head": "bob",
+      "body": "suit",
+      "cloth": "#3a4258",
+      "trim": "#e88868",
+      "legs": "#2c3244"
+    }
   },
   {
     "rawId": 97800000105,
@@ -8212,7 +9237,17 @@
     ],
     "basis": "出自柚子社《千恋＊万花》，性格直率开朗、像小太阳一样温暖治愈的异国留学生女主。",
     "enBasis": "From Senren * Banka; sunny, candid exchange student who lights up Hoori Town with pure warmth.",
-    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1",
+    "visual": {
+      "hair": "#f4d464",
+      "eye": "#58a8e0",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#f4f4f8",
+      "trim": "#4888d8",
+      "legs": "#385890",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000106,
@@ -8291,7 +9326,17 @@
     ],
     "basis": "出自 FAVORITE《五彩斑斓的世界》，稳重温柔、陪伴悠马治愈伤痛的“半透明的魔法使”，纯爱系口碑神作女主。",
     "enBasis": "From Irotoridori no Sekai; calm, tender 'translucent mage' devoted to healing hearts beside Yuma.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BD%A9%E6%96%91%E6%96%93%E7%9A%84%E4%B8%96%E7%95%8C"
+    "source": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BD%A9%E6%96%91%E6%96%93%E7%9A%84%E4%B8%96%E7%95%8C",
+    "visual": {
+      "hair": "#c84048",
+      "eye": "#d84048",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#302430",
+      "trim": "#d84048",
+      "legs": "#241c28",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97800000107,
@@ -8365,7 +9410,17 @@
     ],
     "basis": "出自《碧蓝档案》，格黑娜风纪委员会王牌突击队长，认真傲娇、以各种名场面与强大贯穿火力闻名。",
     "enBasis": "From Blue Archive; sharp-shooting Gehenna Prefect Team captain known for strict discipline and flustered pride.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88",
+    "visual": {
+      "hair": "#e4e8f0",
+      "eye": "#489888",
+      "head": "tails",
+      "body": "suit",
+      "cloth": "#2c2a34",
+      "trim": "#c83848",
+      "legs": "#222028",
+      "skin": "#d8a884"
+    }
   },
   {
     "rawId": 97800000108,
@@ -8444,6 +9499,16 @@
     ],
     "basis": "出自《碧蓝档案》，手持光之剑的千年游戏开发部“勇者”，以“邦邦咔邦”与纯粹可爱的 RPG 语录出圈。",
     "enBasis": "From Blue Archive; 'Panpakapan!' RPG-loving hero of Millennium's Game Development Department.",
-    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88",
+    "visual": {
+      "hair": "#242c44",
+      "eye": "#48a8f0",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e8eef8",
+      "trim": "#4888d8",
+      "legs": "#2c3858",
+      "item": "slate"
+    }
   }
 ]

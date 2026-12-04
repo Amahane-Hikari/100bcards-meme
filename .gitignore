@@ -1,4 +1,5 @@
 node_modules/
 site/node_modules/
 site/index.html
+site/public/
 .vercel/

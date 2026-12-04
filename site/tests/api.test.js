@@ -329,3 +329,50 @@ test('requires the current password for deletion and cascades all account-owned 
     (SELECT count(*) FROM bcards.rate WHERE user_id IS NOT NULL) AS rates`);
   assert.deepEqual(Object.values(records).map(Number), [0, 0, 0, 0, 0]);
 });
+
+test('validates unique eligible ACG characters and ranks the acg leaderboard', async () => {
+  const { token } = await register('acg_test');
+  const [{ id: acgA }, { id: acgGift }] = JSON.parse(await readFile(new URL('../../data/acg.json', import.meta.url), 'utf8'));
+  const board = () => api('/leaderboard?board=acg', { token });
+  const bad = saveBody(0, { keys: [], stats: { cards: 0, level: 4, score: 0, ur: 0, ssr: 0, meme: 0, acg: 1 } });
+  assert.equal(expectStatus(await upload(token, bad), 200).boardRejected, true);
+  assert.deepEqual(expectStatus(await board(), 200).entries, []);
+
+  const good = saveBody(1, {
+    keys: [`${acgA}:240`, `${acgA}:264`, `${acgGift}:240`, '123:10'],
+    gifted: [`${acgGift}:240`],
+    stats: { cards: 3, level: 4, score: 205, ur: 2, ssr: 0, meme: 0, acg: 1 },
+  });
+  assert.equal(expectStatus(await upload(token, good), 200).boardRejected, undefined);
+  const ranked = expectStatus(await board(), 200);
+  assert.deepEqual(ranked.me, { rank: 1, value: 1 });
+  assert.equal(ranked.entries[0].value, 1);
+});
+
+test('changes password, revokes other sessions, and supports logout-others', async () => {
+  const { token: mainToken } = await register('pw_user');
+  const { token: other1 } = expectStatus(await login('pw_user'), 200);
+  const { token: other2 } = expectStatus(await login('pw_user'), 200);
+
+  const kicked = expectStatus(await api('/auth/logout-others', { method: 'POST', token: mainToken }), 200);
+  assert.equal(kicked.revoked, 2);
+  expectStatus(await api('/me', { token: mainToken }), 200);
+  expectStatus(await api('/me', { token: other1 }), 401);
+  expectStatus(await api('/me', { token: other2 }), 401);
+
+  const { token: other3 } = expectStatus(await login('pw_user'), 200);
+  expectStatus(await api('/auth/password', {
+    method: 'POST', token: mainToken, body: { currentPassword: 'wrong password', newPassword: 'new-password-123' },
+  }), 403);
+  expectStatus(await api('/auth/password', {
+    method: 'POST', token: mainToken, body: { currentPassword: PASSWORD, newPassword: PASSWORD },
+  }), 400);
+  const changed = expectStatus(await api('/auth/password', {
+    method: 'POST', token: mainToken, body: { currentPassword: PASSWORD, newPassword: 'new-password-123' },
+  }), 200);
+  assert.equal(changed.revoked, 1);
+  expectStatus(await api('/me', { token: mainToken }), 200);
+  expectStatus(await api('/me', { token: other3 }), 401);
+  expectStatus(await login('pw_user', PASSWORD), 401);
+  expectStatus(await login('pw_user', 'new-password-123'), 200);
+});

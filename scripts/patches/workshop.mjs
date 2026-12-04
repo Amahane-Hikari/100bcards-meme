@@ -760,6 +760,59 @@ async function exportCustom(input){
   if(!code)throw badCard();
   return code;
 }
+function exportCustomPack(ids,title=''){
+  const list=Array.isArray(ids)&&ids.length
+    ?ids.map(id=>customCards.get(Number(id))).filter(Boolean)
+    :[...customCards.values()];
+  if(!list.length)throw customError('请先选择至少一张自制卡。','Select at least one custom card.');
+  const pack=customCore.exportPack(list,ABILITY_INDEX_BY_NAME,{title});
+  if(!pack)throw badCard();
+  return JSON.stringify(pack,null,2);
+}
+function importCustomPack(raw){
+  const parsed=customCore.importPack(raw,ABILITY_INDEX_BY_NAME);
+  if(!parsed)throw customError('这不是有效的自制卡包合集文件。','This is not a valid custom card pack file.');
+  const registry=new Map(customCards);
+  const byContent=new Map([...registry.values()].map(card=>[customCore.contentKey(card),card]));
+  const now=Date.now();
+  let nextId=nextCustomId;
+  const added=[],skipped=[];
+  const keys=[...save.keys];
+  const keySet=new Set(keys);
+  for(const item of parsed.cards){
+    const ck=customCore.contentKey(item);
+    const existing=byContent.get(ck);
+    if(existing){
+      const eKey=\`\${existing.id}:\${existing.age}\`;
+      if(!keySet.has(eKey)){keys.push(eKey);keySet.add(eKey);}
+      skipped.push(structuredClone(existing));
+      continue;
+    }
+    if(registry.size>=customCore.MAX_CARDS){
+      throw customError(\`自制卡总数不能超过 \${customCore.MAX_CARDS} 张。\`,\`Total custom cards cannot exceed \${customCore.MAX_CARDS}.\`);
+    }
+    if(!customCore.isCustomId(nextId)){
+      throw customError('自制卡编号已用完。','Custom card IDs have been exhausted.');
+    }
+    const id=nextId++;
+    const card=customCore.normalizeCard({...item,created:now},ABILITY_INDEX_BY_NAME,{id,now});
+    if(!card)throw badCard();
+    registry.set(id,card);
+    byContent.set(ck,card);
+    const key=\`\${id}:\${card.age}\`;
+    if(!keySet.has(key)){keys.push(key);keySet.add(key);}
+    added.push(structuredClone(card));
+  }
+  const nextSave={...save,keys};
+  if(!persistArchive(nextSave,registry,nextId))throw staleArchiveError();
+  save=nextSave;storageIssue=false;
+  for(const cache of [binderStats,portraitCache,typeof binderSearchMemo!=='undefined'?binderSearchMemo:null])cache?.clear();
+  customPortraits.clear();
+  notifySaved(nextSave);
+  if(screen==='binder')renderBinder();
+  counters();
+  return {title:parsed.title,added:added.length,skipped:skipped.length,total:parsed.cards.length,cards:[...added,...skipped]};
+}
 async function shareCustomImage(id){
   const card=customCards.get(id);
   if(!card)throw badCard();
@@ -769,8 +822,8 @@ async function shareCustomImage(id){
   return giftPicture(person,null,nameOf(person),art).toDataURL('image/png');
 }
 function publicStats(){
-  const gifted=new Set(save.gifted),memes=new Set(),weights=[1,3,10,40,200];
-  const stats={cards:0,score:0,level:save.level.lv,meme:0,ur:0,ssr:0};
+  const gifted=new Set(save.gifted),memes=new Set(),acgs=new Set(),weights=[1,3,10,40,200];
+  const stats={cards:0,score:0,level:save.level.lv,meme:0,acg:0,ur:0,ssr:0};
   for(const key of save.keys){
     if(gifted.has(key)||isCustomKey(key))continue;
     const tier=keyTier(key),id=idFromKey(key);
@@ -778,8 +831,10 @@ function publicStats(){
     if(tier===4)stats.ur++;
     if(tier===3)stats.ssr++;
     if(MEME_IDS.has(id))memes.add(id);
+    if(ACG_IDS.has(id))acgs.add(id);
   }
   stats.meme=memes.size;
+  stats.acg=acgs.size;
   return stats;
 }
 const customSnapshotData=()=>structuredClone({v:1,cards:[...customCards.values()],nextId:nextCustomId});
@@ -794,7 +849,8 @@ function exportBackup(){
 function summarizeSave(raw){
   const keys=Array.isArray(raw?.keys)?raw.keys.filter(key=>typeof key==='string'):[];
   const memes=new Set(keys.map(idFromKey).filter(id=>MEME_IDS.has(id)));
-  return {cards:keys.length,level:raw?.level?.lv??1,meme:memes.size};
+  const acgs=new Set(keys.map(idFromKey).filter(id=>ACG_IDS.has(id)));
+  return {cards:keys.length,level:raw?.level?.lv??1,meme:memes.size,acg:acgs.size};
 }
 Object.assign(I18N.en.words,{
   '＋ 自制卡牌':'+ Custom card','自制':'Custom','编辑':'Edit',
@@ -820,7 +876,7 @@ window.HB=Object.freeze({
   custom:Object.freeze({
     list:()=>structuredClone([...customCards.values()]),get:id=>structuredClone(customCards.get(id)??null),snapshot:customSnapshotData,
     upsert:upsertCustom,remove(id){if(!customCards.has(id))return false;if(!commitCustom(id,null))throw staleArchiveError();return true;},
-    exportCode:exportCustom,importCode:importCustom,shareImage:shareCustomImage,
+    exportCode:exportCustom,importCode:importCustom,exportPack:exportCustomPack,importPack:importCustomPack,shareImage:shareCustomImage,
   }),
   stats:publicStats,language:()=>LANG,attributes:()=>ATTRIBUTES.map(({name})=>tr(name)),
   abilities:()=>ABILITIES.map(({name})=>({name,label:tr(name)})),

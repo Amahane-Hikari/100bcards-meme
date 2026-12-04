@@ -100,7 +100,7 @@ test('loads validated definitions before collection keys and keeps custom cards 
   assert.deepEqual(plain(archive.save().favorites),[key]);
   assert.equal(archive.save().urPity,0);
   assert.equal(archive.validPack([key]),false);
-  assert.deepEqual(plain(archive.publicStats()),{cards:0,score:0,level:1,meme:0,ur:0,ssr:0});
+  assert.deepEqual(plain(archive.publicStats()),{cards:0,score:0,level:1,meme:0,acg:0,ur:0,ssr:0});
   for(let tier=0;tier<5;tier++){
     archive.upsertCustom({...card,tier});
     const person=archive.loadPerson(key);
@@ -144,7 +144,7 @@ test('weights eligible cards and counts the same meme character only once across
   archive.save().level.lv=17;
   const tiers=eligible.map(key=>archive.loadPerson(key).tier),weights=[1,3,10,40,200];
   assert.deepEqual(plain(archive.publicStats()),{
-    cards:2,score:tiers.reduce((sum,tier)=>sum+weights[tier],0),level:17,meme:1,
+    cards:2,score:tiers.reduce((sum,tier)=>sum+weights[tier],0),level:17,meme:1,acg:0,
     ur:tiers.filter(tier=>tier===4).length,ssr:tiers.filter(tier=>tier===3).length,
   });
 });
@@ -243,7 +243,7 @@ test('counts non-gifted ACG cards in HB.stats and accepts the same stats on clou
   })]]));
   assert.equal(archive.loadPerson(key).tier,4);
   const stats=plain(archive.HB.stats());
-  assert.deepEqual(stats,{cards:1,score:200,level:10,meme:0,ur:1,ssr:0});
+  assert.deepEqual(stats,{cards:1,score:200,level:10,meme:0,acg:1,ur:1,ssr:0});
   const data=plain({v:1,save:archive.HB.getSave(),custom:archive.HB.custom.snapshot(),lang:archive.HB.language()});
   const now=Date.parse('2026-12-04T00:00:00Z');
   let ranked;
@@ -258,7 +258,7 @@ test('counts non-gifted ACG cards in HB.stats and accepts the same stats on clou
   }},1,{baseRev:0,data,stats});
   assert.equal(response.status,200);
   assert.equal((await response.json()).boardRejected,undefined);
-  assert.deepEqual(ranked,[1,200,10,0,1,0,true]);
+  assert.deepEqual(ranked,[1,200,10,0,1,1,0,true]);
 });
 
 test('round-trips distinct R and SR pity state through load and storeSave',()=>{
@@ -501,4 +501,21 @@ test('shows the Chinese refresh prompt when raw registry data changes before its
   assert.equal(old.elements.get('hb-stale-title').textContent,'存档已在其他标签页更新');
   assert.equal(old.elements.get('hb-stale-reload').textContent,'刷新');
   assert.equal(old.reloaded(),false);
+});
+
+test('exports and batch-imports custom card packs atomically with deduplication',()=>{
+  const {archive}=openArchive();
+  const c1=archive.HB.custom.upsert({...draft,name:'自制一'});
+  const c2=archive.HB.custom.upsert({...draft,name:'自制二',age:240});
+  const packJson=archive.HB.custom.exportPack([c1.id,c2.id],'测试合集');
+  const target=openArchive();
+  const first=target.archive.HB.custom.importPack(packJson);
+  assert.equal(first.title,'测试合集');
+  assert.equal(first.added,2);
+  assert.equal(first.skipped,0);
+  assert.equal(target.archive.HB.custom.list().length,2);
+  const second=target.archive.HB.custom.importPack(packJson);
+  assert.equal(second.added,0);
+  assert.equal(second.skipped,2);
+  assert.equal(target.archive.HB.custom.list().length,2);
 });

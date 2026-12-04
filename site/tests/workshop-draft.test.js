@@ -5,7 +5,7 @@ import { setImmediate as settle } from 'node:timers/promises';
 import { runInNewContext } from 'node:vm';
 
 const source = readFileSync(new URL('../ext/workshop.js', import.meta.url), 'utf8')
-  .replace(/^import .*\n/, '');
+  .replace(/^import .*\r?\n/, '');
 const core = readFileSync(new URL('../ext/custom-core.js', import.meta.url), 'utf8');
 const gameHtml = readFileSync(new URL('../../100bcards.html', import.meta.url), 'utf8');
 const reloadBridge = gameHtml.slice(gameHtml.indexOf('function reloadArchive('), gameHtml.indexOf('function writeArchiveEntries('));
