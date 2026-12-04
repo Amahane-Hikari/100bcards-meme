@@ -12990,9 +12990,11 @@ function drawFiltered(kind,weights,lv,keepUR){
   const f=kind.filter,owned=kind.curated?new Set(save.keys):ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;
   if(kind.curated){
     const allPool=HISTORICAL_ROWS.filter(row=>(!f.ids||f.ids.has(row[0]))&&filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));
-    for(let tier=rollCardTier(weights);tier>=0;tier--){
-      const pool=allPool.filter(row=>customTierOf(row[0])===tier);
-      if(!pool.length)continue;
+    const ownedIds=new Set(save.keys.map(k=>Number(String(k).split(':',1)[0])));
+    const unownedPool=allPool.filter(row=>!ownedIds.has(row[0]));
+    const activePool=unownedPool.length?unownedPool:allPool;
+    const pickFrom=pool=>{
+      if(!pool.length)return null;
       const shuffled=pool.slice();
       for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
       for(const row of shuffled){
@@ -13001,11 +13003,18 @@ function drawFiltered(kind,weights,lv,keepUR){
           const age=filterAges(f,identity,false)[0];
           if(owned.has(identity.id+':'+age))continue;
           const p=snapshot(identity,age);
-          if(p.tier===tier&&fits(p))return p;
+          if(fits(p))return p;
         }
       }
-      if(!kind.weights.slice(0,tier).some(Boolean))break;
+      return null;
+    };
+    const tierWeights=weights.map((w,t)=>w>0&&activePool.some(row=>customTierOf(row[0])===t)?w:0);
+    if(tierWeights.some(Boolean)){
+      const hit=pickFrom(activePool.filter(row=>customTierOf(row[0])===rollCardTier(tierWeights)));
+      if(hit)return hit;
     }
+    const fallback=pickFrom(activePool);
+    if(fallback)return fallback;
     if(allPool.length){
       const row=allPool[Math.floor(Math.random()*allPool.length)];
       const identity=identityOf(row[0]);
