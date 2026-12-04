@@ -157,7 +157,7 @@ npm test
 npm run build:static
 ```
 
-仓库已内置 GitHub Actions CI（`.github/workflows/ci.yml`）与手动触发的 GitHub Pages 静态部署工作流（`.github/workflows/pages.yml`，在仓库 Settings → Pages 将 Source 切为 GitHub Actions 后即可一键发布在线试玩页）。
+仓库已内置 GitHub Actions CI（`.github/workflows/ci.yml`）与 GitHub Pages 自动部署工作流（`.github/workflows/pages.yml`，合并至 `main` 或手动触发即自动发布在线试玩页：[luomo66ccff.github.io/100bcards-meme](https://luomo66ccff.github.io/100bcards-meme/)）。
 
 ### 本地联调与部署网页服务
 
