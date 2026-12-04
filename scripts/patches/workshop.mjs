@@ -183,10 +183,50 @@ function validKey(key,registry=customCards){
     `    const urPity=readUrPity(raw.urPity,keys,gifted);`,
     `    const urPity=readUrPity(raw.urPity,nativeKeys,gifted);`,
   );
-  patch("keep pre-drawn curated packs on reload",
-    `      if(!packKind(pending.pack).famous&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
-    `      const kind=packKind(pending.pack);
-      if(!kind.famous&&!kind.curated&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
+  patch("screen drama queue keys before reading their IDs",
+    `  return Array.isArray(keys)?keys.filter(key=>{const id=Number(String(key).split(':')[0]);return validKey(key)&&historicalById.has(id)&&!ACG_IDS.has(id);}):[];`,
+    `  return Array.isArray(keys)?keys.filter(key=>{
+    if(!validKey(key))return false;
+    const id=idFromKey(key);
+    return historicalById.has(id)&&!ACG_IDS.has(id);
+  }):[];`,
+  );
+  patch("restore pre-drawn packs independently of current draw conditions",
+    `    // a pre-drawn pack keeps all of its cards, so neither a reload nor a detour can redraw it
+    const readPending=p=>validPack(p?.cards)?{cards:p.cards.slice(0,1),queue:validDramaQueue(p.queue),name:typeof p.name==='string'?p.name.slice(0,20):undefined,wishId:p.wishId,pack:validPackKey(p.pack)?p.pack:'base:1',
+      rest:Array.isArray(p.rest)&&p.rest.length<10&&p.rest.every(c=>c&&validPack([c.key])&&Number.isInteger(c.tier))?p.rest.map(c=>({key:c.key,wishId:c.wishId,queue:validDramaQueue(c.queue),tier:c.tier})):undefined}:null;
+    let pending=readPending(raw.pending);
+    const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p)]).filter(([,p])=>p).slice(0,80));
+    if(pending){
+      const person=availableWish(applyWish(loadPerson(pending.cards[0]),pending.wishId),new Set(wishHistory));
+      pending.wishId=person.wishId;
+      if(!pending.rest&&packCards(pending.pack)<=1)pending.rest=[];
+      if(!packKind(pending.pack).famous&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){
+        const carried=pending.queue.concat(person.historical?pending.cards:[]);
+        drama.queue=[...new Set([...drama.queue,...carried])];
+        pending=null;
+      }
+    }`,
+    `    // Pre-drawn packs have already passed the draw rules, even if the player's state has since changed.
+    const readPending=(p,slot)=>{
+      if(!validPack(p?.cards))return null;
+      const {pack=slot??BASIC_PACK,queue=[],wishId}=p;
+      if(!validPackKey(pack)||(slot!==undefined&&pack!==slot)||!Array.isArray(queue))return null;
+      // The old five-key format keeps its first key. An omitted tail uses the legacy draw-on-claim path.
+      const tailSize=packCards(pack)-1;
+      const {rest=tailSize===0?[]:undefined}=p;
+      if(rest!==undefined&&(!Array.isArray(rest)||rest.length!==tailSize||
+        !rest.every(card=>card&&validPack([card.key])&&Array.isArray(card.queue)&&
+          Number.isInteger(card.tier)&&card.tier>=0&&card.tier<RARITIES.length)))return null;
+      if(p.name!==undefined&&(typeof p.name!=='string'||p.name.length>20))return null;
+      const person=loadPerson(p.cards[0]);
+      const restored=validWish(wishId)&&applyWish(person,wishId).wishId===wishId
+        ? wishId : availableWish(person,new Set(wishHistory)).wishId;
+      return {...p,cards:p.cards.slice(0,1),pack,queue:validDramaQueue(queue),
+        rest:rest?.map(card=>({...card,queue:validDramaQueue(card.queue)})),wishId:restored};
+    };
+    const pending=readPending(raw.pending);
+    const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p,k)]).filter(([,p])=>p));`,
   );
   patch("publish successful saves and exclude custom keys from pity",
     `    hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
@@ -420,11 +460,9 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
     if(isCustomKey(key))continue;
     s.cards++;`,
   );
-  patch("keep the first native draw at N",
+  patch("retain the saved first draw at startup",
     `if(!save.draws&&!save.keys.length&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}`,
-    `// Like drawFromPack, apply the first-draw guarantee only to ordinary packs.
-const startingPackKind=packKind(save.currentPack);
-if(!startingPackKind.famous&&!startingPackKind.filter&&!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0){pending=null;save.pending=null;createPending();}`,
+    '',
   );
 
   // Backup and workshop bridge.
@@ -484,35 +522,44 @@ function reloadArchive(){
   archiveReloading=true;
   location.reload();
 }
+let staleDraftStatus;
 function stashBeforeReload(){
   try{
-    for(const listener of reloadListeners)if(listener()===false)return false;
+    for(const listener of reloadListeners){
+      const result=listener();
+      if(result===false||result===null)return result;
+    }
     return true;
   }catch{return false;}
 }
 function reloadStaleArchive(){
   if(archiveReloading)return;
-  if(stashBeforeReload()){reloadArchive();return;}
-  reloadWhenVisible=false;
+  staleDraftStatus=stashBeforeReload();
+  if(staleDraftStatus===true){reloadArchive();return;}
+  if(staleDraftStatus===false)reloadWhenVisible=false;
   showStaleArchive(true);
 }
-function showStaleArchive(draftFailed=false){
-  if(document.hidden)return;
-  if(reloadWhenVisible){reloadStaleArchive();return;}
+function showStaleArchive(update=false){
   const dialog=byId('hb-archive-stale');
-  if(dialog.open&&!draftFailed)return;
+  if(document.hidden&&!dialog.open)return;
+  if(!document.hidden&&reloadWhenVisible&&staleDraftStatus!==null){reloadStaleArchive();return;}
+  if(dialog.open&&!update)return;
+  const draftFailed=staleDraftStatus===false,draftPending=staleDraftStatus===null;
   const en=LANG==='en';
   dialog.lang=LANG;
   byId('hb-stale-title').textContent=en?'Save updated in another tab':'存档已在其他标签页更新';
   byId('hb-stale-detail').textContent=draftFailed
     ?en?'Your latest workshop draft could not be saved. Export the draft or discard it to reload.':'最新的工坊草稿暂存失败。你可以导出草稿，或放弃草稿后刷新。'
-    :byId('hb-editor')
+    :draftPending
+      ?en?'Processing the workshop image. You can reload once the draft is saved.':'正在处理工坊图片，草稿暂存完成后可以刷新。'
+      :byId('hb-editor')
       ?en?'Reload to continue. This tab will first try to save your workshop draft.':'刷新前，此标签页会先尝试暂存工坊草稿。'
       :en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
   byId('hb-stale-reload').textContent=en?'Reload':'刷新';
   byId('hb-stale-export').textContent=en?'Export draft':'导出草稿';
   byId('hb-stale-discard').textContent=en?'Discard draft and reload':'放弃草稿并刷新';
   byId('hb-stale-reload').hidden=draftFailed;
+  byId('hb-stale-reload').disabled=draftPending;
   byId('hb-stale-export').hidden=byId('hb-stale-discard').hidden=!draftFailed;
   if(!dialog.open)dialog.showModal();
   if(draftFailed)byId('hb-stale-export').focus();
@@ -537,6 +584,12 @@ function watchArchive(){
   const staleDialog=byId('hb-archive-stale');
   staleDialog.addEventListener('cancel',event=>event.preventDefault());
   byId('hb-stale-reload').addEventListener('click',reloadStaleArchive);
+  document.addEventListener('hb-draft-settled',event=>{
+    if(staleDraftStatus!==null)return;
+    staleDraftStatus=event.detail;
+    if(staleDraftStatus===false)reloadWhenVisible=false;
+    showStaleArchive(true);
+  });
   byId('hb-stale-discard').addEventListener('click',()=>{
     const en=LANG==='en';
     if(!confirm(en?'Discard your workshop draft and reload?':'确定放弃工坊草稿并刷新吗？'))return;
@@ -637,7 +690,7 @@ function replaceSave(raw,{custom,language}={}){
     entries.unshift([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom?.nextId??nextCustomId)})]);
   }
   entries.push([STORE,stored]);
-  if(!stashBeforeReload())throw customError('无法暂存工坊草稿，存档未恢复。','Could not save the workshop draft. The archive was not restored.');
+  if(stashBeforeReload()!==true)throw customError('无法暂存工坊草稿，存档未恢复。','Could not save the workshop draft. The archive was not restored.');
   if(!writeArchiveEntries(entries))throw staleArchiveError();
   notifySaved(loaded);
   reloadArchive();

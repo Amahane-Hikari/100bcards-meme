@@ -279,6 +279,7 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
   const crop = controls.querySelector('#hb-crop-preview');
   const pixel = controls.querySelector('#hb-pixel-preview');
   const preview = controls.querySelector('#hb-card-preview');
+  const pixelFigure = controls.querySelector('.hb-pixel-figure');
   const cropContext = crop.getContext('2d', { willReadFrequently: true });
   const pixelContext = pixel.getContext('2d');
   const previewContext = preview.getContext('2d');
@@ -287,6 +288,8 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
   let original = null;
   let changed = false;
   let loading = false;
+  let loadFailed = false;
+  let paintError;
   let loadNumber = 0;
   let frame = 0;
   let panX = 0;
@@ -299,7 +302,7 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
   function paint() {
     const pixelMode = fields.imageMode.value === 'pixel';
     controls.querySelector('#hb-pixel-controls').hidden = !pixelMode;
-    controls.querySelector('.hb-pixel-figure').hidden = !pixelMode;
+    pixelFigure.hidden = !original || !pixelMode;
     for (const key of ['contrast', 'saturation']) {
       const value = Number(fields[key].value);
       controls.querySelector(`#hb-${key}`).textContent = `${value > 0 ? '+' : ''}${value}%`;
@@ -342,17 +345,29 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
     }
   }
 
+  function paintPreview() {
+    try {
+      paint();
+      paintError = undefined;
+    } catch (error) {
+      paintError = error;
+    }
+  }
+
   function queuePaint() {
     draftChanged();
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      paint();
+      paintPreview();
     });
   }
 
   function updateCropControls() {
     for (const element of dependents) element.hidden = !original;
+    controls.querySelector('.hb-image-output').hidden = !original && !loadFailed;
+    controls.querySelector('.hb-image-output figure:not(.hb-pixel-figure)').hidden = !original;
+    if (!original) pixelFigure.hidden = true;
     crop.hidden = !original;
     drop.querySelector('span').hidden = !!original;
     drop.classList.toggle('hb-has-image', !!original);
@@ -364,13 +379,18 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
     const current = ++loadNumber;
     const mime = source instanceof Blob ? source.type : '';
     if (isNew && mime && (!mime.startsWith('image/') || mime === 'image/svg+xml')) {
-      tell(controls, tr('请选择浏览器可读取的位图。', 'Choose a supported raster image.'), true);
       loading = false;
+      loadFailed = true;
+      updateCropControls();
+      tell(controls, tr('请选择浏览器可读取的位图。', 'Choose a supported raster image.'), true);
+      draftChanged();
       return;
     }
     loading = true;
-    const url = isNew ? URL.createObjectURL(source) : source;
+    loadFailed = false;
+    let url;
     try {
+      url = isNew ? URL.createObjectURL(source) : source;
       const image = new Image();
       image.src = url;
       await image.decode();
@@ -398,11 +418,16 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
           void loadImage(savedImage.data, false);
           return;
         }
+        loadFailed = true;
+        updateCropControls();
         tell(controls, tr('无法读取这张图片。', 'Could not read this image.'), true);
       }
     } finally {
-      if (isNew) URL.revokeObjectURL(url);
-      if (loadNumber === current) loading = false;
+      if (isNew && url) URL.revokeObjectURL(url);
+      if (loadNumber === current) {
+        loading = false;
+        draftChanged();
+      }
     }
   }
 
@@ -467,6 +492,9 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
   action(controls, 'clear-image').addEventListener('click', () => {
     loadNumber++;
     loading = false;
+    loadFailed = false;
+    paintError = undefined;
+    changed = false;
     original = null;
     savedImage = null;
     lastResult = null;
@@ -489,8 +517,9 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
     if (frame) {
       cancelAnimationFrame(frame);
       frame = 0;
-      paint();
+      paintPreview();
     }
+    if (paintError) throw paintError;
     const mode = fields.imageMode.value;
     const canvas = mode === 'pixel' ? pixel : preview;
     const type = mode === 'pixel' ? 'image/png' : 'image/jpeg';
@@ -507,12 +536,16 @@ function bindArtwork(form, savedImage, draftChanged, restored) {
   }
 
   return {
+    draftReadiness: () => loading ? null : !loadFailed,
     read() {
       if (loading) throw new Error(tr('图片正在读取，请稍后重试。', 'The image is loading. Try again in a moment.'));
       return read();
     },
-    draft() {
-      try { lastResult = read(); } catch { /* Keep the last usable result. */ }
+    draft(allowFallback) {
+      if (!loading && !loadFailed) {
+        try { lastResult = read(); }
+        catch (error) { if (!allowFallback) throw error; }
+      }
       if (original && changed && sourceData === undefined) {
         try {
           const resized = document.createElement('canvas');
@@ -560,20 +593,27 @@ function openEditor(id, restored) {
     clearTimeout(draftTimer);
     draftTimer = undefined;
   }
-  function collectDraft() {
+  function collectDraft(allowFallback = false) {
     const fields = Object.fromEntries(draftFields.map(field => [
       fieldKey(field), checkable(field) ? field.checked : field.value,
     ]));
     return { id: existing?.id, fingerprint: existing ? fingerprint : undefined,
-      fields, tags: [...tags], artwork: artwork.draft() };
+      fields, tags: [...tags], artwork: artwork.draft(allowFallback) };
   }
   function flushDraft() {
     stopDraftTimer();
     if (activeDraft?.flush !== flushDraft) return true;
-    return writeDraft(collectDraft());
+    const readiness = artwork.draftReadiness();
+    if (readiness !== true) return readiness;
+    try { return writeDraft(collectDraft()); }
+    catch { return false; }
   }
   function draftChanged() {
-    if (draftTimer === undefined) draftTimer = setTimeout(flushDraft, 300);
+    if (activeDraft?.flush !== flushDraft || draftTimer !== undefined) return;
+    draftTimer = setTimeout(() => {
+      const saved = flushDraft();
+      if (saved !== null) document.dispatchEvent(new CustomEvent('hb-draft-settled', { detail: saved }));
+    }, 300);
   }
   activeDraft?.stop();
   activeDraft = { collect: collectDraft, flush: flushDraft, stop: stopDraftTimer };
@@ -625,7 +665,9 @@ function openEditor(id, restored) {
   function keepStaleDraft() {
     if (!HB.isStale()) return false;
     const saved = flushDraft();
-    tell(footer, saved
+    tell(footer, saved === null
+      ? tr('正在处理图片，完成后会自动暂存草稿。', 'Processing the image. The draft will be saved when it is ready.')
+      : saved
       ? tr('存档已更新，请刷新后继续编辑草稿。', 'Your save changed. Reload to continue editing this draft.')
       : tr('工坊草稿暂存失败。请在过期提示中导出草稿。', 'The draft could not be saved. Export it from the reload prompt.'), true);
     return true;
@@ -1000,12 +1042,23 @@ function openBackup() {
 }
 
 if (HB) {
-  const flushDraft = () => activeDraft?.flush() ?? true;
+  const flushDraft = () => activeDraft ? activeDraft.flush() : true;
   HB.onBeforeReload(flushDraft);
-  window.addEventListener('pagehide', flushDraft);
+  let draftAtPagehide;
+  window.addEventListener('pagehide', () => {
+    draftAtPagehide = flushDraft();
+  });
+  window.addEventListener('pageshow', event => {
+    const saved = draftAtPagehide;
+    draftAtPagehide = undefined;
+    // pagehide canceled the debounce that would otherwise announce the result.
+    if (event.persisted && typeof saved === 'boolean') {
+      document.dispatchEvent(new CustomEvent('hb-draft-settled', { detail: saved }));
+    }
+  });
   document.querySelector('#hb-stale-export').addEventListener('click', () => {
     if (!activeDraft) return;
-    const json = JSON.stringify(activeDraft.collect());
+    const json = JSON.stringify(activeDraft.collect(true));
     download('100b-workshop-draft.json', new Blob([json], { type: 'application/json' }));
   });
   document.querySelector('#hb-archive-stale').addEventListener('hb-discard-draft', discardDraft);

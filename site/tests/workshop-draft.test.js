@@ -25,11 +25,18 @@ function element(properties = {}) {
 
 function openWorkshop({
   stored, rejectWrite = () => false, registry = new Map(), stale = false, language = 'zh',
-  useReloadBridge = false,
+  useReloadBridge = false, decode = async () => {},
 } = {}) {
-  let beforeReload, editor, timer, submitted, download, reloads = 0, confirmDiscard = false;
+  let beforeReload, editor, timer, submitted, download, draftAtReload, reloads = 0, confirmDiscard = false;
   const document = element(), window = element();
   const modal = document.querySelector('#dialog');
+  const canvas = {
+    width: 336, height: 176,
+    getContext() {
+      return { clearRect() {}, fillRect() {}, drawImage: source => { this.imageSource = source.src ?? source.imageSource; } };
+    },
+    toDataURL(type) { return this.imageSource ? `data:${type};base64,bmV3LWltYWdl` : 'data:,'; },
+  };
   function fields(markup) {
     // The fixture models the form controls used by the editor and its draft collector.
     const result = [];
@@ -67,11 +74,7 @@ function openWorkshop({
       const lookup = editor.querySelector.bind(editor);
       const artwork = lookup('.hb-image-controls');
       const query = artwork.querySelector.bind(artwork);
-      artwork.querySelector = selector => {
-        const child = query(selector);
-        child.getContext = () => ({});
-        return child;
-      };
+      artwork.querySelector = selector => Object.assign(query(selector), canvas);
       editor.querySelector = selector => elements[selector.slice(1)] ?? lookup(selector);
       // The actual editor asks for score rows separately from named form controls.
       editor.querySelectorAll = selector => selector === '[data-score]' ? [] : controls;
@@ -91,15 +94,16 @@ function openWorkshop({
   };
   const staleDialog = document.querySelector('#hb-archive-stale');
   staleDialog.showModal = () => { staleDialog.open = true; };
-  document.createElement = () => ({ click() {} });
+  document.createElement = tag => tag === 'canvas' ? { ...canvas } : { click() {} };
   const ctx = {
-    window, document, Event, Blob, Image: class { async decode() {} },
-    location: { reload() { reloads++; } },
+    window, document, Event, CustomEvent, Blob,
+    Image: class { naturalWidth = 640; naturalHeight = 480; decode() { return decode(this.src); } },
+    location: { reload() { draftAtReload = stored; reloads++; } },
     confirm: () => confirmDiscard,
     URL: { createObjectURL(blob) { download = blob; return 'blob:draft'; }, revokeObjectURL() {} },
     addEventListener: window.addEventListener.bind(window),
     setTimeout(callback) { timer = callback; return 1; },
-    clearTimeout() { timer = null; }, requestAnimationFrame: () => 1,
+    clearTimeout() { timer = null; }, requestAnimationFrame: () => 1, cancelAnimationFrame() {},
   };
   if (useReloadBridge) {
     Object.assign(ctx, {
@@ -119,14 +123,19 @@ function openWorkshop({
   return {
     get editor() { return editor; },
     get rawDraft() { return stored; },
+    get draftAtReload() { return JSON.parse(draftAtReload); },
     get submitted() { return submitted; },
     open(id) {
       const entry = { id: id ? 'hb-edit-card' : 'hb-workshop', dataset: { id }, closest: () => entry };
       document.dispatchEvent(Object.defineProperty(new Event('click'), 'target', { value: entry }));
     },
     submit() { editor.dispatchEvent(new Event('submit', { cancelable: true })); },
+    paste() {
+      editor.dispatchEvent(new CustomEvent('hb-paste-image', { detail: new Blob(['image'], { type: 'image/png' }) }));
+    },
     beforeReload() { return beforeReload(); },
     pagehide() { window.dispatchEvent(new Event('pagehide')); },
+    pageshow(persisted) { window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted })); },
     tick() { timer?.(); },
     draft() { return JSON.parse(window.sessionStorage.getItem(key)); },
     get reloads() { return reloads; },
@@ -143,6 +152,121 @@ function openWorkshop({
       window.dispatchEvent(Object.assign(new Event('storage'), { storageArea: ctx.localStorage, key: 'save' }));
     },
   };
+}
+
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+
+for (const trigger of ['manual', 'automatic']) {
+  test(`${trigger} stale reload waits for the selected image and stashes it before reload`, async () => {
+    const { promise, resolve } = deferred();
+    const writes = [];
+    const game = openWorkshop({
+      useReloadBridge: true, decode: () => promise,
+      rejectWrite(draft) { writes.push(draft); return false; },
+    });
+    game.open();
+    game.editor.elements.imageMode.value = 'photo';
+    game.editor.elements.name.value = 'Before image selection';
+    game.editor.dispatchEvent(new Event('input'));
+    game.tick();
+    game.editor.elements.name.value = 'Latest edit';
+    game.paste();
+    game.editor.dispatchEvent(new Event('input'));
+    game.tick();
+    if (trigger === 'automatic') game.setHidden(true);
+    game.staleEvent();
+    if (trigger === 'manual') game.staleAction('reload');
+    else game.setHidden(false);
+
+    assert.equal(game.reloads, 0);
+    assert.equal(writes.length, 1);
+    assert.equal(game.draft().fields.name, 'Before image selection');
+    assert.equal(game.editor.elements.name.value, 'Latest edit');
+    assert.equal(game.staleButton('export').hidden, true);
+    assert.equal(game.staleButton('reload').disabled, true);
+
+    resolve();
+    await settle();
+    game.tick();
+    assert.deepEqual(game.draft().artwork.image, { mode: 'photo', data: 'data:image/jpeg;base64,bmV3LWltYWdl' });
+    assert.equal(game.draft().fields.name, 'Latest edit');
+    assert.ok(writes.slice(1).every(draft => draft.artwork.image));
+    if (trigger === 'manual') {
+      assert.equal(game.reloads, 0);
+      assert.equal(game.staleButton('reload').disabled, false);
+      game.staleAction('reload');
+    }
+    assert.equal(game.reloads, 1);
+    assert.deepEqual(game.draftAtReload, game.draft());
+  });
+}
+
+test('a failed image decode uses the stale draft export or discard prompt', async () => {
+  const { promise, reject } = deferred();
+  const game = openWorkshop({ useReloadBridge: true, decode: () => promise, language: 'en' });
+  game.open();
+  game.editor.elements.name.value = 'Keep this text';
+  game.paste();
+  game.setHidden(true);
+  game.staleEvent();
+  game.setHidden(false);
+  assert.equal(game.reloads, 0);
+
+  reject(new Error('Invalid image'));
+  await settle();
+  game.tick();
+  assert.equal(game.reloads, 0);
+  assert.equal(game.rawDraft, undefined);
+  assert.match(game.staleText(), /could not be saved/);
+  assert.equal(game.staleButton('reload').hidden, true);
+  assert.equal(game.staleButton('discard').hidden, false);
+  game.staleAction('export');
+  assert.equal(JSON.parse(await game.download.text()).fields.name, 'Keep this text');
+});
+
+for (const succeeded of [true, false]) {
+  test(`persisted pageshow settles a stale draft after image decode ${succeeded ? 'succeeds' : 'fails'}`, async () => {
+    const { promise, resolve, reject } = deferred();
+    const game = openWorkshop({ useReloadBridge: true, decode: () => promise });
+    game.open();
+    game.editor.elements.name.value = 'Keep this draft';
+    game.paste();
+    game.staleEvent();
+    game.staleAction('reload');
+    assert.equal(game.staleButton('reload').disabled, true);
+
+    if (succeeded) resolve();
+    else reject(new Error('Invalid image'));
+    await settle();
+    game.pagehide();
+    assert.equal(game.reloads, 0);
+    assert.equal(game.staleButton('reload').disabled, true);
+    game.pageshow(true);
+
+    if (succeeded) {
+      assert.equal(game.staleButton('reload').disabled, false);
+      assert.equal(game.staleButton('export').hidden, true);
+      assert.equal(game.draft().artwork.image.data, 'data:image/jpeg;base64,bmV3LWltYWdl');
+      game.staleAction('reload');
+      assert.deepEqual(game.draftAtReload, game.draft());
+    } else {
+      assert.equal(game.rawDraft, undefined);
+      assert.equal(game.staleButton('reload').hidden, true);
+      assert.equal(game.staleButton('export').hidden, false);
+      assert.equal(game.staleButton('discard').hidden, false);
+      assert.equal(game.staleButton('export').textContent, '导出草稿');
+      assert.equal(game.staleButton('discard').textContent, '放弃草稿并刷新');
+      game.staleAction('export');
+      assert.equal(JSON.parse(await game.download.text()).fields.name, 'Keep this draft');
+      game.confirmDiscard();
+      game.staleAction('discard');
+    }
+    assert.equal(game.reloads, 1);
+  });
 }
 
 test('workshop draft restores incomplete fields, talent choices and artwork after reload', async () => {

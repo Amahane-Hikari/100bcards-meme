@@ -106,6 +106,12 @@ check(`${memes.length + acg.length} unique custom cards (${memes.length} meme + 
   assert.deepEqual([...acgCats].sort(), ['Galgame', '二游', '动漫', '小说']);
 });
 
+const sandboxTime = Date.UTC(2026, 11, 4, 12);
+class SandboxDate extends Date {
+  constructor(...args) { super(...(args.length ? args : [sandboxTime])); }
+  static now() { return sandboxTime; }
+}
+
 function createSandbox(entries = []) {
   const storage = new Map(entries);
   const makeEl = (tag = 'div', id = '') => {
@@ -213,8 +219,8 @@ function createSandbox(entries = []) {
 
   const ctx = {
     console,
-    Math,
-    Date,
+    Math: Object.create(Math),
+    Date: SandboxDate,
     BigInt,
     Number,
     String,
@@ -275,11 +281,14 @@ function createSandbox(entries = []) {
     detectLang,setLang,paintLangButton,tr,nameOf,storage:localStorage,document,navigator,
     MEME_IDS,ACG_IDS,CUSTOM_IDS,PACK_KINDS,PACK_ART,NATION_ICONS,I18N,LANGS,ABILITIES,
     historicalFame,customTierOf,identityOf,snapshot,famousWish,pxFigure,filterAccepts,
-    drawFiltered,drawFromPack,personKey,giftSeal,save,load,validPack,keyTier,isCustomKey,ownedHistoricalStages,
+    drawFiltered,drawFromPack,personKey,giftSeal,save,load,storeSave,validPack,keyTier,isCustomKey,ownedHistoricalStages,
     marketState,rollShelf,SHELF_WEIGHTS,chestPack,CHEST_ODDS,goldNeed,goldTaken,claimGoldPack,SHELF_INTERVAL,BASE_CD,GOLD_CLAIM_INTERVAL,GIFT_DAILY_LIMIT,slotKey,
     currentSave:()=>save,HB:window.HB,FAMOUS_BY_NAME,idForTicket,TOTAL,HISTORICAL_BONUS,DRAW_WEIGHT,
     getMarketFree:()=>MARKET_FREE,setMarketFree,
-    activePending:()=>pending,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement,
+    activePending:()=>pending, pendingName:()=>pastName, createPending, parkPending, collectPendingPack, loadCollectedPerson,
+    finishReveal:()=>{pending=null;},
+    enterPastName:name=>{pastName=name;},
+    dramaScore,requiredDrama,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement,
     PX_VISUALS,CURATED_CATALOG,TROPHY_TRACKS,trophyStats
   };`;
   const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
@@ -288,10 +297,321 @@ function createSandbox(entries = []) {
   vm.runInContext(coreScript, ctx, { filename: 'custom-core (inline)' });
   vm.runInContext(instrumented, ctx, { filename: '100bcards.html' });
   vm.runInContext(workshopScript, ctx, { filename: 'workshop (inline)' });
-  return ctx.__TEST__;
+  return Object.assign(ctx.__TEST__, {
+    seedDraws(seed) {
+      const random = () => {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        return (seed >>> 0) / 2 ** 32;
+      };
+      ctx.Math.random = random;
+      ctx.crypto = {
+        subtle: webcrypto.subtle,
+        getRandomValues(values) {
+          for (let i = 0; i < values.length; i++) values[i] = random() * 2 ** 32;
+          return values;
+        },
+      };
+    },
+  });
 }
 
 const T = createSandbox();
+const archiveKey = 'human-archive-pixel-2';
+const savedArchive = game => JSON.parse(game.storage.getItem(archiveKey));
+const bootArchive = save => createSandbox([[archiveKey, JSON.stringify({ baseLimited: true, ...save })]]);
+
+function assertPendingRoundTrip(game, person, saved) {
+  assert.deepEqual(savedArchive(game).pending, saved);
+  assert.deepEqual(JSON.parse(JSON.stringify(game.currentSave().pending)), saved);
+  const active = game.activePending();
+  assert.ok(active, 'Startup should retain the pre-drawn card');
+  assert.equal(game.personKey(active), saved.cards[0]);
+  assert.equal(active.wishId, person.wishId);
+  assert.equal(active.wish, person.wish);
+  game.createPending();
+  const collected = game.collectPendingPack();
+  assert.equal(game.personKey(collected), saved.cards[0]);
+  assert.equal(collected.wishId, person.wishId);
+  assert.equal(collected.wish, person.wish);
+  assert.ok(savedArchive(game).keys.includes(saved.cards[0]));
+  const restored = game.loadCollectedPerson(saved.cards[0]);
+  assert.equal(restored.wishId, person.wishId);
+  assert.equal(restored.wish, person.wish);
+}
+
+check('Full startup and opening preserve a parked basic draw after the drama threshold rises', () => {
+  const game = bootArchive({
+    keys: ['1:20'], draws: 1, currentPack: 'base:1', packs: { 'base:1': 1, 'cn:1': 1 },
+    drama: { left: [2, 5], targets: [7, 9], queue: [] },
+  });
+  game.seedDraws(1);
+  game.createPending();
+  const person = game.activePending(), saved = savedArchive(game).pending;
+  assert.ok(person.wish);
+  assert.ok(game.dramaScore(person) < 7);
+  assert.equal(game.requiredDrama(game.currentSave().drama), 0);
+
+  game.parkPending();
+  game.currentSave().currentPack = 'cn:1';
+  game.createPending();
+  game.collectPendingPack();
+  const returned = bootArchive(savedArchive(game));
+  assert.equal(returned.requiredDrama(returned.currentSave().drama), 7);
+  assert.deepEqual(savedArchive(returned).parked['base:1'], saved);
+  assert.equal(returned.currentSave().currentPack, 'base:1');
+  returned.createPending();
+  assertPendingRoundTrip(bootArchive(savedArchive(returned)), person, saved);
+});
+
+check('Full startup and opening preserve a basic historical UR with zero drama at threshold nine', () => {
+  const game = bootArchive({
+    keys: ['1:20'], draws: 1, currentPack: 'base:1', packs: { 'base:1': 1 },
+    drama: { left: [2, 1], targets: [7, 9], queue: [] }, level: { lv: 100, charge: 0 }, urPity: 500,
+  });
+  game.seedDraws(2);
+  game.createPending();
+  const person = game.activePending();
+  assert.equal(game.requiredDrama(game.currentSave().drama), 9);
+  assert.equal(person.tier, 4);
+  assert.ok(person.historical);
+  assert.equal(game.dramaScore(person), 0);
+  assertPendingRoundTrip(bootArchive(savedArchive(game)), person, savedArchive(game).pending);
+});
+
+check('Full startup and opening retain a basic pre-drawn R despite the first-draw N rule', () => {
+  const pack = 'base:1';
+  const person = T.loadCollectedPerson('86867263051:164');
+  assert.equal(person.tier, 1);
+  const pending = { cards: [T.personKey(person)], queue: [], pack, rest: [], wishId: person.wishId };
+  assertPendingRoundTrip(bootArchive({ pending, currentPack: pack, packs: { [pack]: 1 } }), person, pending);
+});
+
+check('Full startup and opening preserve a repeated past-life wish ID and text', () => {
+  const first = bootArchive({ currentPack: 'past:1', packs: { 'past:1': 2 } });
+  first.enterPastName('Lin');
+  first.createPending();
+  const previous = first.collectPendingPack();
+  const second = bootArchive(savedArchive(first));
+  second.enterPastName('Lin');
+  second.createPending();
+  const person = second.activePending(), saved = savedArchive(second).pending;
+  assert.ok(person.wish);
+  assert.equal(person.wishId, previous.wishId);
+  assert.ok(second.currentSave().wishHistory.includes(saved.wishId));
+  assertPendingRoundTrip(bootArchive(savedArchive(second)), person, saved);
+
+  for (const wishId of [undefined, -1]) {
+    const legacy = bootArchive({ ...savedArchive(second), pending: { ...saved, wishId } });
+    const fallback = legacy.activePending();
+    assert.notEqual(fallback.wishId, saved.wishId);
+    assert.ok(fallback.wish);
+    assert.equal(legacy.collectPendingPack().wish, fallback.wish);
+  }
+});
+
+for (const pack of ['cn:3', 'asia:3']) {
+  check(`Full startup and opening preserve a pre-drawn multi-card region pack (${pack})`, () => {
+    const game = bootArchive({ currentPack: pack, packs: { [pack]: 1 } });
+    game.seedDraws(1);
+    game.createPending();
+    const person = game.activePending(), saved = savedArchive(game).pending;
+    assert.equal(saved.rest.length, 2);
+    const booted = bootArchive(savedArchive(game));
+    assertPendingRoundTrip(booted, person, saved);
+    const collected = savedArchive(booted);
+    for (const card of saved.rest) {
+      assert.ok(collected.keys.includes(card.key));
+      assert.equal(booted.loadCollectedPerson(card.key).wishId, card.wishId);
+    }
+  });
+}
+
+check('D1: Full startup round-trips 81 distinct parked market packs', () => {
+  const game = bootArchive({ keys: ['1:20'], draws: 1 });
+  game.seedDraws(1);
+  const packs = new Set();
+  for (let i = 0; i < 1000 && packs.size < 81; i++) {
+    for (const pack of game.rollShelf()) packs.add(pack);
+  }
+  const selected = [...packs].slice(0, 81);
+  assert.equal(selected.length, 81);
+  const save = game.currentSave();
+  save.packs = Object.fromEntries(selected.map(pack => [pack, 1]));
+  for (const pack of selected) {
+    save.currentPack = pack;
+    game.createPending();
+    game.parkPending();
+  }
+  assert.equal(game.storeSave(), true);
+  const parked = savedArchive(game).parked;
+  assert.equal(Object.keys(parked).length, 81);
+  const reloaded = bootArchive(savedArchive(game));
+  assert.equal(Object.keys(reloaded.currentSave().parked).length, 81);
+  assert.equal(reloaded.storeSave(), true);
+  const restored = savedArchive(reloaded).parked;
+  assert.deepEqual(Object.keys(restored), Object.keys(parked));
+  for (const pack of selected) {
+    assert.equal(parked[pack].rest.length, Number(pack.split(':')[1]) - 1, pack);
+    assert.deepEqual(restored[pack], parked[pack], pack);
+  }
+});
+
+check('D2: Full startup and collection match legacy five-key and missing-tail saves', () => {
+  const keys = ['1:20', '2:21', '3:22', '4:23', '5:24'];
+  // Expected collection keys come from running these saves on 6d64b50 with the same seed.
+  for (const [pack, pending, expected] of [
+    ['base:1', { cards: keys }, ['1:20']],
+    ['base:3', { cards: keys.slice(0, 1), pack: 'base:3' }, ['1:20', '1910356759:502', '79455805291:399']],
+  ]) {
+    const game = bootArchive({
+      keys: [], draws: 1, packs: { [pack]: 1 }, currentPack: pack, pending,
+      drama: { left: [3, 5], targets: [7, 9], queue: [] },
+    });
+    assert.deepEqual([...game.currentSave().pending.cards], ['1:20']);
+    if (pack === 'base:3') assert.equal(game.currentSave().pending.rest, undefined);
+    assert.equal(game.storeSave(), true);
+    const reloaded = bootArchive(savedArchive(game));
+    reloaded.seedDraws(1);
+    reloaded.createPending();
+    assert.equal(reloaded.personKey(reloaded.collectPendingPack()), '1:20');
+    assert.deepEqual(savedArchive(reloaded).keys, expected);
+    assert.deepEqual(savedArchive(reloaded).packs, {});
+  }
+});
+
+check('D3: Full startup drops a misplaced Asia pack and preserves inventory on collection', () => {
+  const packs = { 'asia:3': 1, 'cn:3': 1, 'base:1': 1 };
+  const game = bootArchive({ keys: ['1:20'], draws: 1, packs, currentPack: 'asia:3' });
+  game.seedDraws(1);
+  game.createPending();
+  const asia = savedArchive(game).pending;
+  game.parkPending();
+  game.currentSave().currentPack = 'base:1';
+  game.createPending();
+  const base = savedArchive(game).pending;
+  const { pack: omitted, ...legacyAsia } = asia;
+  const reloaded = bootArchive({
+    ...savedArchive(game), currentPack: 'cn:3', pending: null,
+    parked: { 'cn:3': asia, 'asia:3': legacyAsia, 'base:1': base },
+  });
+  assert.equal(reloaded.storeSave(), true);
+  const restored = savedArchive(reloaded);
+  assert.equal(restored.parked['cn:3'], undefined);
+  assert.deepEqual(restored.parked['asia:3'], asia);
+  assert.deepEqual(restored.parked['base:1'], base);
+  assert.deepEqual(restored.packs, packs);
+  reloaded.currentSave().currentPack = 'base:1';
+  reloaded.createPending();
+  assert.equal(reloaded.personKey(reloaded.collectPendingPack()), base.cards[0]);
+  assert.deepEqual(savedArchive(reloaded).packs, { 'asia:3': 1, 'cn:3': 1 });
+  reloaded.finishReveal();
+  reloaded.currentSave().currentPack = 'asia:3';
+  reloaded.createPending();
+  assert.equal(reloaded.personKey(reloaded.collectPendingPack()), asia.cards[0]);
+  assert.deepEqual(savedArchive(reloaded).packs, { 'cn:3': 1 });
+});
+
+check('D4: Active and parked queues cannot feed ACG or workshop cards into a basic pack', () => {
+  const pack = 'cn:3';
+  const game = bootArchive({ keys: ['1:20'], draws: 1, packs: { [pack]: 1, 'base:1': 1 }, currentPack: pack });
+  const custom = game.HB.custom.upsert({ name: '队列测试', birthYear: 2000, age: 240, life: null,
+    female: false, role: '画家', region: '中国', tier: 4, attr: [50, 50, 50, 50, 50, 50], tags: [] });
+  game.seedDraws(1);
+  game.createPending();
+  const archive = savedArchive(game);
+  const acgKey = `${acg[0].id}:240`, customKey = `${custom.id}:${custom.age}`, historicalKey = `${memes[0].id}:240`;
+  const registry = '100b-custom-cards-v1';
+  const forbidden = [[acg[0].id, acgKey], [custom.id, customKey]];
+
+  for (const [index, [id, key]] of forbidden.entries()) {
+    const queue = [key, forbidden[1 - index][1], historicalKey];
+    if (index === 1) queue.push({ toString: null, valueOf: null });
+    const record = { ...archive.pending, queue, rest: archive.pending.rest.map(card => ({ ...card, queue })) };
+    const placement = index === 0 ? { pending: record } : { pending: null, parked: { [pack]: record } };
+    const reloaded = createSandbox([
+      [archiveKey, JSON.stringify({ ...archive, ...placement })], [registry, game.storage.getItem(registry)],
+    ]);
+    reloaded.createPending();
+    const pending = JSON.parse(JSON.stringify(reloaded.currentSave().pending));
+    assert.deepEqual(pending.cards, archive.pending.cards);
+    assert.deepEqual(pending.rest.map(card => card.key), archive.pending.rest.map(card => card.key));
+    for (const card of [pending, ...pending.rest]) assert.deepEqual(card.queue, [historicalKey]);
+    reloaded.collectPendingPack();
+    assert.deepEqual(savedArchive(reloaded).drama.queue, [historicalKey]);
+
+    reloaded.finishReveal();
+    const save = reloaded.currentSave();
+    save.drama.left = [3, 5];
+    save.level.lv = 100;
+    save.urPity = 500;
+    reloaded.seedDraws(1);
+    // With the same rarity roll, an unfiltered queue would actually select the injected card.
+    assert.equal(reloaded.drawFromPack('base:1', { ...save.drama, queue: [key] }).person.id, id);
+    reloaded.seedDraws(1);
+    reloaded.createPending();
+    const person = reloaded.collectPendingPack();
+    assert.equal(person.tier, 4);
+    assert.ok(!forbidden.some(([id]) => id === person.id));
+  }
+});
+
+check('Full startup discards malformed pending cards, packs, queues and tails before opening', () => {
+  const pack = 'base:3';
+  const game = bootArchive({ currentPack: pack, packs: { [pack]: 1 } });
+  game.seedDraws(1);
+  game.createPending();
+  const archive = savedArchive(game), { pending } = archive;
+  for (const invalid of [
+    { ...pending, cards: ['invalid'] },
+    { ...pending, pack: 'invalid:3' },
+    { ...pending, queue: 'invalid' },
+    { ...pending, rest: [{ ...pending.rest[0], key: 'invalid' }, pending.rest[1]] },
+    { ...pending, rest: [{ ...pending.rest[0], queue: null }, pending.rest[1]] },
+    { ...pending, rest: pending.rest.slice(0, 1) },
+    { ...pending, rest: [] },
+    { ...pending, rest: null },
+  ]) {
+    const reloaded = bootArchive({ ...archive, pending: invalid, parked: { [pack]: invalid } });
+    assert.equal(reloaded.activePending(), null);
+    assert.equal(reloaded.currentSave().pending, null);
+    assert.equal(reloaded.currentSave().parked[pack], undefined);
+    reloaded.seedDraws(1);
+    reloaded.createPending();
+    assert.ok(reloaded.activePending());
+    reloaded.collectPendingPack();
+    assert.equal(savedArchive(reloaded).draws, 1);
+  }
+});
+
+check('Full startup and opening preserve a pre-drawn China card and wish when drama pity is due', () => {
+  const key = '35979351518:256', pack = 'cn:1', store = 'human-archive-pixel-2';
+  const person = T.loadCollectedPerson(key);
+  const pending = { cards: [key], queue: [], pack, wishId: person.wishId, rest: [] };
+  const drama = { left: [1, 5], targets: [7, 9], queue: [] };
+  assert.ok(T.PACK_KINDS.cn.filter);
+  assert.ok(person.wish);
+  const booted = createSandbox([[store, JSON.stringify({
+    keys: ['1:20'], draws: 9, packs: { [pack]: 1 }, currentPack: pack, pending, drama,
+  })]]);
+  assert.equal(booted.requiredDrama(booted.currentSave().drama), 7);
+  assert.ok(booted.dramaScore(person) < 7);
+  assertPendingRoundTrip(booted, person, pending);
+});
+
+check('Full startup preserves the first namesake pack R card, wish and entered name', () => {
+  const key = '86867263051:164', pack = 'namesake:1', store = 'human-archive-pixel-2';
+  const person = T.loadCollectedPerson(key);
+  assert.equal(person.tier, 1);
+  assert.ok(person.wish);
+  const pending = { cards: [key], queue: [], pack, wishId: person.wishId, name: '张小明', rest: [] };
+  const booted = createSandbox([[store, JSON.stringify({
+    keys: [], draws: 0, packs: { [pack]: 1 }, currentPack: pack, pending,
+  })]]);
+  assert.equal(booted.pendingName(), pending.name);
+  assertPendingRoundTrip(booted, person, pending);
+});
 
 for (const [kind, cards] of [['acg', acg], ['meme', memes]]) {
   check(`Full startup preserves the first ${kind} pack's pre-drawn card and wish`, () => {
@@ -304,16 +624,13 @@ for (const [kind, cards] of [['acg', acg], ['meme', memes]]) {
     const booted = createSandbox([[key, JSON.stringify({
       keys: [], draws: 0, packs: { [pack]: 1 }, currentPack: pack, pending: saved, sound: false,
     })]]);
-    assert.equal(booted.personKey(booted.activePending()), saved.cards[0]);
-    assert.equal(booted.activePending().wishId, saved.wishId);
     assert.ok(person.wish);
-    assert.equal(booted.activePending().wish, person.wish);
     assert.equal(booted.currentSave().currentPack, pack);
-    assert.deepEqual(JSON.parse(JSON.stringify(booted.currentSave().pending)), saved);
     const persisted = JSON.parse(booted.storage.getItem(key));
     assert.equal(persisted.sound, true, 'Startup wrote the save back to storage');
     assert.equal(persisted.currentPack, pack);
     assert.deepEqual(persisted.pending, saved);
+    assertPendingRoundTrip(booted, person, saved);
   });
 }
 
