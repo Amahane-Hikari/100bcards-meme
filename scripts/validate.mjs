@@ -798,10 +798,10 @@ check('Market uses 5m slots, a 2m basic pack cooldown and unlimited daily gifts'
   assert.equal(T.SHELF_INTERVAL, 5 * 60 * 1000);
   assert.equal(T.BASE_CD, 2 * 60 * 1000);
   assert.equal(T.GIFT_DAILY_LIMIT, Infinity);
-  assert.deepEqual([...T.SHELF_WEIGHTS.map(w => w[0])], [27, 11, 10, 2]);
-  assert.deepEqual([...T.CHEST_ODDS.map(w => w[1])], [50, 18, 11, 16, 5]);
-  assert.equal(T.PACK_KINDS.meme.shelfWeight, 3);
-  assert.equal(T.PACK_KINDS.acg.shelfWeight, 3);
+  assert.deepEqual([...T.SHELF_WEIGHTS.map(w => w[0])], [20, 10, 18, 2]);
+  assert.deepEqual([...T.CHEST_ODDS.map(w => w[1])], [36, 14, 10, 35, 5]);
+  assert.equal(T.PACK_KINDS.meme.shelfWeight, 6);
+  assert.equal(T.PACK_KINDS.acg.shelfWeight, 6);
   let memeSlots = 0, acgSlots = 0;
   for (let i = 0; i < 600; i++) {
     const offers = T.rollShelf();
@@ -811,14 +811,14 @@ check('Market uses 5m slots, a 2m basic pack cooldown and unlimited daily gifts'
       if (o === 'acg:1') acgSlots++;
     }
   }
-  assert.ok(memeSlots > 90 && acgSlots > 90, `Expected boosted meme/acg shelf slots, got meme=${memeSlots}, acg=${acgSlots}`);
+  assert.ok(memeSlots > 200 && acgSlots > 200, `Expected generous meme/acg shelf slots, got meme=${memeSlots}, acg=${acgSlots}`);
   let chestMeme = 0, chestAcg = 0;
   for (let i = 0; i < 2000; i++) {
     const key = T.chestPack();
     if (key === 'meme:1') chestMeme++;
     if (key === 'acg:1') chestAcg++;
   }
-  assert.ok(chestMeme > 40 && chestAcg > 40, `Expected meme/acg drops from level chests, got meme=${chestMeme}, acg=${chestAcg}`);
+  assert.ok(chestMeme > 140 && chestAcg > 140, `Expected generous meme/acg drops from level chests, got meme=${chestMeme}, acg=${chestAcg}`);
   const slot = 1234, now = slot * T.SHELF_INTERVAL;
   assert.equal(T.slotKey(now - 1), '5m#1233');
   const saved = T.load({ keys: [], market: {

@@ -10701,8 +10701,8 @@ PACK_KINDS.earlymodern={name:'近代包',groups:null,weights:BASE_CARD_WEIGHTS,l
 PACK_KINDS.modern={name:'现代包',groups:null,weights:BASE_CARD_WEIGHTS,lon:null,sky:'oceania',filter:{from:1900,to:null},shelf:'normal'};
 PACK_KINDS.superRare={name:'超稀有包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple'};
 PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};
-PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:3,curated:true,filter:{ids:MEME_IDS}};
-PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:3,curated:true,filter:{ids:ACG_IDS}};
+PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:6,curated:true,filter:{ids:MEME_IDS}};
+PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:6,curated:true,filter:{ids:ACG_IDS}};
 // Themed packs: a filter on the person as they are on the card (age, sex, an attribute, a trade).
 {const themed=(key,name,filter)=>{PACK_KINDS[key]={name,groups:null,weights:BASE_CARD_WEIGHTS,lon:null,sky:'base',filter,shelf:'normal'};},attr=i=>p=>p.attributes[i].score>=85;
   themed('kid','儿童包',{age:[36,143]});themed('youth','青年包',{age:[216,419]});themed('elder','老人包',{age:[780,1500]});
@@ -13977,7 +13977,7 @@ const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padSta
 const SHELF_INTERVAL=5*60*1000;
 const shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);
 const slotKey=now=>'5m#'+shelfSlot(now);
-const SHELF_WEIGHTS=[[27,'normal'],[11,'blue'],[10,'purple'],[2,'gold']];
+const SHELF_WEIGHTS=[[20,'normal'],[10,'blue'],[18,'purple'],[2,'gold']];
 const shelfKinds=shelf=>Object.keys(PACK_KINDS).filter(k=>PACK_KINDS[k].shelf===shelf);
 const SHELF_TIER={normal:0,blue:1,purple:2,gold:3};
 const shelfOf=key=>packKind(key).shelf??'normal';
@@ -14731,7 +14731,7 @@ function renderChest(){
   if(chestSeen!==null&&n>chestSeen){levelChest.classList.remove('got');void levelChest.offsetWidth;levelChest.classList.add('got');setTimeout(()=>levelChest.classList.remove('got'),620);}
   chestSeen=n;
 }
-const CHEST_ODDS=[['base',50],['normal',18],['blue',11],['purple',16],['gold',5]];
+const CHEST_ODDS=[['base',36],['normal',14],['blue',10],['purple',35],['gold',5]];
 function chestPack(){
   let x=Math.random()*100,cat='base';
   for(const [c,w] of CHEST_ODDS){if((x-=w)<0){cat=c;break;}}

@@ -264,13 +264,13 @@ out = replaceOnce(
   'NATION_ICONS.acg starlight emblem'
 );
 
-// 1m. Add PACK_KINDS.meme & PACK_KINDS.acg (with 3x purple-shelf pool weight across 10 purple packs)
+// 1m. Add PACK_KINDS.meme & PACK_KINDS.acg (with 6x purple-shelf pool weight across 10 purple packs)
 out = replaceOnce(
   out,
   `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};`,
   `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};\n` +
-    `PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:3,curated:true,filter:{ids:MEME_IDS}};\n` +
-    `PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:3,curated:true,filter:{ids:ACG_IDS}};`,
+    `PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:6,curated:true,filter:{ids:MEME_IDS}};\n` +
+    `PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',shelfWeight:6,curated:true,filter:{ids:ACG_IDS}};`,
   'PACK_KINDS.meme & PACK_KINDS.acg'
 );
 
@@ -370,12 +370,12 @@ out = replaceOnce(
   'Market shelf interval and compatible slot key'
 );
 
-// 1q-2. Slightly boost purple tier and give meme/acg packs 3x weight within the 10-pack purple shelf pool
-//       (each goes from 1.2% -> 4.3% per slot, ~7% -> ~23.3% per 6-slot shelf; other 8 purple packs ~1.43% unchanged).
+// 1q-2. Boost purple tier and give meme/acg packs 6x weight within the 10-pack purple shelf pool
+//       (each ~10.8% per slot, ~50% per 6-slot shelf; at least one of meme/acg ~77% per refresh).
 out = replaceOnce(
   out,
   `const SHELF_WEIGHTS=[[30,'normal'],[12,'blue'],[6,'purple'],[2,'gold']];`,
-  `const SHELF_WEIGHTS=[[27,'normal'],[11,'blue'],[10,'purple'],[2,'gold']];`,
+  `const SHELF_WEIGHTS=[[20,'normal'],[10,'blue'],[18,'purple'],[2,'gold']];`,
   'Market shelf tier weights'
 );
 out = replaceOnce(
@@ -385,11 +385,11 @@ out = replaceOnce(
   'Market weighted shelf kind pick'
 );
 
-// 1q-3. Let level-up chests drop meme & ACG packs noticeably (purple 5% -> 16%, weighted 3x -> ~3.4% each, ~6.9% combined)
+// 1q-3. Let level-up chests drop meme & ACG packs generously (purple 35%, weighted 6x -> 10.5% each, 21% combined)
 out = replaceOnce(
   out,
   `const CHEST_ODDS=[['base',60],['normal',20],['blue',10],['purple',5],['gold',5]];`,
-  `const CHEST_ODDS=[['base',50],['normal',18],['blue',11],['purple',16],['gold',5]];`,
+  `const CHEST_ODDS=[['base',36],['normal',14],['blue',10],['purple',35],['gold',5]];`,
   'Level-up chest odds'
 );
 out = replaceOnce(
