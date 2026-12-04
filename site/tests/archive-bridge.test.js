@@ -342,7 +342,9 @@ test('restores legacy pack state and preserves an independent startup market sna
   assert.deepEqual(plain(save.packs),{'cnRare:3':2,'meme:1':1,'base:1':10});
   assert.equal(save.currentPack,'meme:1');
   assert.equal(save.pending.pack,'meme:1');
-  assert.equal(save.parked['asia:5'].pack,'base:1');
+  assert.equal(save.parked['asia:5'].pack,'asia:5');
+  assert.deepEqual(plain(save.parked['asia:5'].cards),['1:20']);
+  assert.equal(save.parked['asia:5'].rest,undefined);
   assert.deepEqual(plain(save.market.offers),validOffers);
   assert.equal(save.market.goldClaimLevel,20);
   save.market.slot='new-slot';

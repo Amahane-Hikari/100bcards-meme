@@ -183,6 +183,14 @@ function validKey(key,registry=customCards){
     `    const urPity=readUrPity(raw.urPity,keys,gifted);`,
     `    const urPity=readUrPity(raw.urPity,nativeKeys,gifted);`,
   );
+  patch("screen drama queue keys before reading their IDs",
+    `  return Array.isArray(keys)?keys.filter(key=>{const id=Number(String(key).split(':')[0]);return validKey(key)&&historicalById.has(id)&&!ACG_IDS.has(id);}):[];`,
+    `  return Array.isArray(keys)?keys.filter(key=>{
+    if(!validKey(key))return false;
+    const id=idFromKey(key);
+    return historicalById.has(id)&&!ACG_IDS.has(id);
+  }):[];`,
+  );
   patch("restore pre-drawn packs independently of current draw conditions",
     `    // a pre-drawn pack keeps all of its cards, so neither a reload nor a detour can redraw it
     const readPending=p=>validPack(p?.cards)?{cards:p.cards.slice(0,1),queue:validDramaQueue(p.queue),name:typeof p.name==='string'?p.name.slice(0,20):undefined,wishId:p.wishId,pack:validPackKey(p.pack)?p.pack:'base:1',
@@ -200,22 +208,25 @@ function validKey(key,registry=customCards){
       }
     }`,
     `    // Pre-drawn packs have already passed the draw rules, even if the player's state has since changed.
-    const validPendingQueue=queue=>Array.isArray(queue)&&queue.every(key=>validKey(key));
-    const readPending=p=>{
-      if(!validPack(p?.cards)||p.cards.length!==1)return null;
-      // Older single-card saves omit pack, queue or rest.
-      const {pack=BASIC_PACK,queue=[],rest=[],wishId}=p;
-      if(!validPackKey(pack)||!validPendingQueue(queue)||!Array.isArray(rest)||rest.length!==packCards(pack)-1)return null;
-      if(!rest.every(card=>card&&validPack([card.key])&&validPendingQueue(card.queue)&&
-        Number.isInteger(card.tier)&&card.tier>=0&&card.tier<RARITIES.length))return null;
+    const readPending=(p,slot)=>{
+      if(!validPack(p?.cards))return null;
+      const {pack=slot??BASIC_PACK,queue=[],wishId}=p;
+      if(!validPackKey(pack)||(slot!==undefined&&pack!==slot)||!Array.isArray(queue))return null;
+      // The old five-key format keeps its first key. An omitted tail uses the legacy draw-on-claim path.
+      const tailSize=packCards(pack)-1;
+      const {rest=tailSize===0?[]:undefined}=p;
+      if(rest!==undefined&&(!Array.isArray(rest)||rest.length!==tailSize||
+        !rest.every(card=>card&&validPack([card.key])&&Array.isArray(card.queue)&&
+          Number.isInteger(card.tier)&&card.tier>=0&&card.tier<RARITIES.length)))return null;
       if(p.name!==undefined&&(typeof p.name!=='string'||p.name.length>20))return null;
       const person=loadPerson(p.cards[0]);
       const restored=validWish(wishId)&&applyWish(person,wishId).wishId===wishId
         ? wishId : availableWish(person,new Set(wishHistory)).wishId;
-      return {...p,pack,queue,rest,wishId:restored};
+      return {...p,cards:p.cards.slice(0,1),pack,queue:validDramaQueue(queue),
+        rest:rest?.map(card=>({...card,queue:validDramaQueue(card.queue)})),wishId:restored};
     };
     const pending=readPending(raw.pending);
-    const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p)]).filter(([,p])=>p).slice(0,80));`,
+    const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p,k)]).filter(([,p])=>p));`,
   );
   patch("publish successful saves and exclude custom keys from pity",
     `    hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
