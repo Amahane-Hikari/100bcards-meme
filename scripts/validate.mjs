@@ -855,6 +855,22 @@ check('drawFiltered() on PACK_KINDS.meme and PACK_KINDS.acg never stalls or drop
     T.save.keys.length = 0;
     T.save.keys.push(...origKeys);
     assert.ok(elapsed < 1000, `drawFiltered(${label}) took too long: ${elapsed}ms`);
+
+    // Duplicate-free guarantee: first N draws yield all N distinct characters, then (N+1)th gracefully draws another age.
+    T.save.keys.length = 0;
+    const seenIds = new Set();
+    for (let i = 0; i < list.length; i++) {
+      const card = T.drawFiltered(kind, kind.weights, 10, false);
+      assert.ok(idSet.has(card.id), `Non-${label} card in full sweep: ${card.id}`);
+      assert.equal(seenIds.has(card.id), false, `Duplicate ${label} character drawn before completion: ${card.name} (${card.id}) at draw #${i + 1}`);
+      seenIds.add(card.id);
+      T.save.keys.push(T.personKey(card));
+    }
+    assert.equal(seenIds.size, list.length, `Expected all ${list.length} unique ${label} characters`);
+    const extra = T.drawFiltered(kind, kind.weights, 10, false);
+    assert.ok(idSet.has(extra.id), `Post-completion ${label} draw returned non-${label} card`);
+    T.save.keys.length = 0;
+    T.save.keys.push(...origKeys);
   }
 });
 
