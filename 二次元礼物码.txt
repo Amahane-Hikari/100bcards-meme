@@ -1,4 +1,4 @@
-二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 100 位角色）
+二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 108 位角色）
 用法：游戏首页最下面的「礼物」按钮 → 粘贴代码 → 领取。每天不限次数；已经有的卡不能再领。
 
 ── 动漫 (25 张) ──
@@ -55,7 +55,7 @@
 [SR ] 雪之下雪乃《我的青春恋爱物语果然有问题》　 18岁  ZEYWW-KCDW4-3VG75-DCJHF-YMGCJ
 [SR ] 樱岛麻衣《青春猪头少年》　　　 18岁  GHVCN-6Q7AK-NUCGD-VD4LU-4S7C8
 
-── 二游 (25 张) ──
+── 二游 (27 张) ──
 [UR ] 阿米娅《明日方舟》　　　　　　 18岁  76QPV-NT4LR-4YAW8-P45UB-7NQGT
 [UR ] 芙宁娜《原神》　　　　　　　　 18岁  SARPD-JTJQ3-PJWHY-ZMPEN-3JBC8
 [UR ] 玛修·基列莱特《Fate/Grand Order》　 18岁  ZHL8M-MCFS3-Q2MEQ-AQ2ZB-EG8VT
@@ -69,6 +69,7 @@
 [SSR] 流萤《崩坏：星穹铁道》　　　　 18岁  UPHR2-2YVLK-MZ5CP-7N2ZJ-4RPZ2
 [SSR] 砂狼白子《碧蓝档案》　　　　　 18岁  9T5HZ-SYNL4-5XEL6-B8LE9-FZ9B9
 [SSR] 圣园未花《碧蓝档案》　　　　　 18岁  HBJS3-V8HKK-37F2Z-S95WA-N7L3D
+[SSR] 天童爱丽丝《碧蓝档案》　　　　 18岁  R9JXS-D8VNL-72THX-3PWQR-PBZYM
 [SSR] 钟离《原神》　　　　　　　　　 23岁1个月  KD2RN-ZBBJK-MBU55-AV2EA-RXW69
 [SR ] 丹恒《崩坏：星穹铁道》　　　　 18岁  JFLHC-7HUHV-VVGDS-AM3AR-HC42N
 [SR ] 胡桃《原神》　　　　　　　　　 18岁  PGYWR-RRBAQ-ZN8BW-WFBKU-V7RKT
@@ -81,26 +82,33 @@
 [SR ] 小鸟游星野《碧蓝档案》　　　　 18岁  V9H3J-GT388-WK34P-R2K5H-N2GNL
 [SR ] 星见雅《绝区零》　　　　　　　 18岁  DJQ6T-CNXJ6-SSA3K-D932A-H3PN5
 [SR ] 银灰《明日方舟》　　　　　　　 18岁1个月  PU9HM-VK3HR-MM753-8CKT8-NAAUY
+[SR ] 银镜伊织《碧蓝档案》　　　　　 18岁  HB7XL-7GD3D-8KCGZ-XMSSH-FXXUN
 
-── Galgame (25 张) ──
+── Galgame (31 张) ──
 [UR ] 阿尔托莉雅·潘德拉贡《Fate/stay night》　 19岁  8JTF3-9D349-J5US4-QQL9Q-WZTYF
 [UR ] 古河渚《CLANNAD》　　　　　　　 18岁  KTSX4-N6XDW-GEQAN-Q32TN-ER79Y
 [UR ] 间桐樱《Fate/stay night》　　　 18岁  W5DCG-23ZYQ-5HRV4-4U4WC-9ELL4
 [UR ] 牧濑红莉栖《命运石之门》　　　 18岁  XXGRS-6WQLB-HFLX8-VAR5A-ERUYZ
 [UR ] 神尾观铃《AIR》　　　　　　　　 18岁  E939Q-QWD37-XL678-WQSV5-SN2PW
 [SSR] 爱尔奎特·布伦史塔德《月姬》　　 19岁10个月  DT2UN-U86CD-RUA9Z-KP62B-JWYGW
+[SSR] 白雪乃爱《天使☆嚣嚣 RE-BOOT!》　 18岁  PF2Z9-LJD3P-56LEC-3926D-ZQPUZ
 [SSR] 坂上智代《CLANNAD》　　　　　　 18岁  LJL8C-Z4678-ZRN24-FM8LZ-EETHA
 [SSR] 丛雨《千恋＊万花》　　　　　　 18岁  F9LRH-BXN6J-72S5X-ER5JX-R2YH8
 [SSR] 冬马和纱《白色相簿2》　　　　　 18岁  AJTDA-J6HTJ-29U7D-KRFA3-G5XZ4
+[SSR] 二阶堂真红《五彩斑斓的世界》　 18岁  JHNRG-77LRG-MLE3G-CES6K-NTGQK
+[SSR] 风又音理《星空列车与白的旅行》　 18岁  937NY-55Y75-2JA9Z-ZHJS8-ZCS8M
 [SSR] 冈部伦太郎《命运石之门》　　　 18岁  V23QX-TP63V-SZCNU-D8PAJ-XZDL8
 [SSR] 绫地宁宁《魔女的夜宴》　　　　 18岁  8XU5E-K5VQQ-X3TTG-NZ5QU-L3Z3A
+[SSR] 诺瓦《星空列车与白的旅行》　　 18岁  ZHUHW-DUKTM-U8JU6-D45MP-XGR76
 [SSR] 沙耶《沙耶之歌》　　　　　　　 18岁  HDZS9-EGY63-PJMAG-L7XB6-5GXKW
+[SSR] 因幡巡《魔女的夜宴》　　　　　 18岁  2MGEA-GYWUX-EN6CQ-YZ55M-HZ4MQ
 [SSR] 远坂凛《Fate/stay night》　　　 18岁  QQWLX-HNNYS-UMGCB-X9UGS-KMT9B
 [SSR] 椎名真由理《命运石之门》　　　 18岁  5MNGP-P9C7X-MZQZS-7UVS9-3H3C4
 [SR ] 苍崎青子《魔法使之夜》　　　　 18岁  YUGKW-85ADK-AJSPM-ULZ8Z-V73BL
 [SR ] 草薙直哉《樱之诗》　　　　　　 18岁  KS6K4-3HRTQ-75ZTY-HZ539-K9ZVX
 [SR ] 常陆茉子《千恋＊万花》　　　　 18岁  CT3RF-JHBH7-URZTV-P4JMJ-EHWLL
 [SR ] 朝武芳乃《千恋＊万花》　　　　 18岁  SF7QJ-H6QWW-GWYMG-EKANM-YMCJD
+[SR ] 蕾娜·列支敦瑙尔《千恋＊万花》　 18岁  8S5QD-2MX79-R79UR-PGDCS-W6CHE
 [SR ] 鸣濑白羽《Summer Pockets》　　 18岁  VBPLK-MQHTH-TDBJ5-69Q6S-HNH7N
 [SR ] 水上由岐《美好的每一天》　　　 18岁  VWXLT-RFBCH-5BT3S-SVQWX-UD4CW
 [SR ] 卫宫士郎《Fate/stay night》　　 18岁  38CGV-6KY2F-WK6BG-QVXZT-M62FX

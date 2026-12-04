@@ -7823,5 +7823,627 @@
     "basis": "出自柚子社《RIDDLE JOKER》，中文 Gal 圈人气常青树“七海”，全能家务与元气调皮兼具的义妹角色。",
     "enBasis": "From RIDDLE JOKER; playful undercover operative and beloved all-round sister heroine from Yuzusoft.",
     "source": "https://zh.wikipedia.org/wiki/RIDDLE_JOKER"
+  },
+  {
+    "rawId": 97800000101,
+    "id": 15559361668,
+    "qid": "ACG101",
+    "category": "Galgame",
+    "work": "《星空列车与白的旅行》",
+    "name": "风又音理",
+    "enName": "Neri Kazamata",
+    "title": "星空列车旅伴",
+    "enTitle": "Starlight Train companion",
+    "place": "银河号列车",
+    "enPlace": "Ginga Express",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1540,
+    "occCode": 50,
+    "birthMonth": 24059,
+    "birthDetail": 0,
+    "birthDay": 30,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      92,
+      132,
+      144,
+      null,
+      152,
+      92
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "同理心",
+        1586,
+        0
+      ],
+      [
+        "好奇心",
+        9386,
+        0
+      ],
+      [
+        "蒸汽机操作",
+        46560,
+        144
+      ],
+      [
+        "照护",
+        205380,
+        120
+      ],
+      [
+        "幽默感",
+        725120,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想再去机车博物馆看威风的蒸汽火车，顺便摸摸路边的小猫",
+        "I want to visit the steam locomotive museum again and pet the neighborhood cats."
+      ],
+      [
+        180,
+        "哥哥，这个夏天一起坐上银河号，去一趟星空列车之旅吧！",
+        "Big brother, let's board the Ginga Express together for a summer starlight trip!"
+      ],
+      [
+        228,
+        "希望这趟星空下的温柔旅行，能一直照亮大家往后的日子",
+        "I hope this gentle journey beneath the stars lights up everyone's days ahead."
+      ]
+    ],
+    "basis": "出自白玉社《星空列车与白的旅行》，热爱猫咪与蒸汽机车的紫发洛丽塔少女，温柔好奇又带点小毒舌。",
+    "enBasis": "From Shiratamaco's Hoshizora Tetsudou to Shiro no Tabi; warm, curious railfan girl who loves cats and steam trains.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E7%A9%BA%E5%88%97%E8%BD%A6%E4%B8%8E%E7%99%BD%E7%9A%84%E6%97%85%E8%A1%8C"
+  },
+  {
+    "rawId": 97800000102,
+    "id": 15559361671,
+    "qid": "ACG102",
+    "category": "Galgame",
+    "work": "《星空列车与白的旅行》",
+    "name": "诺瓦",
+    "enName": "Noir",
+    "title": "黑猫耳少女",
+    "enTitle": "cat-eared traveler",
+    "place": "银河号列车",
+    "enPlace": "Ginga Express",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1490,
+    "occCode": 50,
+    "birthMonth": 24059,
+    "birthDetail": 0,
+    "birthDay": 30,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      82,
+      118,
+      138,
+      null,
+      156,
+      106
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "敏锐听力",
+        1921,
+        0
+      ],
+      [
+        "情绪感知",
+        11390,
+        0
+      ],
+      [
+        "同理心",
+        45408,
+        0
+      ],
+      [
+        "好奇心",
+        218190,
+        0
+      ],
+      [
+        "耐心",
+        1112320,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想要一处安安静静、不用害怕的温暖小角落",
+        "I want a quiet, warm little corner where I never have to feel scared."
+      ],
+      [
+        180,
+        "想紧紧牵着晓的手，坐着银河号去看看满天繁星",
+        "I want to hold Aki's hand tightly and watch the starry sky from the Ginga Express."
+      ],
+      [
+        228,
+        "希望醒来以后，也能带着这份珍贵的温柔勇敢活下去",
+        "I hope after waking up, I can live on bravely carrying this precious warmth."
+      ]
+    ],
+    "basis": "出自白玉社《星空列车与白的旅行》，银河号上邂逅的神秘黑发猫耳少女，软萌黏人且承载全作核心情感。",
+    "enBasis": "From Hoshizora Tetsudou to Shiro no Tabi; shy cat-eared girl met aboard the Ginga Express at the story's emotional heart.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E7%A9%BA%E5%88%97%E8%BD%A6%E4%B8%8E%E7%99%BD%E7%9A%84%E6%97%85%E8%A1%8C"
+  },
+  {
+    "rawId": 97800000103,
+    "id": 15559361670,
+    "qid": "ACG103",
+    "category": "Galgame",
+    "work": "《天使☆嚣嚣 RE-BOOT!》",
+    "name": "白雪乃爱",
+    "enName": "Noa Shirayuki",
+    "title": "人间实习天使",
+    "enTitle": "earthbound angel",
+    "place": "星见学园",
+    "enPlace": "Hoshimi Academy",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1610,
+    "occCode": 52,
+    "birthMonth": 24039,
+    "birthDetail": 0,
+    "birthDay": 28,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      108,
+      128,
+      146,
+      null,
+      156,
+      124
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "同理心",
+        1546,
+        0
+      ],
+      [
+        "自律",
+        8265,
+        96
+      ],
+      [
+        "好奇心",
+        45072,
+        0
+      ],
+      [
+        "消化力",
+        175140,
+        0
+      ],
+      [
+        "耐心",
+        634480,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想认真完成天界交付的每一项实习任务，成为出色的天使",
+        "I want to complete every heavenly internship task and become a splendid angel."
+      ],
+      [
+        180,
+        "薯片配可乐怎么这么好吃……偶尔偷看一话漫画应该不算堕落吧？",
+        "Chips and soda taste so good... surely sneaking one manga chapter isn't falling from grace?"
+      ],
+      [
+        240,
+        "希望能一直留在人间，和最喜欢的人一起体验平凡的幸福",
+        "I hope to stay in the human world and share ordinary happiness with the one I love."
+      ]
+    ],
+    "basis": "出自柚子社《天使☆嚣嚣 RE-BOOT!》，认真却迅速沉迷漫画、薯片与肥宅快乐水的金发碧眼人气天使。",
+    "enBasis": "From Yuzusoft's Angelic Chaos RE-BOOT!; earnest angel who quickly falls in love with manga, chips, and soda.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E4%BD%BF%E2%98%86%E5%9B%82%E5%9B%82_RE-BOOT!"
+  },
+  {
+    "rawId": 97800000104,
+    "id": 15559361673,
+    "qid": "ACG104",
+    "category": "Galgame",
+    "work": "《魔女的夜宴》",
+    "name": "因幡巡",
+    "enName": "Meguru Inaba",
+    "title": "Ciallo学妹",
+    "enTitle": "Ciallo underclassman",
+    "place": "姬松学园",
+    "enPlace": "Himematsu Academy",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1320,
+    "occCode": 50,
+    "birthMonth": 24025,
+    "birthDetail": 0,
+    "birthDay": 27,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      104,
+      124,
+      144,
+      null,
+      150,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电子竞技",
+        1598,
+        120
+      ],
+      [
+        "感染力",
+        11334,
+        0
+      ],
+      [
+        "幽默感",
+        60720,
+        0
+      ],
+      [
+        "情绪感知",
+        182070,
+        0
+      ],
+      [
+        "同理心",
+        1015520,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想安安静静躲在房间里，痛痛快快多打几把喜欢的掌机游戏",
+        "I just want to curl up in my room and play handheld games in peace."
+      ],
+      [
+        180,
+        "Ciallo～(∠·ω< )⌒☆ 希望能用元气满满的问候和大家打成一片",
+        "Ciallo~ I hope my cheerful greeting helps me blend right in with everyone!"
+      ],
+      [
+        240,
+        "不用再刻意伪装现充，能和你窝在一起打游戏就最幸福了",
+        "No need to pretend anymore—staying in and gaming with you is true happiness."
+      ]
+    ],
+    "basis": "出自柚子社《魔女的夜宴》，二次元经典问候语“Ciallo～(∠·ω< )⌒☆”的缔造者，外向装扮下的可爱游戏宅。",
+    "enBasis": "From Sabbat of the Witch; creator of the iconic 'Ciallo~' greeting and lovable closet gamer girl.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E5%A5%B3%E7%9A%84%E5%A4%9C%E5%AE%B4"
+  },
+  {
+    "rawId": 97800000105,
+    "id": 15559361672,
+    "qid": "ACG105",
+    "category": "Galgame",
+    "work": "《千恋＊万花》",
+    "name": "蕾娜·列支敦瑙尔",
+    "enName": "Lena Liechtenauer",
+    "title": "异国留学生",
+    "enTitle": "exchange student",
+    "place": "穗织镇",
+    "enPlace": "Hoori Town",
+    "region": "欧洲",
+    "score": 130,
+    "fameRank": 2180,
+    "occCode": 50,
+    "birthMonth": 24018,
+    "birthDetail": 0,
+    "birthDay": 29,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      112,
+      124,
+      152,
+      null,
+      150,
+      130
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "语言习得",
+        98640,
+        0
+      ],
+      [
+        "乐观",
+        638580,
+        0
+      ],
+      [
+        "感染力",
+        2558600,
+        0
+      ],
+      [
+        "厨艺",
+        9355600,
+        144
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想学好日语，亲眼去看看充满和风气息的温泉小镇",
+        "I want to learn Japanese well and visit a traditional hot-spring town."
+      ],
+      [
+        192,
+        "穗织的温泉、点心和大家全都太棒了！想在这里留下最美的回忆",
+        "Hoori's hot springs, sweets, and friends are wonderful—I want to treasure it all!"
+      ],
+      [
+        252,
+        "希望能一直用灿烂的笑容，把温暖传递给身边的每一个人",
+        "I hope my bright smile keeps bringing warmth to everyone around me."
+      ]
+    ],
+    "basis": "出自柚子社《千恋＊万花》，性格直率开朗、像小太阳一样温暖治愈的异国留学生女主。",
+    "enBasis": "From Senren * Banka; sunny, candid exchange student who lights up Hoori Town with pure warmth.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+  },
+  {
+    "rawId": 97800000106,
+    "id": 15559361675,
+    "qid": "ACG106",
+    "category": "Galgame",
+    "work": "《五彩斑斓的世界》",
+    "name": "二阶堂真红",
+    "enName": "Shinku Nikaido",
+    "title": "半透明的魔法使",
+    "enTitle": "translucent mage",
+    "place": "风津岛",
+    "enPlace": "Kazatsujima",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1560,
+    "occCode": 41,
+    "birthMonth": 24006,
+    "birthDetail": 0,
+    "birthDay": 21,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      88,
+      142,
+      128,
+      null,
+      154,
+      114
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "同理心",
+        1613,
+        0
+      ],
+      [
+        "照护",
+        9263,
+        120
+      ],
+      [
+        "冷静",
+        59856,
+        0
+      ],
+      [
+        "耐心",
+        185430,
+        0
+      ],
+      [
+        "毅力",
+        831600,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能用小小的魔法，悄悄抚平别人心里看不见的伤痛",
+        "I hope my gentle magic can quietly soothe people's unseen wounds."
+      ],
+      [
+        192,
+        "只要与你结下契约，就能把五彩斑斓的世界再次找回来",
+        "By making this pact with you, we can reclaim our colorful world."
+      ],
+      [
+        264,
+        "哪怕时光流转，也想一直留在悠马身旁看遍斑斓四季",
+        "Even as seasons turn, I want to stay beside Yuma through every colorful year."
+      ]
+    ],
+    "basis": "出自 FAVORITE《五彩斑斓的世界》，稳重温柔、陪伴悠马治愈伤痛的“半透明的魔法使”，纯爱系口碑神作女主。",
+    "enBasis": "From Irotoridori no Sekai; calm, tender 'translucent mage' devoted to healing hearts beside Yuma.",
+    "source": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BD%A9%E6%96%91%E6%96%93%E7%9A%84%E4%B8%96%E7%95%8C"
+  },
+  {
+    "rawId": 97800000107,
+    "id": 15559361674,
+    "qid": "ACG107",
+    "category": "二游",
+    "work": "《碧蓝档案》",
+    "name": "银镜伊织",
+    "enName": "Iori Shiromi",
+    "title": "风纪委员会突击队长",
+    "enTitle": "Prefect Team captain",
+    "place": "格黑娜学园",
+    "enPlace": "Gehenna Academy",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1940,
+    "occCode": 37,
+    "birthMonth": 24046,
+    "birthDetail": 0,
+    "birthDay": 8,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      142,
+      126,
+      114,
+      null,
+      146,
+      108
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "投掷准度",
+        102240,
+        120
+      ],
+      [
+        "反应速度",
+        726740,
+        0
+      ],
+      [
+        "自律",
+        2325400,
+        96
+      ],
+      [
+        "冷静",
+        6042000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在格黑娜的日常巡逻里，把所有不守规矩的家伙统统管住",
+        "I want to keep every troublemaker in Gehenna strictly in line."
+      ],
+      [
+        180,
+        "老师！不要用那种奇怪的眼神盯着我看，快点认真工作！",
+        "Sensei! Stop staring at me like that and get back to work!"
+      ],
+      [
+        240,
+        "希望风纪委员会今天也能顺顺利利把麻烦全部搞定",
+        "I hope the Prefect Team wraps up every incident smoothly today."
+      ]
+    ],
+    "basis": "出自《碧蓝档案》，格黑娜风纪委员会王牌突击队长，认真傲娇、以各种名场面与强大贯穿火力闻名。",
+    "enBasis": "From Blue Archive; sharp-shooting Gehenna Prefect Team captain known for strict discipline and flustered pride.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+  },
+  {
+    "rawId": 97800000108,
+    "id": 15559361677,
+    "qid": "ACG108",
+    "category": "二游",
+    "work": "《碧蓝档案》",
+    "name": "天童爱丽丝",
+    "enName": "Aris Tendou",
+    "title": "游戏开发部勇者",
+    "enTitle": "Game Dev hero",
+    "place": "千年科学学园",
+    "enPlace": "Millennium Science",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1440,
+    "occCode": 17,
+    "birthMonth": 24062,
+    "birthDetail": 0,
+    "birthDay": 25,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      152,
+      138,
+      152,
+      null,
+      152,
+      128
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电子竞技",
+        1822,
+        120
+      ],
+      [
+        "游戏设计",
+        12027,
+        144
+      ],
+      [
+        "爆发力",
+        59952,
+        0
+      ],
+      [
+        "好奇心",
+        168210,
+        0
+      ],
+      [
+        "乐观",
+        923120,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "邦邦咔邦！爱丽丝想和大家一起开启最棒的 RPG 冒险！",
+        "Panpakapan! Aris wants to start the greatest RPG adventure with everyone!"
+      ],
+      [
+        180,
+        "想和游戏开发部的伙伴们做出让全基沃托斯都称赞的神作游戏",
+        "I want to build a masterpiece game with the Game Development Department!"
+      ],
+      [
+        228,
+        "无论过去写着怎样的设定，爱丽丝永远都是老师和大家的勇者",
+        "No matter what her past code says, Aris will always be everyone's hero."
+      ]
+    ],
+    "basis": "出自《碧蓝档案》，手持光之剑的千年游戏开发部“勇者”，以“邦邦咔邦”与纯粹可爱的 RPG 语录出圈。",
+    "enBasis": "From Blue Archive; 'Panpakapan!' RPG-loving hero of Millennium's Game Development Department.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
   }
 ]
