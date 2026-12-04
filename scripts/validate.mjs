@@ -282,7 +282,7 @@ function createSandbox(entries = []) {
     MEME_IDS,ACG_IDS,CUSTOM_IDS,PACK_KINDS,PACK_ART,NATION_ICONS,I18N,LANGS,ABILITIES,
     historicalFame,customTierOf,identityOf,snapshot,famousWish,pxFigure,filterAccepts,
     drawFiltered,drawFromPack,personKey,giftSeal,save,load,storeSave,validPack,keyTier,isCustomKey,ownedHistoricalStages,
-    marketState,rollShelf,goldNeed,goldTaken,claimGoldPack,SHELF_INTERVAL,BASE_CD,GOLD_CLAIM_INTERVAL,GIFT_DAILY_LIMIT,slotKey,
+    marketState,rollShelf,SHELF_WEIGHTS,chestPack,CHEST_ODDS,goldNeed,goldTaken,claimGoldPack,SHELF_INTERVAL,BASE_CD,GOLD_CLAIM_INTERVAL,GIFT_DAILY_LIMIT,slotKey,
     currentSave:()=>save,HB:window.HB,FAMOUS_BY_NAME,idForTicket,TOTAL,HISTORICAL_BONUS,DRAW_WEIGHT,
     getMarketFree:()=>MARKET_FREE,setMarketFree,
     activePending:()=>pending, pendingName:()=>pastName, createPending, parkPending, collectPendingPack, loadCollectedPerson,
@@ -798,6 +798,27 @@ check('Market uses 5m slots, a 2m basic pack cooldown and unlimited daily gifts'
   assert.equal(T.SHELF_INTERVAL, 5 * 60 * 1000);
   assert.equal(T.BASE_CD, 2 * 60 * 1000);
   assert.equal(T.GIFT_DAILY_LIMIT, Infinity);
+  assert.deepEqual([...T.SHELF_WEIGHTS.map(w => w[0])], [27, 11, 10, 2]);
+  assert.deepEqual([...T.CHEST_ODDS.map(w => w[1])], [50, 18, 11, 16, 5]);
+  assert.equal(T.PACK_KINDS.meme.shelfWeight, 3);
+  assert.equal(T.PACK_KINDS.acg.shelfWeight, 3);
+  let memeSlots = 0, acgSlots = 0;
+  for (let i = 0; i < 600; i++) {
+    const offers = T.rollShelf();
+    assert.equal(offers.length, 6);
+    for (const o of offers) {
+      if (o === 'meme:1') memeSlots++;
+      if (o === 'acg:1') acgSlots++;
+    }
+  }
+  assert.ok(memeSlots > 90 && acgSlots > 90, `Expected boosted meme/acg shelf slots, got meme=${memeSlots}, acg=${acgSlots}`);
+  let chestMeme = 0, chestAcg = 0;
+  for (let i = 0; i < 2000; i++) {
+    const key = T.chestPack();
+    if (key === 'meme:1') chestMeme++;
+    if (key === 'acg:1') chestAcg++;
+  }
+  assert.ok(chestMeme > 40 && chestAcg > 40, `Expected meme/acg drops from level chests, got meme=${chestMeme}, acg=${chestAcg}`);
   const slot = 1234, now = slot * T.SHELF_INTERVAL;
   assert.equal(T.slotKey(now - 1), '5m#1233');
   const saved = T.load({ keys: [], market: {
