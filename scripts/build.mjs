@@ -3,17 +3,24 @@
  * Build script for 100bcards-meme.
  * Reads `100bcards-原版.html`, `data/memes.json`, and `data/acg.json`, then deterministically generates:
  *   - 100bcards.html       (single-file offline game with built-in 3-way free-pack switch: gold / meme / acg)
- *   - 礼物码生成器.html     (offline gift-code generator synced with all 2132 characters + category tabs)
+ *   - site/index.html      (same game with PWA registration for static deployment)
+ *   - 礼物码生成器.html     (offline gift-code generator with category tabs)
  *   - 梗人物礼物码.txt      (ready-to-use gift codes for all 50 meme cards)
- *   - 二次元礼物码.txt      (ready-to-use gift codes for all 100 ACG cards)
+ *   - 二次元礼物码.txt      (ready-to-use gift codes for all 108 ACG cards)
+ *   - site/server/meme-ids.js (meme catalog for the deployed leaderboard)
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripLocales } from './patches/strip-locales.mjs';
+import { inlineWorkshopAssets, patchWorkshop } from './patches/workshop.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const SHELF_MINUTES = 5;
+const BASE_CD_MINUTES = 2;
+const GOLD_CLAIM_INTERVAL = 10;
 
 const origHtml = fs.readFileSync(path.join(ROOT, '100bcards-原版.html'), 'utf8').replace(/\r\n/g, '\n');
 const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
@@ -22,6 +29,12 @@ const allCustom = [
   ...memes.map(m => ({ ...m, packGroup: 'meme', place: '中国', region: '东亚', country: 'CN' })),
   ...acg.map(a => ({ ...a, packGroup: 'acg', country: 'ACG' })),
 ];
+
+function writeOutput(file, content) {
+  const target = path.join(ROOT, file);
+  if (fs.existsSync(target) && fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') === content) return;
+  fs.writeFileSync(target, content, 'utf8');
+}
 
 // Exact same XOR de-obfuscator used by the original game
 const __u = i => {
@@ -72,7 +85,7 @@ out = replaceOnce(
   'CSS meme-free & acg-free offer & 3-way pills'
 );
 
-// 1b. Append all 110 custom cards (50 meme + 60 ACG) to HISTORICAL_ROWS_ALL
+// 1b. Append the meme and ACG cards to HISTORICAL_ROWS_ALL
 const customRowLines = allCustom
   .map(c =>
     JSON.stringify([
@@ -106,16 +119,16 @@ out = replaceOnce(
   'HISTORICAL_ROWS_ALL append'
 );
 
-// 1c. Append all 110 custom rawIds to HISTORICAL_FAME_ORDER_ALL
-const customRawIdsCsv = allCustom.map(c => c.rawId).join(',');
+// 1c. Keep the pre-ACG fame order for historical scores and population estimates.
+const memeRawIdsCsv = memes.map(c => c.rawId).join(',');
 out = replaceOnce(
   out,
   `94678834761,6958958595,73550429300].map(__u);`,
-  `94678834761,6958958595,73550429300,${customRawIdsCsv}].map(__u);`,
+  `94678834761,6958958595,73550429300,${memeRawIdsCsv}].map(__u);`,
   'HISTORICAL_FAME_ORDER_ALL append'
 );
 
-// 1d. Append all 110 occupation codes to HISTORICAL_OCCUPATION_CODES_ALL
+// 1d. Append expansion occupation codes to HISTORICAL_OCCUPATION_CODES_ALL
 const customOccCodesCsv = allCustom.map(c => c.occCode).join(',');
 out = replaceOnce(
   out,
@@ -160,7 +173,7 @@ out = replaceOnce(
   'HISTORICAL_OCCUPATION_CODES filter'
 );
 
-// 1g. Append all 110 curated profiles to HISTORICAL_PROFILES
+// 1g. Append expansion profiles to HISTORICAL_PROFILES
 const customProfileLines = allCustom
   .map(
     c =>
@@ -205,6 +218,18 @@ out = replaceOnce(
   `historicalFame.set(BUFFETT_ID,937);\nfor(const [id,rank] of CUSTOM_FAME)historicalFame.set(id,rank);`,
   'historicalFame override for custom cards'
 );
+out = replaceOnce(
+  out,
+  'const famousOrder=id=>HISTORICAL_FAME_INDEX.get(id)??HISTORICAL_ROWS.length;',
+  'const famousOrder=id=>HISTORICAL_FAME_INDEX.get(id)??REAL_HISTORICAL_ROWS.length;',
+  'Exclude ACG from the historical order fallback'
+);
+out = replaceOnce(
+  out,
+  'const HISTORICAL_LIFETIMES=HISTORICAL_ROWS.flatMap',
+  'const HISTORICAL_LIFETIMES=REAL_HISTORICAL_ROWS.flatMap',
+  'Exclude ACG from lifespan population estimates'
+);
 
 // 1k. Fixed tier target for all custom cards
 out = replaceOnce(
@@ -248,12 +273,49 @@ out = replaceOnce(
   'PACK_KINDS.meme & PACK_KINDS.acg'
 );
 
-// 1n. Keep fictional ACG characters out of real-world HISTORICAL_TIERS (famous/base packs)
+// 1n. Keep fictional ACG characters out of the real-world draw pools.
+out = replaceOnce(
+  out,
+  'const DRAW_WEIGHT=TOTAL+HISTORICAL_BONUS*HISTORICAL_ROWS.length;',
+  'const REAL_HISTORICAL_ROWS=HISTORICAL_ROWS.filter(([id])=>!ACG_IDS.has(id));\n' +
+    'const DRAW_WEIGHT=TOTAL+HISTORICAL_BONUS*REAL_HISTORICAL_ROWS.length;',
+  'real historical draw rows'
+);
+out = replaceOnce(
+  out,
+  'return HISTORICAL_ROWS[Math.floor((ticket-TOTAL)/HISTORICAL_BONUS)][0];',
+  'return REAL_HISTORICAL_ROWS[Math.floor((ticket-TOTAL)/HISTORICAL_BONUS)][0];',
+  'historical draw ticket'
+);
+out = replaceOnce(
+  out,
+  '} while(retiredHistoricalIds.has(id));',
+  '} while(retiredHistoricalIds.has(id)||ACG_IDS.has(id));',
+  'exclude ACG from ordinary draw tickets'
+);
 out = replaceOnce(
   out,
   `for(const [id] of HISTORICAL_ROWS){\n  const identity=identityOf(id),ages=historicalAgeBoundaries(identity);`,
-  `for(const [id] of HISTORICAL_ROWS){\n  if(ACG_IDS.has(id))continue;\n  const identity=identityOf(id),ages=historicalAgeBoundaries(identity);`,
+  `for(const [id] of REAL_HISTORICAL_ROWS){\n  const identity=identityOf(id),ages=historicalAgeBoundaries(identity);`,
   'Exclude ACG_IDS from HISTORICAL_TIERS'
+);
+out = replaceOnce(
+  out,
+  'const row=HISTORICAL_ROWS[Math.floor(r()*HISTORICAL_ROWS.length)],identity=identityOf(row[0]);',
+  'const row=REAL_HISTORICAL_ROWS[Math.floor(r()*REAL_HISTORICAL_ROWS.length)],identity=identityOf(row[0]);',
+  'exclude ACG from past-life draws'
+);
+out = replaceOnce(
+  out,
+  'for(const row of HISTORICAL_ROWS){for(const n of [row[1],row[16]])',
+  'for(const row of REAL_HISTORICAL_ROWS){for(const n of [row[1],row[16]])',
+  'exclude ACG from namesake draws'
+);
+out = replaceOnce(
+  out,
+  "keys.filter(key=>validKey(key)&&historicalById.has(Number(key.split(':')[0])))",
+  "keys.filter(key=>{const id=Number(String(key).split(':')[0]);return validKey(key)&&historicalById.has(id)&&!ACG_IDS.has(id);})",
+  'exclude ACG from the historical drama queue'
 );
 
 // 1o. Language restriction: en & zh only
@@ -265,9 +327,23 @@ out = replaceOnce(
 );
 out = replaceOnce(
   out,
-  `const code=base==='zh'&&['hant','tw','hk','mo'].includes(variant)?'zh-Hant':base;`,
-  `const code=base==='zh'?'zh':base;`,
-  'detectLang zh fallback'
+  'function detectLang(){',
+  "const localeBase=locale=>locale.toLowerCase().split(/[-_]/,1)[0];\n" +
+    "const supportedLang=locale=>localeBase(locale)==='zh'?'zh':'en';\nfunction detectLang(){",
+  'legacy locale normalization'
+);
+out = replaceOnce(out, 'if(supported(saved))return saved;', 'if(saved)return supportedLang(saved);', 'saved locale fallback');
+out = replaceOnce(
+  out,
+  "const [base,variant]=locale.toLowerCase().split(/[-_]/);\n    const code=base==='zh'&&['hant','tw','hk','mo'].includes(variant)?'zh-Hant':base;",
+  'const code=localeBase(locale);',
+  'browser locale fallback'
+);
+out = replaceOnce(
+  out,
+  'function setLang(code,save=true){',
+  'function setLang(code,save=true){\n  code=supportedLang(code);',
+  'selected locale fallback'
 );
 
 // 1p. filterAccepts + fixed drawFiltered (curated pool isolated & fast; ACG isolated from non-curated packs)
@@ -281,7 +357,7 @@ out = replaceOnce(
 out = replaceOnce(
   out,
   `function drawFiltered(kind,weights,lv,keepUR){\n  const f=kind.filter,owned=ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;\n  for(let tier=rollCardTier(weights);tier>=0;tier--){\n    if(tier===4||tier===3&&Math.random()<.05){ // famous people who fit the pack\n      const pool=HISTORICAL_ROWS.filter(row=>f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n      for(let n=0;n<40&&pool.length;n++){\n        const identity=identityOf(pool[Math.floor(Math.random()*pool.length)][0]);\n        const p=snapshot(identity,filterAges(f,identity,false)[0]);\n        if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n      }\n    }`,
-  `function drawFiltered(kind,weights,lv,keepUR){\n  const f=kind.filter,owned=ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;\n  if(kind.curated){\n    const allPool=HISTORICAL_ROWS.filter(row=>(!f.ids||f.ids.has(row[0]))&&filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n    for(let tier=rollCardTier(weights);tier>=0;tier--){\n      const pool=allPool.filter(row=>customTierOf(row[0])===tier);\n      if(!pool.length)continue;\n      const shuffled=pool.slice();\n      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}\n      for(const row of shuffled){\n        const identity=identityOf(row[0]);\n        for(let n=0;n<8;n++){\n          const p=snapshot(identity,filterAges(f,identity,false)[0]);\n          if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n        }\n      }\n      if(!kind.weights.slice(0,tier).some(Boolean))break;\n    }\n    if(allPool.length){\n      const row=allPool[Math.floor(Math.random()*allPool.length)];\n      const identity=identityOf(row[0]);\n      return snapshot(identity,filterAges(f,identity,false)[0]);\n    }\n  }\n  for(let tier=rollCardTier(weights);tier>=0;tier--){\n    if(tier===4||tier===3&&Math.random()<.05){ // famous people who fit the pack\n      const pool=HISTORICAL_ROWS.filter(row=>!ACG_IDS.has(row[0])&&(f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0]))));\n      for(let n=0;n<40&&pool.length;n++){\n        const identity=identityOf(pool[Math.floor(Math.random()*pool.length)][0]);\n        const p=snapshot(identity,filterAges(f,identity,false)[0]);\n        if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n      }\n    }`,
+  `function drawFiltered(kind,weights,lv,keepUR){\n  const f=kind.filter,owned=kind.curated?new Set(save.keys):ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;\n  if(kind.curated){\n    const allPool=HISTORICAL_ROWS.filter(row=>(!f.ids||f.ids.has(row[0]))&&filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n    for(let tier=rollCardTier(weights);tier>=0;tier--){\n      const pool=allPool.filter(row=>customTierOf(row[0])===tier);\n      if(!pool.length)continue;\n      const shuffled=pool.slice();\n      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}\n      for(const row of shuffled){\n        const identity=identityOf(row[0]);\n        for(let n=0;n<8;n++){\n          const age=filterAges(f,identity,false)[0];\n          if(owned.has(identity.id+':'+age))continue;\n          const p=snapshot(identity,age);\n          if(p.tier===tier&&fits(p))return p;\n        }\n      }\n      if(!kind.weights.slice(0,tier).some(Boolean))break;\n    }\n    if(allPool.length){\n      const row=allPool[Math.floor(Math.random()*allPool.length)];\n      const identity=identityOf(row[0]);\n      return snapshot(identity,filterAges(f,identity,false)[0]);\n    }\n  }\n  for(let tier=rollCardTier(weights);tier>=0;tier--){\n    if(tier===4||tier===3&&Math.random()<.05){ // famous people who fit the pack\n      const pool=HISTORICAL_ROWS.filter(row=>!ACG_IDS.has(row[0])&&(f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0]))));\n      for(let n=0;n<40&&pool.length;n++){\n        const identity=identityOf(pool[Math.floor(Math.random()*pool.length)][0]);\n        const p=snapshot(identity,filterAges(f,identity,false)[0]);\n        if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n      }\n    }`,
   'drawFiltered curated isolation & ACG exclusion'
 );
 
@@ -289,14 +365,14 @@ out = replaceOnce(
 out = replaceOnce(
   out,
   `/* ---------- market: the shelf resets on each quarter hour ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=15*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'15m#'+shelfSlot(now);`,
-  `/* ---------- market: the shelf resets every three minutes ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=3*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'3m#'+shelfSlot(now);`,
-  'Market shelf 3m interval'
+  `/* ---------- market: the shelf resets every ${SHELF_MINUTES} minutes ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=${SHELF_MINUTES}*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'${SHELF_MINUTES}m#'+shelfSlot(now);`,
+  'Market shelf interval and compatible slot key'
 );
 
 out = replaceOnce(
   out,
   `function goldNeed(m){\n  // Continue above the last claimed milestone, including claims from the old schedule.\n  return (Math.floor((m.goldClaimLevel??0)/10)+1)*10;\n}\nconst goldTaken=m=>save.level.lv<goldNeed(m);\n// five basic packs, taken again five minutes after each claim\nconst BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=5*60*1000;`,
-  `function goldNeed(m){\n  // One free reward pack per level: claim each unlocked level sequentially without skipping.\n  return ((m.goldClaimLevel??0)|0)+1;\n}\nconst goldTaken=m=>save.level.lv<goldNeed(m);\n// five basic packs, taken again one minute after each claim\nconst BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=60*1000;`,
+  `const GOLD_CLAIM_INTERVAL=${GOLD_CLAIM_INTERVAL};\nfunction goldNeed(m){\n  // Claim each unlocked milestone in order, including after a multi-level jump.\n  return (Math.floor((m.goldClaimLevel??0)/GOLD_CLAIM_INTERVAL)+1)*GOLD_CLAIM_INTERVAL;\n}\nconst goldTaken=m=>save.level.lv<goldNeed(m);\n// five basic packs, taken again ${BASE_CD_MINUTES} minutes after each claim\nconst BASE_GIFT=BASIC_PACK,BASE_GIFT_N=5,BASE_CD=${BASE_CD_MINUTES}*60*1000;`,
   'Market goldNeed & BASE_CD'
 );
 
@@ -387,6 +463,7 @@ for (const c of allCustom) {
   enWords[c.title] = c.enTitle;
   enWords[c.basis] = c.enBasis;
   if (c.enPlace) enWords[c.place] = c.enPlace;
+  for (const [, zh, en] of c.wishes) enWords[zh] = en;
 }
 
 out = replaceOnce(
@@ -396,10 +473,38 @@ out = replaceOnce(
   'I18N.en.words patch'
 );
 
-fs.writeFileSync(path.join(ROOT, '100bcards.html'), out, 'utf8');
-console.log(`Built 100bcards.html (${(Buffer.byteLength(out, 'utf8') / 1024 / 1024).toFixed(2)} MB)`);
+// 1r. Install the workshop after the meme data, gameplay and translation patches.
+out = patchWorkshop(out, replaceOnce);
+out = replaceOnce(
+  out,
+  "if(!LANGS.some(([code])=>code===language))throw badBackup();\n    entries.push([LANG_KEY,language]);",
+  "if(typeof language!=='string'||!/^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(language))throw badBackup();\n    entries.push([LANG_KEY,supportedLang(language)]);",
+  'imported archive locale fallback'
+);
+const stripped = stripLocales(out);
+out = stripped.html;
+console.log(
+  `[locales] Removed ${stripped.statements} statements and ${stripped.entries} entries ` +
+  `(${stripped.characters} UTF-16 code units, ${stripped.bytes} UTF-8 bytes)`
+);
+out = inlineWorkshopAssets(out, replaceOnce);
+const pwaHead = '<link rel="manifest" href="./manifest.webmanifest">\n<meta name="theme-color" content="#07070d">';
+const pwaRegistration = `<script>
+(() => {
+  if (!/^https?:$/.test(location.protocol) || !navigator.serviceWorker) return;
+  navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker registration failed:', error));
+})();
+</script>`;
+const sitePage = replaceOnce(
+  replaceOnce(out, '</head>', pwaHead + '\n</head>', 'PWA manifest'),
+  '</body>', pwaRegistration + '\n</body>', 'PWA service worker registration'
+);
+for (const [page, content] of [['100bcards.html', out], ['site/index.html', sitePage]]) {
+  fs.writeFileSync(path.join(ROOT, page), content, 'utf8');
+  console.log(`Built ${page} (${Buffer.byteLength(content, 'utf8')} bytes)`);
+}
 
-// ---------- 2. Extract all active historical people + 110 custom cards for 礼物码生成器.html ----------
+// ---------- 2. Extract active historical people and expansion cards for 礼物码生成器.html ----------
 const origLines = origHtml.split('\n');
 const rowStart = origLines.findIndex(l => l.includes('const HISTORICAL_ROWS_ALL = ['));
 const rowEnd = origLines.findIndex((l, i) => i > rowStart && l.startsWith('];for(const r of HISTORICAL_ROWS_ALL)'));
@@ -608,7 +713,7 @@ render();
 </html>
 `;
 
-fs.writeFileSync(path.join(ROOT, '礼物码生成器.html'), giftGenHtml, 'utf8');
+writeOutput('礼物码生成器.html', giftGenHtml);
 console.log(`Built 礼物码生成器.html (${peopleList.length} people)`);
 
 // ---------- 3. Generate 梗人物礼物码.txt & 二次元礼物码.txt ----------
@@ -720,8 +825,12 @@ for (const [tier, list] of memeGroups) {
   }
   memeTxt.push('');
 }
-fs.writeFileSync(path.join(ROOT, '梗人物礼物码.txt'), memeTxt.join('\n'), 'utf8');
+writeOutput('梗人物礼物码.txt', memeTxt.join('\n'));
 console.log(`Built 梗人物礼物码.txt (${memes.length} codes)`);
+
+writeOutput('site/server/meme-ids.js',
+  '// Generated from data/memes.json by scripts/build.mjs.\n' +
+  `export const MEME_IDS = new Set([\n${memes.map(({ id }) => `  ${id},`).join('\n')}\n]);\n`);
 
 // 3b. 二次元礼物码.txt (grouped by category: 动漫 / 小说 / 二游 / Galgame, ordered UR -> SSR -> SR)
 const acgCats = ['动漫', '小说', '二游', 'Galgame'];
@@ -742,5 +851,5 @@ for (const cat of acgCats) {
   }
   acgTxt.push('');
 }
-fs.writeFileSync(path.join(ROOT, '二次元礼物码.txt'), acgTxt.join('\n'), 'utf8');
+writeOutput('二次元礼物码.txt', acgTxt.join('\n'));
 console.log(`Built 二次元礼物码.txt (${acg.length} codes)`);
