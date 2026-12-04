@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createContext,Script} from 'node:vm';
+import {writeSave} from '../server/sync.js';
 
 const html=readFileSync(new URL('../../100bcards.html',import.meta.url),'utf8');
+const [goku, acgGift]=JSON.parse(readFileSync(new URL('../../data/acg.json',import.meta.url),'utf8'));
 const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(blocks.length,4);
 const core=new Script(blocks[0][1],{filename:'custom-core (inline)'});
@@ -31,6 +33,7 @@ const program=new Script(`${body.slice(0,archiveStart)}
   ${body.slice(apiStart,apiEnd)}
   return {save:()=>save, storeSave, replaceSave, upsertCustom, commitCustom, importCustom, exportCustom,
     loadPerson, validPack, validPackKey, tierForX, publicStats, saveListeners, memes:[...MEME_IDS], portraitBuild:pxBuild,
+    dramaScore, requiredDrama,
     HB:window.HB};
 })();`);
 const STORE='human-archive-pixel-2', CUSTOM='100b-custom-cards-v1';
@@ -42,7 +45,7 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 
 function openArchive(seed=new Map(),archiveLanguage='en'){
   let blockedKey=null,reloads=0,writes=0;
-  let beforeRead,afterRead;
+  let beforeRead,afterRead,backup;
   const localStorage={
     getItem(key){
       beforeRead?.(key);
@@ -61,13 +64,15 @@ function openArchive(seed=new Map(),archiveLanguage='en'){
   const elements=new Map(['hb-archive-stale','hb-stale-title','hb-stale-detail','hb-stale-reload']
     .map(id=>[id,new EventTarget()]));
   document.getElementById=id=>elements.get(id);
+  document.createElement=()=>({click(){}});
   const dialog=elements.get('hb-archive-stale');
   dialog.open=false;
   dialog.showModal=()=>{dialog.open=true;};
   const ctx=createContext({
     document,archiveLanguage,
     localStorage,location:{reload(){reloads++;}},structuredClone,
-    atob,btoa,TextDecoder,TextEncoder,CompressionStream,DecompressionStream,
+    atob,btoa,TextDecoder,TextEncoder,CompressionStream,DecompressionStream,Blob,
+    URL:{createObjectURL(blob){backup=blob;return 'blob:backup';}},setTimeout:()=>0,
     navigator:{userAgent:'',platform:''},matchMedia:()=>({matches:false}),
     addEventListener:windowEvents.addEventListener.bind(windowEvents),
   });
@@ -75,6 +80,7 @@ function openArchive(seed=new Map(),archiveLanguage='en'){
   core.runInContext(ctx);
   return {
     archive:program.runInContext(ctx),seed,elements,dialog,block:key=>{blockedKey=key;},
+    async backup(){return JSON.parse(await backup.text());},
     reloaded:()=>reloads>0,reloads:()=>reloads,writes:()=>writes,
     onRead({before,after}){beforeRead=before;afterRead=after;},
     storageEvent(key,storageArea=localStorage){
@@ -186,6 +192,65 @@ test('restores legacy backup locales with English and simplified Chinese fallbac
 
 const validOffers=['base:1','cnRare:3','asia:5','mega:10','goldFamous:1','meme:1'];
 const oldOffer=(pack)=>({cards:['1:20'],queue:[],pack});
+
+test('loads and restores an ACG collection, inventory and pre-drawn pack through the backup bridge',async()=>{
+  const key=`${goku.id}:240`,pendingKey=`${acgGift.id}:0`,pack='acg:1';
+  const market={slot:'5m#1234',offers:[...validOffers.slice(0,5),pack],claimed:[0],goldClaimLevel:10,baseAt:0};
+  const pending={cards:[pendingKey],queue:[],pack,wishId:0,rest:[]};
+  const modeKey='archive-market-free';
+  const source=openArchive(new Map([
+    [STORE,JSON.stringify({
+      keys:[key],favorites:[key],packs:{[pack]:2},currentPack:pack,baseLimited:true,market,pending,
+      drama:{left:[1,1],targets:[7,9],queue:[pendingKey]},
+    })],
+    [modeKey,pack],
+  ]));
+  assert.equal(source.archive.validPackKey(pack),true);
+  assert.equal(source.archive.validPackKey('acg:3'),false);
+  const loaded=plain(source.archive.HB.getSave());
+  assert.ok(source.archive.dramaScore(source.archive.loadPerson(pendingKey))<source.archive.requiredDrama(loaded.drama));
+  assert.deepEqual(loaded.drama.queue,[]);
+  assert.deepEqual(loaded.keys,[key]);
+  assert.deepEqual(loaded.favorites,[key]);
+  assert.deepEqual(loaded.packs,{[pack]:2});
+  assert.equal(loaded.currentPack,pack);
+  assert.deepEqual(loaded.market,market);
+  assert.deepEqual(loaded.pending,pending);
+
+  source.archive.HB.exportBackup();
+  const {save,custom,language}=await source.backup();
+  assert.deepEqual(save,loaded);
+  const target=openArchive(new Map([[modeKey,'meme:1']]));
+  target.archive.HB.replaceSave(save,{custom,language});
+  assert.equal(target.reloaded(),true);
+  assert.deepEqual(plain(openArchive(target.seed).archive.HB.getSave()),loaded);
+  assert.equal(target.seed.get(modeKey),'meme:1');
+});
+
+test('counts non-gifted ACG cards in HB.stats and accepts the same stats on cloud upload',async()=>{
+  const key=`${goku.id}:240`,gift=`${acgGift.id}:240`;
+  const {archive}=openArchive(new Map([[STORE,JSON.stringify({
+    keys:[key,gift],gifted:[gift],packs:{'acg:1':1},level:{lv:10,charge:0},
+  })]]));
+  assert.equal(archive.loadPerson(key).tier,4);
+  const stats=plain(archive.HB.stats());
+  assert.deepEqual(stats,{cards:1,score:200,level:10,meme:0,ur:1,ssr:0});
+  const data=plain({v:1,save:archive.HB.getSave(),custom:archive.HB.custom.snapshot(),lang:archive.HB.language()});
+  const now=Date.parse('2026-12-04T00:00:00Z');
+  let ranked;
+  const response=await writeSave({now,async sql(query,params){
+    if(query.includes('INSERT INTO bcards.saves')){
+      assert.deepEqual(JSON.parse(params[2]),data);
+      ranked=params.slice(5);
+      return [{rev:1,updated_at:new Date(now)}];
+    }
+    assert.match(query,/bcards\.rate/);
+    return [{bucket:'sync'}];
+  }},1,{baseRev:0,data,stats});
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).boardRejected,undefined);
+  assert.deepEqual(ranked,[1,200,10,0,1,0,true]);
+});
 
 test('round-trips distinct R and SR pity state through load and storeSave',()=>{
   const pity={off:true,boost:0},pitySR={off:false,boost:0.14};

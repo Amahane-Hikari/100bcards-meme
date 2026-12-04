@@ -134,7 +134,7 @@ function validKey(key,registry=customCards){
   return PACK_KINDS[kind].famous?cards==='1'&&extra===undefined:
     [1,3,5,10].includes(Number(cards));`,
     `  if(extra!==undefined||!/^[A-Za-z][A-Za-z0-9]*$/.test(kind)||!Object.hasOwn(PACK_KINDS,kind))return false;
-  return PACK_KINDS[kind].famous?cards==='1':['1','3','5','10'].includes(cards);`,
+  return (PACK_KINDS[kind].famous||kind==='acg')?cards==='1':['1','3','5','10'].includes(cards);`,
   );
   patch("reject custom keys in packs",
     `  return Array.isArray(keys)&&[1,5].includes(keys.length)&&keys.every(validKey);`,
@@ -182,6 +182,11 @@ function validKey(key,registry=customCards){
   patch("compute UR pity from native cards",
     `    const urPity=readUrPity(raw.urPity,keys,gifted);`,
     `    const urPity=readUrPity(raw.urPity,nativeKeys,gifted);`,
+  );
+  patch("keep pre-drawn curated packs on reload",
+    `      if(!packKind(pending.pack).famous&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
+    `      const kind=packKind(pending.pack);
+      if(!kind.famous&&!kind.curated&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
   );
   patch("publish successful saves and exclude custom keys from pity",
     `    hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
