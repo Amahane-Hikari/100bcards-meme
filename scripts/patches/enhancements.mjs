@@ -417,7 +417,57 @@ function openCatalogModal(kind){
   byId('hb-cat-close').addEventListener('click',closeDialog);
   paint();
 }
-mountBinderTools();`
+const COMP_GIFT_ID='comp-261204';
+const COMP_GIFT_PACKS=[['meme:1',3],['acg:1',3]];
+function claimCompensation(){
+  if(save.freeUsed.includes(COMP_GIFT_ID))return false;
+  const prevFree=save.freeUsed.slice();
+  const prevPacks={...save.packs};
+  save.freeUsed.push(COMP_GIFT_ID);
+  for(const [packKey,n] of COMP_GIFT_PACKS){
+    save.packs[packKey]=(save.packs[packKey]??0)+n;
+  }
+  if(!storeSave()){
+    save.freeUsed=prevFree;
+    save.packs=prevPacks;
+    return false;
+  }
+  try{sfx('claim');}catch{}
+  if(typeof renderTray==='function')renderTray();
+  if(typeof renderPile==='function')renderPile();
+  if(typeof updateMarketDot==='function')updateMarketDot();
+  return true;
+}
+function mountCompensationBanner(){
+  const anchor=byId('trayWrap');
+  if(!anchor||byId('hb-comp-gift')||save.freeUsed.includes(COMP_GIFT_ID))return;
+  anchor.insertAdjacentHTML('beforebegin',
+    '<div id="hb-comp-gift" class="hb-comp-gift" translate="no">' +
+      '<span class="hb-comp-text" id="hb-comp-text"></span>' +
+      '<button type="button" class="hb-comp-btn" id="hb-comp-claim"></button>' +
+    '</div>');
+  const box=byId('hb-comp-gift'),text=byId('hb-comp-text'),btn=byId('hb-comp-claim');
+  const paintComp=()=>{
+    const en=LANG==='en';
+    if(box.dataset.done==='1'){
+      text.textContent=en?'Claimed! +3 Meme Packs & +3 ACG Packs':'已领取！网络迷因包 ×3 + 二次元包 ×3 已入包';
+      return;
+    }
+    text.textContent=en?'🎁 Update Gift: 3× Meme + 3× ACG Packs':'🎁 卡池优化补偿：网络迷因包 ×3 + 二次元包 ×3';
+    btn.textContent=en?'Claim':'一键领取';
+  };
+  paintComp();
+  document.addEventListener('langchange',paintComp);
+  btn.addEventListener('click',()=>{
+    if(!claimCompensation())return;
+    box.dataset.done='1';
+    btn.hidden=true;
+    paintComp();
+    setTimeout(()=>{box.hidden=true;},2200);
+  });
+}
+mountBinderTools();
+mountCompensationBanner();`
   );
 
   return html;
