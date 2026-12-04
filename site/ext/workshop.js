@@ -135,6 +135,7 @@ function editorMarkup(card) {
         <button type="submit" class="hb-button" data-hb-action="save-show">${tr('保存并查看卡面', 'Save and view card')}</button>
         ${button('export', tr('导出分享代码', 'Export share code'))}
         ${button('import', tr('导入分享代码', 'Import share code'))}
+        ${button('pack-io', tr('卡包合集导入/导出', 'Pack bundle'))}
         ${card.id ? button('delete', tr('删除', 'Delete'), 'hb-danger') : ''}
       </div>
     </footer>
@@ -653,6 +654,7 @@ function openEditor(id, restored) {
     }
   });
   action(form, 'import').addEventListener('click', () => openCodeImport(returnToEditor()));
+  action(form, 'pack-io').addEventListener('click', () => openPackBundle(returnToEditor()));
   action(form, 'delete')?.addEventListener('click', () => {
     const back = returnToEditor();
     const confirm = openPanel(tr('删除自制卡牌', 'Delete custom card'), `
@@ -778,6 +780,124 @@ function openCodeImport(back) {
       failure(panel, error);
     } finally {
       submit.disabled = file.disabled = backButton.disabled = false;
+    }
+  });
+}
+
+const maxPackFileBytes = 12 * 1024 * 1024;
+
+function openPackBundle(back) {
+  const existing = HB.custom.list();
+  const listMarkup = existing.length
+    ? existing.map(c => `<label class="hb-check"><input type="checkbox" name="packCard" value="${c.id}" checked>
+        <span>${escapeHtml(c.name)}${c.role ? ` · ${escapeHtml(c.role)}` : ''}</span></label>`).join('')
+    : `<p class="hb-hint">${tr('当前还没有已保存的自制卡，可直接导入别人分享的合集 JSON。', 'No saved custom cards yet. You can still import a shared pack JSON below.')}</p>`;
+  const panel = openPanel(tr('自制卡包合集', 'Custom card pack bundle'), `
+    <div class="hb-stack">
+      ${section(tr('导出合集 JSON', 'Export pack JSON'), `
+        <div class="hb-stack">
+          <label class="hb-field">${tr('合集名称（可选）', 'Pack title (optional)')}
+            <input id="hb-pack-title" type="text" maxlength="60" placeholder="${tr('例如：我的自推合集', 'e.g. My favorites pack')}"></label>
+          <div class="hb-pack-list">${listMarkup}</div>
+          <div class="hb-actions">
+            ${existing.length ? button('pack-all', tr('全选 / 反选', 'Toggle all')) : ''}
+            ${button('pack-export', tr('下载合集 JSON', 'Download pack JSON'), 'hb-primary', existing.length ? '' : 'disabled')}
+          </div>
+        </div>`)}
+      ${section(tr('批量导入合集 JSON', 'Import pack JSON'), `
+        <div class="hb-stack">
+          <label class="hb-field">${tr('选择卡包合集文件', 'Choose pack JSON file')}
+            <input id="hb-pack-file" type="file" accept=".json,application/json"></label>
+          <div class="hb-confirm" id="hb-pack-confirm" hidden>
+            <p></p>
+            <div class="hb-actions">
+              ${button('pack-import', tr('确认批量导入', 'Import pack'), 'hb-primary')}
+              ${button('pack-cancel', tr('取消', 'Cancel'))}
+            </div>
+          </div>
+        </div>`)}
+    </div>
+    ${status}
+    <div class="hb-actions">${button('back', tr('返回', 'Back'))}</div>`, back);
+
+  const file = panel.querySelector('#hb-pack-file');
+  const confirmBox = panel.querySelector('#hb-pack-confirm');
+  const titleInput = panel.querySelector('#hb-pack-title');
+  const exportBtn = action(panel, 'pack-export');
+  const toggleBtn = action(panel, 'pack-all');
+  const importBtn = action(panel, 'pack-import');
+  let pendingRaw = null;
+
+  action(panel, 'back').addEventListener('click', back);
+  toggleBtn?.addEventListener('click', () => {
+    const boxes = [...panel.querySelectorAll('input[name="packCard"]')];
+    const allChecked = boxes.every(b => b.checked);
+    boxes.forEach(b => { b.checked = !allChecked; });
+  });
+  exportBtn.addEventListener('click', () => {
+    tell(panel, '');
+    const ids = [...panel.querySelectorAll('input[name="packCard"]:checked')].map(b => Number(b.value));
+    if (!ids.length) {
+      tell(panel, tr('请至少勾选一张自制卡。', 'Select at least one custom card.'), true);
+      return;
+    }
+    try {
+      const json = HB.custom.exportPack(ids, titleInput.value.trim());
+      const stamp = new Date().toISOString().slice(0, 10);
+      download(`100b-pack-${stamp}.json`, new Blob([json], { type: 'application/json' }));
+      tell(panel, tr(`已导出 ${ids.length} 张自制卡。`, `Exported ${ids.length} custom cards.`));
+    } catch (error) {
+      failure(panel, error);
+    }
+  });
+  file.addEventListener('change', async () => {
+    confirmBox.hidden = true;
+    pendingRaw = null;
+    tell(panel, '');
+    const selected = file.files[0];
+    file.value = '';
+    if (!selected) return;
+    if (selected.size > maxPackFileBytes) {
+      tell(panel, tr('合集文件不能超过 12 MB。', 'The pack file exceeds 12 MB.'), true);
+      return;
+    }
+    try {
+      const text = await selected.text();
+      const parsed = window.HBCustomCore.importPack(text, new Map(HB.abilities().map((a, i) => [a.name, i])));
+      if (!parsed) throw new Error(tr('这不是有效的自制卡包合集文件。', 'This is not a valid custom card pack file.'));
+      const ownedSet = new Set(HB.custom.list().map(c => window.HBCustomCore.contentKey(c)));
+      const dupes = parsed.cards.filter(c => ownedSet.has(window.HBCustomCore.contentKey(c))).length;
+      const fresh = parsed.cards.length - dupes;
+      const namePart = parsed.title ? tr(`「${parsed.title}」`, `“${parsed.title}” `) : '';
+      confirmBox.querySelector('p').textContent = tr(
+        `合集 ${namePart}共 ${parsed.cards.length} 张卡：新增 ${fresh} 张，跳过重复 ${dupes} 张。`,
+        `Pack ${namePart}contains ${parsed.cards.length} cards: ${fresh} new, ${dupes} already in your collection.`
+      );
+      pendingRaw = text;
+      confirmBox.hidden = false;
+    } catch (error) {
+      failure(panel, error);
+    }
+  });
+  action(panel, 'pack-cancel').addEventListener('click', () => {
+    pendingRaw = null;
+    confirmBox.hidden = true;
+  });
+  importBtn.addEventListener('click', () => {
+    if (!pendingRaw) return;
+    importBtn.disabled = true;
+    try {
+      const res = HB.custom.importPack(pendingRaw);
+      pendingRaw = null;
+      confirmBox.hidden = true;
+      tell(panel, tr(
+        `已导入合集：新增 ${res.added} 张，跳过重复 ${res.skipped} 张。`,
+        `Imported pack: ${res.added} added, ${res.skipped} skipped.`
+      ));
+    } catch (error) {
+      failure(panel, error);
+    } finally {
+      importBtn.disabled = false;
     }
   });
 }

@@ -204,3 +204,39 @@ export async function deleteAccount(sql, userId, { password }) {
   await sql('DELETE FROM bcards.users WHERE id = $1', [userId]);
   return { ok: true };
 }
+
+export async function changePassword({ sql, now, random }, userId, tokenHash, { currentPassword, newPassword }) {
+  await rateLimit(sql, now, `password:${userId}`, 5, LOGIN_WINDOW, userId);
+  if (!isPassword(newPassword)) {
+    throw new ApiError(400, 'INVALID_PASSWORD', '新密码长度须为 8–128 个字符。');
+  }
+  const [user] = await sql('SELECT pass_hash FROM bcards.users WHERE id = $1', [userId]);
+  if (!user) throw unauthorized();
+  if (!isPassword(currentPassword) || !await matchesPassword(currentPassword, user.pass_hash)) {
+    throw new ApiError(403, 'INVALID_CURRENT_PASSWORD', '当前密码错误。');
+  }
+  if (currentPassword === newPassword) {
+    throw new ApiError(400, 'SAME_PASSWORD', '新密码不能与当前密码相同。');
+  }
+  const nextHash = await hashPassword(newPassword, random);
+  const [updated] = await sql(`
+    WITH changed AS (
+      UPDATE bcards.users SET pass_hash = $2 WHERE id = $1 RETURNING id
+    ), revoked AS (
+      DELETE FROM bcards.sessions
+      WHERE user_id IN (SELECT id FROM changed) AND token_hash <> $3
+      RETURNING token_hash
+    )
+    SELECT (SELECT COUNT(*)::integer FROM changed) AS ok,
+           (SELECT COUNT(*)::integer FROM revoked) AS revoked`,
+  [userId, nextHash, tokenHash]);
+  if (!updated?.ok) throw unauthorized();
+  return { ok: true, revoked: updated.revoked ?? 0 };
+}
+
+export async function logoutOthers(sql, userId, tokenHash) {
+  const rows = await sql(
+    'DELETE FROM bcards.sessions WHERE user_id = $1 AND token_hash <> $2 RETURNING token_hash',
+    [userId, tokenHash]);
+  return { ok: true, revoked: rows.length };
+}

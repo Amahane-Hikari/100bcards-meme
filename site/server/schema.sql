@@ -32,10 +32,13 @@ CREATE TABLE IF NOT EXISTS bcards.board (
   score integer NOT NULL,
   level bigint NOT NULL,
   meme integer NOT NULL,
+  acg integer NOT NULL DEFAULT 0,
   ur integer NOT NULL,
   ssr integer NOT NULL,
   updated_at timestamptz NOT NULL
 );
+
+ALTER TABLE bcards.board ADD COLUMN IF NOT EXISTS acg integer NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS bcards.rate (
   bucket text PRIMARY KEY,

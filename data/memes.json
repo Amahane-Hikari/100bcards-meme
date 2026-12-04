@@ -76,7 +76,16 @@
     ],
     "basis": "以选秀舞台与「鸡你太美」梗闻名，数值取舞台表现与公众讨论度，不代表对个人的评价。",
     "enBasis": "Known for talent-show stages and the viral 'Ji Ni Tai Mei' meme; stats reflect stage presence and public buzz rather than personal judgment.",
-    "source": "https://baike.baidu.com/item/%E8%94%A1%E5%BE%90%E5%9D%A4"
+    "source": "https://baike.baidu.com/item/%E8%94%A1%E5%BE%90%E5%9D%A4",
+    "visual": {
+      "hair": "#c4c0ca",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#303038",
+      "trim": "#e2dee8",
+      "legs": "#26262e",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000002,
@@ -150,7 +159,16 @@
     ],
     "basis": "「年轻人不讲武德」「接化发」名场面的当事人，数值按公开影像中的状态估算。",
     "enBasis": "Subject of the viral 'youngsters have no martial ethics' and 'Jie-Hua-Fa' clips; stats reflect public footage impressions.",
-    "source": "https://baike.baidu.com/item/%E9%A9%AC%E4%BF%9D%E5%9B%BD"
+    "source": "https://baike.baidu.com/item/%E9%A9%AC%E4%BF%9D%E5%9B%BD",
+    "visual": {
+      "hair": "#b8b4be",
+      "head": "crop",
+      "body": "sash",
+      "cloth": "#f2eee4",
+      "trim": "#303440",
+      "legs": "#282c36",
+      "item": null
+    }
   },
   {
     "rawId": 97700000003,
@@ -224,7 +242,16 @@
     ],
     "basis": "抽象文化中被反复玩梗的主播，数值取直播反应与舆论承受能力。",
     "enBasis": "Frequently memed streamer in Chinese 'abstract' internet culture; stats reflect livestream banter and resilience to online noise.",
-    "source": "https://baike.baidu.com/item/%E5%AD%99%E7%AC%91%E5%B7%9D"
+    "source": "https://baike.baidu.com/item/%E5%AD%99%E7%AC%91%E5%B7%9D",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "bald",
+      "body": "shirt",
+      "cloth": "#2e3440",
+      "trim": "#e85848",
+      "legs": "#3a4252",
+      "hat": "cap"
+    }
   },
   {
     "rawId": 97700000004,
@@ -303,7 +330,15 @@
     ],
     "basis": "「Are you OK」名场面与小米发布会文化，数值取工程师出身与长期经营。",
     "enBasis": "Known for Xiaomi keynotes and the 'Are you OK' meme; stats reflect engineering roots and decades of building companies.",
-    "source": "https://baike.baidu.com/item/%E9%9B%B7%E5%86%9B"
+    "source": "https://baike.baidu.com/item/%E9%9B%B7%E5%86%9B",
+    "visual": {
+      "hair": "#2a262a",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#24262e",
+      "trim": "#ff6900",
+      "legs": "#385488"
+    }
   },
   {
     "rawId": 97700000005,
@@ -382,7 +417,15 @@
     ],
     "basis": "「真还传」与发布会名场面，数值取演讲说服力与连续创业的抗压表现。",
     "enBasis": "Known for iconic keynotes and his 'Zhen Huan Zhuan' debt-repayment saga; stats reflect public speaking and resilience.",
-    "source": "https://baike.baidu.com/item/%E7%BD%97%E6%B0%B8%E6%B5%A9"
+    "source": "https://baike.baidu.com/item/%E7%BD%97%E6%B0%B8%E6%B5%A9",
+    "visual": {
+      "hair": "#2c2628",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#2a2a30",
+      "trim": "#c8343a",
+      "legs": "#343844"
+    }
   },
   {
     "rawId": 97700000006,
@@ -456,7 +499,15 @@
     ],
     "basis": "「你行你上」等被大量玩梗的名场面，数值取长期武术训练与动作片拍摄强度。",
     "enBasis": "Action star behind numerous viral quotes; stats reflect decades of martial arts training and action-film stunt work.",
-    "source": "https://baike.baidu.com/item/%E5%90%B4%E4%BA%AC"
+    "source": "https://baike.baidu.com/item/%E5%90%B4%E4%BA%AC",
+    "visual": {
+      "hair": "#262226",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#3b4a3a",
+      "trim": "#d83838",
+      "legs": "#2e382e"
+    }
   },
   {
     "rawId": 97700000007,
@@ -530,7 +581,16 @@
     ],
     "basis": "「一眼丁真」与理塘文旅出圈的当事人，数值取公开影像中的体能与外貌印象。",
     "enBasis": "Rose to fame from Litang tourism clips and the 'Yi Yan Ding Zhen' meme; stats reflect public video impressions.",
-    "source": "https://baike.baidu.com/item/%E4%B8%81%E7%9C%9F"
+    "source": "https://baike.baidu.com/item/%E4%B8%81%E7%9C%9F",
+    "visual": {
+      "hair": "#282226",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#6a4430",
+      "trim": "#d84838",
+      "legs": "#3a3430",
+      "hat": "chullo"
+    }
   },
   {
     "rawId": 97700000008,
@@ -609,7 +669,15 @@
     ],
     "basis": "「老八秘制小汉堡」名场面的当事人，数值取吃播承受力与味觉，不涉及任何健康建议。",
     "enBasis": "Known for viral shock-mukbang clips; stats reflect livestream endurance and meme reach, not dietary advice.",
-    "source": "https://baike.baidu.com/item/%E8%80%81%E5%85%AB%E7%A7%98%E5%88%B6%E5%B0%8F%E6%B1%89%E5%A0%A1"
+    "source": "https://baike.baidu.com/item/%E8%80%81%E5%85%AB%E7%A7%98%E5%88%B6%E5%B0%8F%E6%B1%89%E5%A0%A1",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "bald",
+      "body": "shirt",
+      "cloth": "#4a5a44",
+      "trim": "#e0c050",
+      "legs": "#3a4038"
+    }
   },
   {
     "rawId": 97700000009,
@@ -688,7 +756,15 @@
     ],
     "basis": "「duang」等广告与花絮被反复二次创作，数值取长期动作片实拍强度。",
     "enBasis": "Global action-film icon whose 'Duang' ad spawned endless remixes; stats reflect decades of live-action stunt work.",
-    "source": "https://baike.baidu.com/item/%E6%88%90%E9%BE%99"
+    "source": "https://baike.baidu.com/item/%E6%88%90%E9%BE%99",
+    "visual": {
+      "hair": "#2c2628",
+      "head": "short",
+      "body": "sash",
+      "cloth": "#e8dfd0",
+      "trim": "#383030",
+      "legs": "#2c2828"
+    }
   },
   {
     "rawId": 97700000010,
@@ -762,7 +838,15 @@
     ],
     "basis": "「奥利给」名场面的当事人，数值取冬泳耐受与公开影像中的体能。",
     "enBasis": "Known for the 'Ao Li Gei' catchphrase and winter-swimming videos; stats reflect cold tolerance and physical grit.",
-    "source": "https://baike.baidu.com/item/%E6%9C%9D%E9%98%B3%E5%86%AC%E6%B3%B3%E6%80%AA%E9%B8%BD"
+    "source": "https://baike.baidu.com/item/%E6%9C%9D%E9%98%B3%E5%86%AC%E6%B3%B3%E6%80%AA%E9%B8%BD",
+    "visual": {
+      "hair": "#2e2a2e",
+      "head": "bald",
+      "body": "bare",
+      "cloth": "#d83838",
+      "trim": "#f0d050",
+      "legs": "#2858a8"
+    }
   },
   {
     "rawId": 97700000011,
@@ -836,7 +920,15 @@
     ],
     "basis": "沈阳大街「猛虎过江」等片段的主角，数值取直播反应与梗的传播度。",
     "enBasis": "Lead figure of the viral Shenyang street skits; stats reflect improv energy and meme spread.",
-    "source": "https://wap.gamersky.com/news/Content-2196618.html"
+    "source": "https://wap.gamersky.com/news/Content-2196618.html",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#282830",
+      "trim": "#f0c040",
+      "legs": "#22222a"
+    }
   },
   {
     "rawId": 97700000012,
@@ -910,7 +1002,15 @@
     ],
     "basis": "「神鹰黑手哥」，以肢体动作被反复剪辑闻名，数值取公开视频表现。",
     "enBasis": "Known as 'Shenying Heishou Ge' for endlessly remixed dance moves; stats reflect viral video impressions.",
-    "source": "https://m.163.com/dy/article/JRUDTQ2Q0526D8LR.html"
+    "source": "https://m.163.com/dy/article/JRUDTQ2Q0526D8LR.html",
+    "visual": {
+      "hair": "#282428",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#303848",
+      "trim": "#e85040",
+      "legs": "#2c303a"
+    }
   },
   {
     "rawId": 97700000013,
@@ -984,7 +1084,15 @@
     ],
     "basis": "以体重与食量出圈的吃播博主，数值取食量与长期直播强度。",
     "enBasis": "Food streamer who went viral for massive meals; stats reflect appetite and streaming stamina.",
-    "source": "https://sdxw.iqilu.com/share/YS0yMS0xNzI5NDU1Mw.html"
+    "source": "https://sdxw.iqilu.com/share/YS0yMS0xNzI5NDU1Mw.html",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#b83838",
+      "trim": "#f4ece0",
+      "legs": "#3a4254"
+    }
   },
   {
     "rawId": 97700000014,
@@ -1058,7 +1166,15 @@
     ],
     "basis": "「我太难了」「金色维也纳」等名场面，数值取临场反应与表达欲。",
     "enBasis": "Known for 'Wo Tai Nan Le' and viral livestream moments; stats reflect quick wit and expressive performance.",
-    "source": "https://baike.baidu.com/item/%E8%8D%AF%E6%B0%B4%E5%93%A5"
+    "source": "https://baike.baidu.com/item/%E8%8D%AF%E6%B0%B4%E5%93%A5",
+    "visual": {
+      "hair": "#30282c",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#3868b8",
+      "trim": "#f4f0e8",
+      "legs": "#2c3444"
+    }
   },
   {
     "rawId": 97700000015,
@@ -1132,7 +1248,17 @@
     ],
     "basis": "《我的滑板鞋》作者，数值取作品传播度与个人创作状态。",
     "enBasis": "Creator of the viral hit 'My Skateboard Shoes'; stats reflect the song's reach and personal songwriting drive.",
-    "source": "https://baike.baidu.com/item/%E5%BA%9E%E9%BA%A6%E9%83%8E"
+    "source": "https://baike.baidu.com/item/%E5%BA%9E%E9%BA%A6%E9%83%8E",
+    "visual": {
+      "hair": "#2c262a",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#383848",
+      "trim": "#f0d050",
+      "legs": "#282836",
+      "hat": "cap",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000016,
@@ -1211,7 +1337,16 @@
     ],
     "basis": "「刑部尚书」无用发明家，数值取动手能力与创意联想。",
     "enBasis": "Famous for hilariously 'useless' metalworking inventions; stats reflect craftsmanship and creative ideation.",
-    "source": "https://baike.baidu.com/item/%E8%80%BF%E5%B8%85"
+    "source": "https://baike.baidu.com/item/%E8%80%BF%E5%B8%85",
+    "visual": {
+      "hair": "#302828",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#4a6078",
+      "trim": "#c8a050",
+      "legs": "#384454",
+      "item": "slate"
+    }
   },
   {
     "rawId": 97700000017,
@@ -1290,7 +1425,16 @@
     ],
     "basis": "「漂亮警告」等口头禅出圈，数值取农活经验与镜头表现。",
     "enBasis": "Went viral for bamboo-rat farming videos and catchy sayings; stats reflect rural know-how and camera charm.",
-    "source": "https://baike.baidu.com/item/%E5%8D%8E%E5%86%9C%E5%85%84%E5%BC%9F"
+    "source": "https://baike.baidu.com/item/%E5%8D%8E%E5%86%9C%E5%85%84%E5%BC%9F",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#4e6c44",
+      "trim": "#e0d098",
+      "legs": "#3e483c",
+      "hat": "straw"
+    }
   },
   {
     "rawId": 97700000018,
@@ -1369,7 +1513,16 @@
     ],
     "basis": "以田园生活影像闻名，数值取手工、农事与镜头呈现能力。",
     "enBasis": "Renowned globally for tranquil countryside and traditional craft videos; stats reflect handcraft, farming, and cinematography.",
-    "source": "https://baike.baidu.com/item/%E6%9D%8E%E5%AD%90%E6%9F%92"
+    "source": "https://baike.baidu.com/item/%E6%9D%8E%E5%AD%90%E6%9F%92",
+    "visual": {
+      "hair": "#241e24",
+      "head": "long",
+      "body": "sash",
+      "cloth": "#c83e48",
+      "trim": "#f5ede0",
+      "legs": "#7c2832",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97700000019,
@@ -1443,7 +1596,15 @@
     ],
     "basis": "「OMG」「所有女生」等口头禅出圈，数值取口条与直播强度。",
     "enBasis": "Famous for 'OMG' and high-energy cosmetics livestreams; stats reflect verbal fluency and stamina.",
-    "source": "https://baike.baidu.com/item/%E6%9D%8E%E4%BD%B3%E7%90%A6"
+    "source": "https://baike.baidu.com/item/%E6%9D%8E%E4%BD%B3%E7%90%A6",
+    "visual": {
+      "hair": "#30262a",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#32303c",
+      "trim": "#e84a68",
+      "legs": "#282834"
+    }
   },
   {
     "rawId": 97700000020,
@@ -1517,7 +1678,16 @@
     ],
     "basis": "以知识型直播出圈，数值取表达与知识储备的公众印象。",
     "enBasis": "Rose to fame through literary-style educational livestreaming; stats reflect eloquence and broad reading.",
-    "source": "https://baike.baidu.com/item/%E8%91%A3%E5%AE%87%E8%BE%89"
+    "source": "https://baike.baidu.com/item/%E8%91%A3%E5%AE%87%E8%BE%89",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#3a4658",
+      "trim": "#f0ece4",
+      "legs": "#2c3442",
+      "item": "book"
+    }
   },
   {
     "rawId": 97700000021,
@@ -1591,7 +1761,15 @@
     ],
     "basis": "「反向带货」式整活直播走红，数值取表演性与直播间节奏。",
     "enBasis": "Went viral for chaotic comedic 'reverse-selling' livestreams; stats reflect comedic timing and showmanship.",
-    "source": "https://baike.baidu.com/item/%E7%96%AF%E7%8B%82%E5%B0%8F%E6%9D%A8%E5%93%A5"
+    "source": "https://baike.baidu.com/item/%E7%96%AF%E7%8B%82%E5%B0%8F%E6%9D%A8%E5%93%A5",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#e85438",
+      "trim": "#f8f4ec",
+      "legs": "#2e3440"
+    }
   },
   {
     "rawId": 97700000022,
@@ -1665,7 +1843,16 @@
     ],
     "basis": "考研与志愿填报领域的网红讲师，数值取讲课表达与经验判断。",
     "enBasis": "Viral university-admission and grad-school lecturer; stats reflect sharp delivery and practical advice.",
-    "source": "https://baike.baidu.com/item/%E5%BC%A0%E9%9B%AA%E5%B3%B0"
+    "source": "https://baike.baidu.com/item/%E5%BC%A0%E9%9B%AA%E5%B3%B0",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#2c3852",
+      "trim": "#f0ece4",
+      "legs": "#242c40",
+      "item": "book"
+    }
   },
   {
     "rawId": 97700000023,
@@ -1744,7 +1931,16 @@
     ],
     "basis": "「法外狂徒张三」系列闻名，数值取讲授能力与公众表达。",
     "enBasis": "Beloved for humorous criminal-law lectures featuring 'Outlaw Zhang San'; stats reflect teaching and public communication.",
-    "source": "https://baike.baidu.com/item/%E7%BD%97%E7%BF%94"
+    "source": "https://baike.baidu.com/item/%E7%BD%97%E7%BF%94",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#283044",
+      "trim": "#e8e4dc",
+      "legs": "#222838",
+      "item": "book"
+    }
   },
   {
     "rawId": 97700000024,
@@ -1818,7 +2014,16 @@
     ],
     "basis": "「洪荒之力」名场面当事人，数值取公开比赛成绩与体能。",
     "enBasis": "Olympic bronze medalist behind the viral 'primordial powers' interview; stats reflect athletic performance.",
-    "source": "https://baike.baidu.com/item/%E5%82%85%E5%9B%AD%E6%85%A7"
+    "source": "https://baike.baidu.com/item/%E5%82%85%E5%9B%AD%E6%85%A7",
+    "visual": {
+      "hair": "#282228",
+      "head": "bob",
+      "body": "shirt",
+      "cloth": "#d8343c",
+      "trim": "#f8e050",
+      "legs": "#2a4a8a",
+      "item": "ball"
+    }
   },
   {
     "rawId": 97700000025,
@@ -1897,7 +2102,15 @@
     ],
     "basis": "「一个集美貌与才华于一身的女子」，数值取内容创作与表演能力。",
     "enBasis": "Pioneering short-video comedian famous for 'beauty and talent combined'; stats reflect writing, editing, and acting.",
-    "source": "https://baike.baidu.com/item/papi%E9%85%B1"
+    "source": "https://baike.baidu.com/item/papi%E9%85%B1",
+    "visual": {
+      "hair": "#4a3228",
+      "head": "bob",
+      "body": "shirt",
+      "cloth": "#e8d8c8",
+      "trim": "#d85a68",
+      "legs": "#3e4e6c"
+    }
   },
   {
     "rawId": 97700000026,
@@ -1971,7 +2184,16 @@
     ],
     "basis": "本名朱之文，从田间唱到全国，数值取嗓音条件与长期劳作。",
     "enBasis": "Born Zhu Zhiwen, rose from rural fields to national stages; stats reflect vocal power and years of farm labor.",
-    "source": "https://baike.baidu.com/item/%E6%9C%B1%E4%B9%8B%E6%96%87"
+    "source": "https://baike.baidu.com/item/%E6%9C%B1%E4%B9%8B%E6%96%87",
+    "visual": {
+      "hair": "#2e2a2e",
+      "head": "crop",
+      "body": "robe",
+      "cloth": "#485a3a",
+      "trim": "#c8b478",
+      "legs": "#343e2c",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000027,
@@ -2045,7 +2267,17 @@
     ],
     "basis": "「哎哟不错哦」与奶茶梗常年流行，数值取创作产出与公众影响力。",
     "enBasis": "Mandopop icon famous for 'Ai Yo Bu Cuo O' and milk-tea memes; stats reflect prolific songwriting and cultural impact.",
-    "source": "https://baike.baidu.com/item/%E5%91%A8%E6%9D%B0%E4%BC%A6"
+    "source": "https://baike.baidu.com/item/%E5%91%A8%E6%9D%B0%E4%BC%A6",
+    "visual": {
+      "hair": "#282226",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#342c3e",
+      "trim": "#e87898",
+      "legs": "#26222e",
+      "hat": "cap",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000028,
@@ -2114,7 +2346,15 @@
     ],
     "basis": "央视记者出圈，数值取镜头表现与公众印象。",
     "enBasis": "CCTV reporter who went viral for warm on-camera presence; stats reflect broadcast poise and public appeal.",
-    "source": "https://baike.baidu.com/item/%E7%8E%8B%E5%86%B0%E5%86%B0"
+    "source": "https://baike.baidu.com/item/%E7%8E%8B%E5%86%B0%E5%86%B0",
+    "visual": {
+      "hair": "#382a26",
+      "head": "bob",
+      "body": "dress",
+      "cloth": "#e86878",
+      "trim": "#fbf7f0",
+      "legs": "#3a3a4a"
+    }
   },
   {
     "rawId": 97700000029,
@@ -2188,7 +2428,15 @@
     ],
     "basis": "东北农村流水账短视频走红，数值取农活与拍摄能力。",
     "enBasis": "Went viral for fast-cut northeastern rural daily-life vlogs; stats reflect rural life skills and crisp editing.",
-    "source": "https://baike.baidu.com/item/%E5%BC%A0%E5%90%8C%E5%AD%A6"
+    "source": "https://baike.baidu.com/item/%E5%BC%A0%E5%90%8C%E5%AD%A6",
+    "visual": {
+      "hair": "#2c2628",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#3c5268",
+      "trim": "#d8c088",
+      "legs": "#343a44"
+    }
   },
   {
     "rawId": 97700000030,
@@ -2262,7 +2510,16 @@
     ],
     "basis": "「韦神」，数值取公开的竞赛成绩与学术表现，外貌按公开照片估算。",
     "enBasis": "Nicknamed 'God Wei'; stats reflect documented math competition gold medals and academic standing.",
-    "source": "https://baike.baidu.com/item/%E9%9F%A6%E4%B8%9C%E5%A5%95"
+    "source": "https://baike.baidu.com/item/%E9%9F%A6%E4%B8%9C%E5%A5%95",
+    "visual": {
+      "hair": "#2a262a",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#526274",
+      "trim": "#e0e4e8",
+      "legs": "#363c46",
+      "item": "slate"
+    }
   },
   {
     "rawId": 97700000031,
@@ -2331,7 +2588,15 @@
     ],
     "basis": "本名韦勇，「难受想哭」口音梗当事人，数值取方言口音与情绪表达。",
     "enBasis": "Born Wei Yong, subject of the viral 'Lan Shou Xiang Gu' accent meme; stats reflect dialect meme reach.",
-    "source": "https://news.cri.cn/20161017/292988a6-7314-3e49-840f-4f21ce461383-6.html"
+    "source": "https://news.cri.cn/20161017/292988a6-7314-3e49-840f-4f21ce461383-6.html",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#4a78c0",
+      "trim": "#e8f0f8",
+      "legs": "#32486c"
+    }
   },
   {
     "rawId": 97700000032,
@@ -2400,7 +2665,15 @@
     ],
     "basis": "「萝莉变大妈」露脸事件当事人，数值取直播表现与舆论压力。",
     "enBasis": "Subject of the 2019 livestream filter-glitch incident; stats reflect voice streaming and sudden media scrutiny.",
-    "source": "https://zh.wikipedia.org/wiki/%E4%B9%94%E7%A2%A7%E8%90%9D%E6%AE%BF%E4%B8%8B"
+    "source": "https://zh.wikipedia.org/wiki/%E4%B9%94%E7%A2%A7%E8%90%9D%E6%AE%BF%E4%B8%8B",
+    "visual": {
+      "hair": "#3a2a28",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e888a4",
+      "trim": "#f8f0f4",
+      "legs": "#483848"
+    }
   },
   {
     "rawId": 97700000033,
@@ -2469,7 +2742,16 @@
     ],
     "basis": "《童话镇》原唱，数值取唱功与直播表达。",
     "enBasis": "Original singer of 'Fairy Tale Town'; stats reflect vocal delivery and livestream storytelling.",
-    "source": "https://baike.baidu.com/item/%E9%99%88%E4%B8%80%E5%8F%91%E5%84%BF"
+    "source": "https://baike.baidu.com/item/%E9%99%88%E4%B8%80%E5%8F%91%E5%84%BF",
+    "visual": {
+      "hair": "#362828",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#3c4c70",
+      "trim": "#f2ece4",
+      "legs": "#2c344a",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000034,
@@ -2543,7 +2825,15 @@
     ],
     "basis": "「金牌讲师」「芜湖起飞」，数值取游戏理解与直播梗含量。",
     "enBasis": "Known as 'Gold Lecturer' and for 'Wuhu Take Off'; stats reflect game commentary and meme density.",
-    "source": "https://baike.baidu.com/item/%E8%8A%9C%E6%B9%96%E5%A4%A7%E5%8F%B8%E9%A9%AC"
+    "source": "https://baike.baidu.com/item/%E8%8A%9C%E6%B9%96%E5%A4%A7%E5%8F%B8%E9%A9%AC",
+    "visual": {
+      "hair": "#2c2628",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#343846",
+      "trim": "#e8b840",
+      "legs": "#2a2e38"
+    }
   },
   {
     "rawId": 97700000035,
@@ -2612,7 +2902,15 @@
     ],
     "basis": "DNF 头部主播，数值取操作反应与直播节奏。",
     "enBasis": "Top DNF streamer; stats reflect mechanical reflexes and high-energy stream pacing.",
-    "source": "https://baike.baidu.com/item/%E6%97%AD%E6%97%AD%E5%AE%9D%E5%AE%9D"
+    "source": "https://baike.baidu.com/item/%E6%97%AD%E6%97%AD%E5%AE%9D%E5%AE%9D",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#303440",
+      "trim": "#d84040",
+      "legs": "#282c36"
+    }
   },
   {
     "rawId": 97700000036,
@@ -2681,7 +2979,15 @@
     ],
     "basis": "「嘎子」，童星出身后转直播，「潘嘎之交」当事人之一。",
     "enBasis": "Child star known as 'Gazi' who later moved into livestreaming; stats reflect early acting and viral meme buzz.",
-    "source": "https://baike.baidu.com/item/%E8%B0%A2%E5%AD%9F%E4%BC%9F"
+    "source": "https://baike.baidu.com/item/%E8%B0%A2%E5%AD%9F%E4%BC%9F",
+    "visual": {
+      "hair": "#282226",
+      "head": "crop",
+      "body": "shirt",
+      "cloth": "#343a34",
+      "trim": "#d8b050",
+      "legs": "#2e3238"
+    }
   },
   {
     "rawId": 97700000037,
@@ -2750,7 +3056,15 @@
     ],
     "basis": "「潘嘎之交」当事人，事件后成为网络玩梗对象。",
     "enBasis": "Veteran comedy actor who became a viral meme subject after livestreaming controversies; stats reflect stage comedy craft.",
-    "source": "https://baike.baidu.com/item/%E6%BD%98%E9%95%BF%E6%B1%9F"
+    "source": "https://baike.baidu.com/item/%E6%BD%98%E9%95%BF%E6%B1%9F",
+    "visual": {
+      "hair": "#3a3438",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#3c3448",
+      "trim": "#d84448",
+      "legs": "#2c2836"
+    }
   },
   {
     "rawId": 97700000038,
@@ -2819,7 +3133,16 @@
     ],
     "basis": "与罗永浩的辩论成为名场面，「OK」被反复玩梗。",
     "enBasis": "Tech reviewer remembered for his famous debate with Luo Yonghao and the 'OK' meme; stats reflect product analysis.",
-    "source": "https://baike.baidu.com/item/%E7%8E%8B%E8%87%AA%E5%A6%82"
+    "source": "https://baike.baidu.com/item/%E7%8E%8B%E8%87%AA%E5%A6%82",
+    "visual": {
+      "hair": "#2a2428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#2c3648",
+      "trim": "#78b0e8",
+      "legs": "#242c3c",
+      "item": "slate"
+    }
   },
   {
     "rawId": 97700000039,
@@ -2888,7 +3211,15 @@
     ],
     "basis": "本名罗玉凤，初代网络红人，数值取舆论承受与自我表达。",
     "enBasis": "Born Luo Yufeng, early Chinese internet celebrity; stats reflect publicity resilience and self-expression.",
-    "source": "https://baike.baidu.com/item/%E7%BD%97%E7%8E%89%E5%87%A4"
+    "source": "https://baike.baidu.com/item/%E7%BD%97%E7%8E%89%E5%87%A4",
+    "visual": {
+      "hair": "#2a2228",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#d85070",
+      "trim": "#f8e8c8",
+      "legs": "#3a3240"
+    }
   },
   {
     "rawId": 97700000040,
@@ -2957,7 +3288,16 @@
     ],
     "basis": "初代网红之一，以论坛照片与「S 形」姿势出圈。",
     "enBasis": "First-generation BBS celebrity famous for her iconic S-pose photos; stats reflect early web fame and resilience.",
-    "source": "https://baike.baidu.com/item/%E8%8A%99%E8%93%89%E5%A7%90%E5%A7%90"
+    "source": "https://baike.baidu.com/item/%E8%8A%99%E8%93%89%E5%A7%90%E5%A7%90",
+    "visual": {
+      "hair": "#2c2228",
+      "head": "long",
+      "body": "dress",
+      "cloth": "#e04868",
+      "trim": "#f8e060",
+      "legs": "#442c38",
+      "hat": "flower"
+    }
   },
   {
     "rawId": 97700000041,
@@ -3021,7 +3361,15 @@
     ],
     "basis": "街头照片走红后被大量二次创作，「乞丐混搭」成为当年的流行词。",
     "enBasis": "Rose to fame from candid street photos dubbed 'stylish hobo chic'; stats reflect viral visual presence.",
-    "source": "https://baike.baidu.com/item/%E7%8A%80%E5%88%A9%E5%93%A5"
+    "source": "https://baike.baidu.com/item/%E7%8A%80%E5%88%A9%E5%93%A5",
+    "visual": {
+      "hair": "#362e2c",
+      "head": "short",
+      "body": "robe",
+      "cloth": "#4c524a",
+      "trim": "#c87038",
+      "legs": "#34383e"
+    }
   },
   {
     "rawId": 97700000042,
@@ -3080,7 +3428,15 @@
     ],
     "basis": "「贾君鹏你妈妈喊你回家吃饭」，中文互联网最著名的空帖之一。",
     "enBasis": "Subject of 'Jia Junpeng, your mom is calling you home for dinner', one of Chinese internet's most famous empty forum posts.",
-    "source": "https://www.chinanews.com.cn/it/news/2009/07-27/1792521.shtml"
+    "source": "https://www.chinanews.com.cn/it/news/2009/07-27/1792521.shtml",
+    "visual": {
+      "hair": "#2c262a",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#547098",
+      "trim": "#f0ece0",
+      "legs": "#3a4658"
+    }
   },
   {
     "rawId": 97700000043,
@@ -3149,7 +3505,15 @@
     ],
     "basis": "「江南皮革厂倒闭了」街头广告歌的主人公，几乎成了中文互联网的城市声音。",
     "enBasis": "Protagonist of the ubiquitous 'Jiangnan Leather Factory went bankrupt' street-speaker jingle across Chinese cities.",
-    "source": "https://news.cri.cn/20180810/3577893f-265c-5664-f7ee-43a5ef795a98.html"
+    "source": "https://news.cri.cn/20180810/3577893f-265c-5664-f7ee-43a5ef795a98.html",
+    "visual": {
+      "hair": "#2e282c",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#5a3a2c",
+      "trim": "#e8c050",
+      "legs": "#382a24"
+    }
   },
   {
     "rawId": 97700000044,
@@ -3213,7 +3577,16 @@
     ],
     "basis": "本名程书林，《烤面筋》走红街头的歌手，2025 年病逝。",
     "enBasis": "Born Cheng Shulin, street singer who went viral with 'Grilled Gluten'; passed away from illness in 2025.",
-    "source": "https://finance.sina.com.cn/jjxw/2025-03-29/doc-ineriaar0415874.shtml"
+    "source": "https://finance.sina.com.cn/jjxw/2025-03-29/doc-ineriaar0415874.shtml",
+    "visual": {
+      "hair": "#322828",
+      "head": "long",
+      "body": "shirt",
+      "cloth": "#784830",
+      "trim": "#e8b848",
+      "legs": "#3a322e",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000045,
@@ -3282,7 +3655,15 @@
     ],
     "basis": "「国民老公」，以犀利评论与被玩梗闻名，数值取公众影响力与商业经历。",
     "enBasis": "Known for blunt online commentary and esports investments; stats reflect public visibility and venture experience.",
-    "source": "https://baike.baidu.com/item/%E7%8E%8B%E6%80%9D%E8%81%AA"
+    "source": "https://baike.baidu.com/item/%E7%8E%8B%E6%80%9D%E8%81%AA",
+    "visual": {
+      "hair": "#2c262a",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#2c303c",
+      "trim": "#e0c058",
+      "legs": "#242834"
+    }
   },
   {
     "rawId": 97700000046,
@@ -3356,7 +3737,16 @@
     ],
     "basis": "以段子手与综艺感闻名，数值取音乐产出与综艺表达。",
     "enBasis": "Singer and variety-show quipster known for fast-paced humor and catchy pop tracks.",
-    "source": "https://baike.baidu.com/item/%E5%A4%A7%E5%BC%A0%E4%BC%9F"
+    "source": "https://baike.baidu.com/item/%E5%A4%A7%E5%BC%A0%E4%BC%9F",
+    "visual": {
+      "hair": "#2a2430",
+      "head": "short",
+      "body": "shirt",
+      "cloth": "#38b878",
+      "trim": "#f8e048",
+      "legs": "#2c3448",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000047,
@@ -3430,7 +3820,15 @@
     ],
     "basis": "「芳心纵火犯」「北大还行」，数值取主持功力与临场反应。",
     "enBasis": "TV host famous for quick wit and memes like 'Peking University was just okay'; stats reflect eloquence and composure.",
-    "source": "https://baike.baidu.com/item/%E6%92%92%E8%B4%9D%E5%AE%81"
+    "source": "https://baike.baidu.com/item/%E6%92%92%E8%B4%9D%E5%AE%81",
+    "visual": {
+      "hair": "#282428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#263044",
+      "trim": "#d84048",
+      "legs": "#202838"
+    }
   },
   {
     "rawId": 97700000048,
@@ -3504,7 +3902,16 @@
     ],
     "basis": "「食屎啦你」表情包长红，唱功本身稳居一线。",
     "enBasis": "Cantopop 'God of Songs' whose classic film reaction meme stayed viral for decades alongside top-tier vocals.",
-    "source": "https://baike.baidu.com/item/%E5%BC%A0%E5%AD%A6%E5%8F%8B"
+    "source": "https://baike.baidu.com/item/%E5%BC%A0%E5%AD%A6%E5%8F%8B",
+    "visual": {
+      "hair": "#2c282c",
+      "head": "short",
+      "body": "suit",
+      "cloth": "#2e2a3a",
+      "trim": "#d8b458",
+      "legs": "#24222e",
+      "item": "note"
+    }
   },
   {
     "rawId": 97700000049,
@@ -3573,7 +3980,15 @@
     ],
     "basis": "「直播一姐」，数值取直播成绩与后续风波中的公众评价。",
     "enBasis": "Former top e-commerce livestreamer; stats reflect peak sales volume and public visibility.",
-    "source": "https://baike.baidu.com/item/%E8%96%87%E5%A8%85"
+    "source": "https://baike.baidu.com/item/%E8%96%87%E5%A8%85",
+    "visual": {
+      "hair": "#3a2c28",
+      "head": "long",
+      "body": "suit",
+      "cloth": "#e8dce4",
+      "trim": "#c84868",
+      "legs": "#3a3444"
+    }
   },
   {
     "rawId": 97700000050,
@@ -3642,6 +4057,14 @@
     ],
     "basis": "长期新闻主播，数值取播音功底与稳定性。",
     "enBasis": "Longtime national news anchor known for crisp diction and viral cheek-puffing memes; stats reflect broadcast precision.",
-    "source": "https://baike.baidu.com/item/%E5%BA%B7%E8%BE%89"
+    "source": "https://baike.baidu.com/item/%E5%BA%B7%E8%BE%89",
+    "visual": {
+      "hair": "#282428",
+      "head": "crop",
+      "body": "suit",
+      "cloth": "#243048",
+      "trim": "#c8343c",
+      "legs": "#1e2638"
+    }
   }
 ]

@@ -1882,6 +1882,182 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
 .hb-cloud .hb-board-footnote {
   font-size: 12px;
 }
+
+.binder-tabs {
+  flex-wrap: wrap;
+}
+
+.hb-binder-tools {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.hb-search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hb-search-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 34px 7px 12px;
+  border: 1px solid var(--hb-line);
+  border-radius: 10px;
+  background: var(--hb-paper);
+  color: var(--hb-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.hb-search-input:focus-visible {
+  outline: 2px solid var(--hb-focus);
+  outline-offset: 2px;
+}
+
+.hb-search-clear {
+  position: absolute;
+  inset-inline-end: 6px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--hb-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hb-pack-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hb-progress-pill {
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid var(--hb-line);
+  border-radius: 10px;
+  background: var(--hb-paper);
+  color: var(--hb-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.hb-progress-pill:hover {
+  border-color: #a58e67;
+  transform: translateY(-1px);
+}
+
+.hb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.hb-progress-head em {
+  font-style: normal;
+  color: var(--hb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hb-progress-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(120, 90, 50, .14);
+  overflow: hidden;
+}
+
+.hb-progress-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9b6cf6, #5eb8ff);
+}
+
+.hb-catalog-summary {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.hb-catalog-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.hb-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.hb-cat-item {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  padding: 8px 9px;
+  border: 1px solid var(--hb-line);
+  border-radius: 9px;
+  background: var(--hb-paper);
+  color: var(--hb-ink);
+  text-align: left;
+  font: inherit;
+}
+
+.hb-cat-item.owned {
+  cursor: pointer;
+}
+
+.hb-cat-item.owned:hover {
+  border-color: #9b6cf6;
+}
+
+.hb-cat-item.missing {
+  opacity: .56;
+  border-style: dashed;
+}
+
+.hb-cat-item b {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.hb-cat-item small {
+  font-size: 11px;
+  color: var(--hb-muted);
+  line-height: 1.25;
+}
+
+@media (max-width: 559px) {
+  .hb-pack-progress {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hb-pack-list {
+  display: grid;
+  gap: 6px;
+  max-height: 28vh;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border: 1px solid var(--hb-line);
+  border-radius: 8px;
+  background: var(--hb-paper);
+}
 </style>
 <script>
 (function (root) {
@@ -2279,8 +2455,59 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
     return sha256Fallback(bytes);
   }
 
+  const PACK_TYPE = '100b-custom-pack';
+
+  function exportPack(cards, abilityIndex, { title = '' } = {}) {
+    if (!Array.isArray(cards) || !cards.length || cards.length > MAX_CARDS) return null;
+    const normalized = [];
+    const seen = new Set();
+    for (const item of cards) {
+      const card = normalizeCard({ ...item, id: ID_BASE + 1, created: 0, updated: 0 }, abilityIndex);
+      if (!card) return null;
+      const key = contentKey(card);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      normalized.push(JSON.parse(key));
+    }
+    if (!normalized.length) return null;
+    const cleanTitle = typeof title === 'string' ? title.replace(/\p{Cc}/gu, '').trim().slice(0, 60) : '';
+    return {
+      v: 1,
+      type: PACK_TYPE,
+      created: new Date().toISOString(),
+      ...(cleanTitle ? { title: cleanTitle } : {}),
+      cards: normalized,
+    };
+  }
+
+  function importPack(raw, abilityIndex) {
+    let data = raw;
+    if (typeof raw === 'string') {
+      try { data = JSON.parse(raw.replace(/^\uFEFF/, '')); } catch { return null; }
+    }
+    if (!object(data) || data.v !== 1 || data.type !== PACK_TYPE ||
+        !Array.isArray(data.cards) || !data.cards.length || data.cards.length > MAX_CARDS) {
+      return null;
+    }
+    const cards = [];
+    const seen = new Set();
+    for (const entry of data.cards) {
+      if (!object(entry)) return null;
+      const card = normalizeCard({ ...entry, id: ID_BASE + 1, created: 0, updated: 0 }, abilityIndex);
+      if (!card) return null;
+      const key = contentKey(card);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      cards.push(card);
+    }
+    const title = typeof data.title === 'string' ? data.title.replace(/\p{Cc}/gu, '').trim().slice(0, 60) : '';
+    const created = typeof data.created === 'string' && Number.isFinite(Date.parse(data.created)) ? data.created : null;
+    return { title, created, cards };
+  }
+
   root.HBCustomCore = Object.freeze({
-    ID_BASE, ID_MAX, MAX_CARDS, isCustomId, normalizeCard, normalizeRegistry, contentKey, hashCard, exportCode, importCode
+    ID_BASE, ID_MAX, MAX_CARDS, isCustomId, normalizeCard, normalizeRegistry, contentKey, hashCard,
+    exportCode, importCode, exportPack, importPack,
   });
 })(globalThis);
 
@@ -4685,6 +4912,14 @@ const supportedPersonId=id=>nativePersonId(id)||customCards.has(id);
 const MEME_SPEC=[[97700000001,168,1580],[97700000002,168,3100],[97700000003,168,3400],[97700000004,168,820],[97700000005,168,1920],[97700000006,168,920],[97700000007,168,2600],[97700000008,168,4200],[97700000009,168,380],[97700000010,152,5400],[97700000011,152,8600],[97700000012,152,9800],[97700000013,152,11200],[97700000014,152,7400],[97700000015,152,9200],[97700000016,152,4600],[97700000017,152,4900],[97700000018,152,1350],[97700000019,152,2900],[97700000020,152,3200],[97700000021,152,4100],[97700000022,152,3600],[97700000023,152,2300],[97700000024,152,3800],[97700000025,152,4400],[97700000026,152,6200],[97700000027,152,680],[97700000028,130,8400],[97700000029,130,16500],[97700000030,130,7200],[97700000031,130,28000],[97700000032,130,24000],[97700000033,130,19500],[97700000034,130,12800],[97700000035,130,14200],[97700000036,130,21000],[97700000037,130,6400],[97700000038,130,18500],[97700000039,130,15800],[97700000040,130,17200],[97700000041,130,18800],[97700000042,130,13600],[97700000043,130,14900],[97700000044,130,16200],[97700000045,130,5800],[97700000046,130,4800],[97700000047,130,2700],[97700000048,130,890],[97700000049,130,7600],[97700000050,130,5200]];
 const ACG_SPEC=[[97800000001,168,260],[97800000002,168,310],[97800000003,168,340],[97800000004,152,1180],[97800000005,152,1120],[97800000006,152,640],[97800000007,152,1380],[97800000008,152,1050],[97800000009,152,1260],[97800000010,130,1450],[97800000011,130,1520],[97800000012,130,1620],[97800000013,130,1780],[97800000014,130,1680],[97800000015,130,2150],[97800000016,130,1950],[97800000017,168,780],[97800000018,168,860],[97800000019,168,840],[97800000020,152,1320],[97800000021,152,1150],[97800000022,152,1240],[97800000023,152,1340],[97800000024,152,1850],[97800000025,130,1420],[97800000026,130,1920],[97800000027,130,1760],[97800000028,130,2240],[97800000029,130,2380],[97800000030,130,2050],[97800000031,168,690],[97800000032,168,940],[97800000033,168,980],[97800000034,152,880],[97800000035,152,910],[97800000036,152,1220],[97800000037,152,1160],[97800000038,152,1540],[97800000039,152,1480],[97800000040,130,1180],[97800000041,130,1640],[97800000042,130,1720],[97800000043,130,2180],[97800000044,130,2020],[97800000045,130,2260],[97800000046,130,2340],[97800000047,168,520],[97800000048,168,760],[97800000049,168,960],[97800000050,152,1140],[97800000051,152,1210],[97800000052,152,1660],[97800000053,152,1460],[97800000054,152,1560],[97800000055,130,1580],[97800000056,130,1840],[97800000057,130,2420],[97800000058,130,2320],[97800000059,130,2120],[97800000060,130,2280],[97800000061,168,540],[97800000062,168,620],[97800000063,152,810],[97800000064,152,740],[97800000065,152,960],[97800000066,130,1120],[97800000067,130,1080],[97800000068,130,1580],[97800000069,130,1240],[97800000070,168,880],[97800000071,168,840],[97800000072,152,1380],[97800000073,152,1460],[97800000074,152,1420],[97800000075,152,1620],[97800000076,130,1840],[97800000077,130,1960],[97800000078,130,1740],[97800000079,130,1640],[97800000080,130,1860],[97800000081,168,890],[97800000082,168,830],[97800000083,152,1180],[97800000084,152,1420],[97800000085,152,1460],[97800000086,130,1680],[97800000087,130,2040],[97800000088,130,2160],[97800000089,130,1880],[97800000090,168,1020],[97800000091,168,1080],[97800000092,152,1580],[97800000093,152,1620],[97800000094,152,1480],[97800000095,152,1520],[97800000096,130,2240],[97800000097,130,2360],[97800000098,130,1780],[97800000099,130,2140],[97800000100,130,2080],[97800000101,152,1540],[97800000102,152,1490],[97800000103,152,1610],[97800000104,152,1320],[97800000105,130,2180],[97800000106,152,1560],[97800000107,130,1940],[97800000108,152,1440]];
 const CUSTOM_SPEC=[...MEME_SPEC,...ACG_SPEC];
+const CURATED_CATALOG=[[16733382624,"meme","蔡徐坤","Cai Xukun","网络迷因","歌手",4],[16733382627,"meme","马保国","Ma Baoguo","网络迷因","武术教练",4],[16733382626,"meme","孙笑川","Sun Xiaochuan","网络迷因","主播",4],[16733382629,"meme","雷军","Lei Jun","网络迷因","企业家",4],[16733382628,"meme","罗永浩","Luo Yonghao","网络迷因","创业者",4],[16733382631,"meme","吴京","Wu Jing","网络迷因","演员",4],[16733382630,"meme","丁真","Ding Zhen","网络迷因","文旅推广大使",4],[16733382633,"meme","老八","Lao Ba","网络迷因","吃播主播",4],[16733382632,"meme","成龙","Jackie Chan","网络迷因","演员",4],[16733382635,"meme","冬泳怪鸽","Dongyong Guaige","网络迷因","冬泳主播",3],[16733382634,"meme","虎哥","Hu Ge","网络迷因","抽象主播",3],[16733382637,"meme","神鹰哥","Shenying Ge","网络迷因","抽象主播",3],[16733382636,"meme","大胃袋良子","Liangzi","网络迷因","吃播主播",3],[16733382639,"meme","药水哥","Yaoshui Ge","网络迷因","主播",3],[16733382638,"meme","庞麦郎","Pangmailang","网络迷因","网络歌手",3],[16733382641,"meme","手工耿","Shougong Geng","网络迷因","手工发明家",3],[16733382640,"meme","华农兄弟","Huanong Brothers","网络迷因","三农博主",3],[16733382643,"meme","李子柒","Li Ziqi","网络迷因","美食博主",3],[16733382642,"meme","李佳琦","Li Jiaqi","网络迷因","带货主播",3],[16733382645,"meme","董宇辉","Dong Yuhui","网络迷因","带货主播",3],[16733382644,"meme","疯狂小杨哥","Crazy Xiaoyangge","网络迷因","带货主播",3],[16733382647,"meme","张雪峰","Zhang Xuefeng","网络迷因","考研讲师",3],[16733382646,"meme","罗翔","Luo Xiang","网络迷因","法学教授",3],[16733382649,"meme","傅园慧","Fu Yuanhui","网络迷因","游泳运动员",3],[16733382648,"meme","papi酱","Papi Jiang","网络迷因","短视频创作者",3],[16733382651,"meme","大衣哥","Zhu Zhiwen","网络迷因","农民歌手",3],[16733382650,"meme","周杰伦","Jay Chou","网络迷因","歌手",3],[16733382653,"meme","王冰冰","Wang Bingbing","网络迷因","记者",2],[16733382652,"meme","张同学","Zhang Tongxue","网络迷因","三农博主",2],[16733382655,"meme","韦东奕","Wei Dongyi","网络迷因","数学教师",2],[16733382654,"meme","蓝瘦香菇","Wei Yong","网络迷因","网络红人",2],[16733382593,"meme","乔碧萝","Qiao Biluo","网络迷因","网络主播",2],[16733382592,"meme","陈一发儿","Chen Yifaer","网络迷因","网络主播",2],[16733382595,"meme","大司马","Da Sima","网络迷因","游戏主播",2],[16733382594,"meme","旭旭宝宝","Xu Xu Baobao","网络迷因","游戏主播",2],[16733382597,"meme","谢孟伟","Xie Mengwei","网络迷因","影视演员",2],[16733382596,"meme","潘长江","Pan Changjiang","网络迷因","影视演员",2],[16733382599,"meme","王自如","Wang Ziru","网络迷因","科技测评人",2],[16733382598,"meme","凤姐","Luo Yufeng","网络迷因","网络红人",2],[16733382601,"meme","芙蓉姐姐","Furong Jiejie","网络迷因","网络红人",2],[16733382600,"meme","犀利哥","Xili Ge","网络迷因","网络红人",2],[16733382603,"meme","贾君鹏","Jia Junpeng","网络迷因","网络事件当事人",2],[16733382602,"meme","黄鹤","Huang He","网络迷因","皮革厂老板",2],[16733382605,"meme","面筋哥","Cheng Shulin","网络迷因","街头歌手",2],[16733382604,"meme","王思聪","Wang Sicong","网络迷因","投资人",2],[16733382607,"meme","大张伟","Da Zhangwei","网络迷因","歌手",2],[16733382606,"meme","撒贝宁","Sa Beining","网络迷因","主持人",2],[16733382609,"meme","张学友","Jacky Cheung","网络迷因","歌手",2],[16733382608,"meme","薇娅","Viya","网络迷因","带货主播",2],[16733382611,"meme","康辉","Kang Hui","网络迷因","主持人",2],[15559361760,"acg","孙悟空","Son Goku","动漫","《龙珠》",4],[15559361763,"acg","蒙奇·D·路飞","Monkey D. Luffy","动漫","《海贼王》",4],[15559361762,"acg","漩涡鸣人","Naruto Uzumaki","动漫","《火影忍者》",4],[15559361765,"acg","坂田银时","Gintoki Sakata","动漫","《银魂》",3],[15559361764,"acg","鲁路修·兰佩路基","Lelouch Lamperouge","动漫","《反叛的鲁路修》",3],[15559361767,"acg","工藤新一","Shinichi Kudo","动漫","《名侦探柯南》",3],[15559361766,"acg","芙莉莲","Frieren","动漫","《葬送的芙莉莲》",3],[15559361769,"acg","五条悟","Satoru Gojo","动漫","《咒术回战》",3],[15559361768,"acg","利威尔·阿克曼","Levi Ackerman","动漫","《进击的巨人》",3],[15559361771,"acg","绫波丽","Rei Ayanami","动漫","《新世纪福音战士》",2],[15559361770,"acg","惣流·明日香·兰格雷","Asuka Langley Soryu","动漫","《新世纪福音战士》",2],[15559361773,"acg","灶门炭治郎","Tanjiro Kamado","动漫","《鬼灭之刃》",2],[15559361772,"acg","凉宫春日","Haruhi Suzumiya","动漫","《凉宫春日的忧郁》",2],[15559361775,"acg","御坂美琴","Mikoto Misaka","动漫","《某科学的超电磁炮》",2],[15559361774,"acg","后藤一里","Hitori Gotoh","动漫","《孤独摇滚！》",2],[15559361777,"acg","阿尼亚·福杰","Anya Forger","动漫","《间谍过家家》",2],[15559361776,"acg","克莱恩·莫雷蒂","Klein Moretti","小说","《诡秘之主》",4],[15559361779,"acg","叶修","Ye Xiu","小说","《全职高手》",4],[15559361778,"acg","桐谷和人","Kazuto Kirigaya","小说","《刀剑神域》",4],[15559361781,"acg","韩立","Han Li","小说","《凡人修仙传》",3],[15559361780,"acg","萧炎","Xiao Yan","小说","《斗破苍穹》",3],[15559361783,"acg","结城明日奈","Asuna Yuuki","小说","《刀剑神域》",3],[15559361782,"acg","蕾姆","Rem","小说","《Re:从零开始的异世界生活》",3],[15559361785,"acg","赫萝","Holo","小说","《狼与香辛料》",3],[15559361784,"acg","罗辑","Luo Ji","小说","《三体》",2],[15559361787,"acg","路明非","Lu Mingfei","小说","《龙族》",2],[15559361786,"acg","石昊","Shi Hao","小说","《完美世界》",2],[15559361789,"acg","菜月昴","Natsuki Subaru","小说","《Re:从零开始的异世界生活》",2],[15559361788,"acg","惠惠","Megumin","小说","《为美好的世界献上祝福！》",2],[15559361791,"acg","樱岛麻衣","Mai Sakurajima","小说","《青春猪头少年》",2],[15559361790,"acg","芙宁娜","Furina","二游","《原神》",4],[15559361729,"acg","琪亚娜·卡斯兰娜","Kiana Kaslana","二游","《崩坏3》",4],[15559361728,"acg","阿米娅","Amiya","二游","《明日方舟》",4],[15559361731,"acg","雷电将军","Raiden Shogun","二游","《原神》",3],[15559361730,"acg","钟离","Zhongli","二游","《原神》",3],[15559361733,"acg","流萤","Firefly","二游","《崩坏：星穹铁道》",3],[15559361732,"acg","爱莉希雅","Elysia","二游","《崩坏3》",3],[15559361735,"acg","凯尔希","Kal'tsit","二游","《明日方舟》",3],[15559361734,"acg","砂狼白子","Shiroko Sunaookami","二游","《碧蓝档案》",3],[15559361737,"acg","胡桃","Hu Tao","二游","《原神》",2],[15559361736,"acg","卡芙卡","Kafka","二游","《崩坏：星穹铁道》",2],[15559361739,"acg","三月七","March 7th","二游","《崩坏：星穹铁道》",2],[15559361738,"acg","银灰","SilverAsh","二游","《明日方舟》",2],[15559361741,"acg","小鸟游星野","Hoshino Takanashi","二游","《碧蓝档案》",2],[15559361740,"acg","星见雅","Hoshimi Miyabi","二游","《绝区零》",2],[15559361743,"acg","今汐","Jinhsi","二游","《鸣潮》",2],[15559361742,"acg","阿尔托莉雅·潘德拉贡","Artoria Pendragon","Galgame","《Fate/stay night》",4],[15559361745,"acg","牧濑红莉栖","Kurisu Makise","Galgame","《命运石之门》",4],[15559361744,"acg","古河渚","Nagisa Furukawa","Galgame","《CLANNAD》",4],[15559361747,"acg","远坂凛","Rin Tohsaka","Galgame","《Fate/stay night》",3],[15559361746,"acg","冈部伦太郎","Rintaro Okabe","Galgame","《命运石之门》",3],[15559361749,"acg","丛雨","Murasame","Galgame","《千恋＊万花》",3],[15559361748,"acg","冬马和纱","Kazusa Touma","Galgame","《白色相簿2》",3],[15559361751,"acg","爱尔奎特·布伦史塔德","Arcueid Brunestud","Galgame","《月姬》",3],[15559361750,"acg","卫宫士郎","Shirou Emiya","Galgame","《Fate/stay night》",2],[15559361753,"acg","小木曾雪菜","Setsuna Ogiso","Galgame","《白色相簿2》",2],[15559361752,"acg","朝武芳乃","Yoshino Tomotake","Galgame","《千恋＊万花》",2],[15559361755,"acg","鸣濑白羽","Shiroha Naruse","Galgame","《Summer Pockets》",2],[15559361754,"acg","樱小路露娜","Luna Sakurakouji","Galgame","《近月少女的礼仪》",2],[15559361757,"acg","苍崎青子","Aoko Aozaki","Galgame","《魔法使之夜》",2],[15559361756,"acg","空条承太郎","Jotaro Kujo","动漫","《JOJO的奇妙冒险》",4],[15559361759,"acg","黑崎一护","Ichigo Kurosaki","动漫","《死神》",4],[15559361758,"acg","罗罗诺亚·索隆","Roronoa Zoro","动漫","《海贼王》",3],[15559361697,"acg","宇智波佐助","Sasuke Uchiha","动漫","《火影忍者》",3],[15559361696,"acg","艾伦·耶格尔","Eren Yeager","动漫","《进击的巨人》",3],[15559361699,"acg","夜神月","Light Yagami","动漫","《死亡笔记》",2],[15559361698,"acg","樱木花道","Hanamichi Sakuragi","动漫","《灌篮高手》",2],[15559361701,"acg","夏目贵志","Takashi Natsume","动漫","《夏目友人帐》",2],[15559361700,"acg","灰原哀","Ai Haibara","动漫","《名侦探柯南》",2],[15559361703,"acg","叶凡","Ye Fan","小说","《遮天》",4],[15559361702,"acg","唐三","Tang San","小说","《斗罗大陆》",4],[15559361705,"acg","上条当麻","Touma Kamijou","小说","《魔法禁书目录》",3],[15559361704,"acg","夏娜","Shana","小说","《灼眼的夏娜》",3],[15559361707,"acg","比企谷八幡","Hachiman Hikigaya","小说","《我的青春恋爱物语果然有问题》",3],[15559361706,"acg","楚子航","Chu Zihang","小说","《龙族》",3],[15559361709,"acg","陈平安","Chen Ping'an","小说","《剑来》",2],[15559361708,"acg","白小纯","Bai Xiaochun","小说","《一念永恒》",2],[15559361711,"acg","古月方源","Fang Yuan","小说","《蛊真人》",2],[15559361710,"acg","雪之下雪乃","Yukino Yukinoshita","小说","《我的青春恋爱物语果然有问题》",2],[15559361713,"acg","司波达也","Tatsuya Shiba","小说","《魔法科高校的劣等生》",2],[15559361712,"acg","玛修·基列莱特","Mash Kyrielight","二游","《Fate/Grand Order》",4],[15559361715,"acg","纳西妲","Nahida","二游","《原神》",4],[15559361714,"acg","黄泉","Acheron","二游","《崩坏：星穹铁道》",3],[15559361717,"acg","圣园未花","Mika Misono","二游","《碧蓝档案》",3],[15559361716,"acg","德克萨斯","Texas","二游","《明日方舟》",3],[15559361719,"acg","丹恒","Dan Heng","二游","《崩坏：星穹铁道》",2],[15559361718,"acg","维尔汀","Vertin","二游","《重返未来：1999》",2],[15559361721,"acg","守岸人","The Shorekeeper","二游","《鸣潮》",2],[15559361720,"acg","企业","Enterprise","二游","《碧蓝航线》",2],[15559361723,"acg","间桐樱","Sakura Matou","Galgame","《Fate/stay night》",4],[15559361722,"acg","神尾观铃","Misuzu Kamio","Galgame","《AIR》",4],[15559361725,"acg","绫地宁宁","Nene Ayachi","Galgame","《魔女的夜宴》",3],[15559361724,"acg","沙耶","Saya","Galgame","《沙耶之歌》",3],[15559361727,"acg","椎名真由理","Mayuri Shiina","Galgame","《命运石之门》",3],[15559361726,"acg","坂上智代","Tomoyo Sakagami","Galgame","《CLANNAD》",3],[15559361665,"acg","草薙直哉","Naoya Kusanagi","Galgame","《樱之诗》",2],[15559361664,"acg","水上由岐","Yuki Minakami","Galgame","《美好的每一天》",2],[15559361667,"acg","亚托莉","ATRI","Galgame","《ATRI -My Dear Moments-》",2],[15559361666,"acg","常陆茉子","Mako Hitachi","Galgame","《千恋＊万花》",2],[15559361669,"acg","在原七海","Nanami Arihara","Galgame","《RIDDLE JOKER》",2],[15559361668,"acg","风又音理","Neri Kazamata","Galgame","《星空列车与白的旅行》",3],[15559361671,"acg","诺瓦","Noir","Galgame","《星空列车与白的旅行》",3],[15559361670,"acg","白雪乃爱","Noa Shirayuki","Galgame","《天使☆嚣嚣 RE-BOOT!》",3],[15559361673,"acg","因幡巡","Meguru Inaba","Galgame","《魔女的夜宴》",3],[15559361672,"acg","蕾娜·列支敦瑙尔","Lena Liechtenauer","Galgame","《千恋＊万花》",2],[15559361675,"acg","二阶堂真红","Shinku Nikaido","Galgame","《五彩斑斓的世界》",3],[15559361674,"acg","银镜伊织","Iori Shiromi","二游","《碧蓝档案》",2],[15559361677,"acg","天童爱丽丝","Aris Tendou","二游","《碧蓝档案》",3]];
+const CURATED_BY_ID=new Map(CURATED_CATALOG.map(entry=>[entry[0],entry]));
+const PX_VISUALS={"16733382624":{"hair":"#c4c0ca","head":"short","body":"suit","cloth":"#303038","trim":"#e2dee8","legs":"#26262e","item":"note"},"16733382627":{"hair":"#b8b4be","head":"crop","body":"sash","cloth":"#f2eee4","trim":"#303440","legs":"#282c36","item":null},"16733382626":{"hair":"#2a2428","head":"bald","body":"shirt","cloth":"#2e3440","trim":"#e85848","legs":"#3a4252","hat":"cap"},"16733382629":{"hair":"#2a262a","head":"crop","body":"shirt","cloth":"#24262e","trim":"#ff6900","legs":"#385488"},"16733382628":{"hair":"#2c2628","head":"crop","body":"shirt","cloth":"#2a2a30","trim":"#c8343a","legs":"#343844"},"16733382631":{"hair":"#262226","head":"crop","body":"suit","cloth":"#3b4a3a","trim":"#d83838","legs":"#2e382e"},"16733382630":{"hair":"#282226","head":"short","body":"robe","cloth":"#6a4430","trim":"#d84838","legs":"#3a3430","hat":"chullo"},"16733382633":{"hair":"#2a2428","head":"bald","body":"shirt","cloth":"#4a5a44","trim":"#e0c050","legs":"#3a4038"},"16733382632":{"hair":"#2c2628","head":"short","body":"sash","cloth":"#e8dfd0","trim":"#383030","legs":"#2c2828"},"16733382635":{"hair":"#2e2a2e","head":"bald","body":"bare","cloth":"#d83838","trim":"#f0d050","legs":"#2858a8"},"16733382634":{"hair":"#2a2428","head":"crop","body":"suit","cloth":"#282830","trim":"#f0c040","legs":"#22222a"},"16733382637":{"hair":"#282428","head":"crop","body":"shirt","cloth":"#303848","trim":"#e85040","legs":"#2c303a"},"16733382636":{"hair":"#2a2428","head":"crop","body":"shirt","cloth":"#b83838","trim":"#f4ece0","legs":"#3a4254"},"16733382639":{"hair":"#30282c","head":"short","body":"shirt","cloth":"#3868b8","trim":"#f4f0e8","legs":"#2c3444"},"16733382638":{"hair":"#2c262a","head":"short","body":"suit","cloth":"#383848","trim":"#f0d050","legs":"#282836","hat":"cap","item":"note"},"16733382641":{"hair":"#302828","head":"crop","body":"shirt","cloth":"#4a6078","trim":"#c8a050","legs":"#384454","item":"slate"},"16733382640":{"hair":"#2a2428","head":"crop","body":"shirt","cloth":"#4e6c44","trim":"#e0d098","legs":"#3e483c","hat":"straw"},"16733382643":{"hair":"#241e24","head":"long","body":"sash","cloth":"#c83e48","trim":"#f5ede0","legs":"#7c2832","hat":"flower"},"16733382642":{"hair":"#30262a","head":"short","body":"suit","cloth":"#32303c","trim":"#e84a68","legs":"#282834"},"16733382645":{"hair":"#2a2428","head":"crop","body":"suit","cloth":"#3a4658","trim":"#f0ece4","legs":"#2c3442","item":"book"},"16733382644":{"hair":"#2a2428","head":"short","body":"shirt","cloth":"#e85438","trim":"#f8f4ec","legs":"#2e3440"},"16733382647":{"hair":"#2a2428","head":"crop","body":"suit","cloth":"#2c3852","trim":"#f0ece4","legs":"#242c40","item":"book"},"16733382646":{"hair":"#2a2428","head":"crop","body":"suit","cloth":"#283044","trim":"#e8e4dc","legs":"#222838","item":"book"},"16733382649":{"hair":"#282228","head":"bob","body":"shirt","cloth":"#d8343c","trim":"#f8e050","legs":"#2a4a8a","item":"ball"},"16733382648":{"hair":"#4a3228","head":"bob","body":"shirt","cloth":"#e8d8c8","trim":"#d85a68","legs":"#3e4e6c"},"16733382651":{"hair":"#2e2a2e","head":"crop","body":"robe","cloth":"#485a3a","trim":"#c8b478","legs":"#343e2c","item":"note"},"16733382650":{"hair":"#282226","head":"short","body":"suit","cloth":"#342c3e","trim":"#e87898","legs":"#26222e","hat":"cap","item":"note"},"16733382653":{"hair":"#382a26","head":"bob","body":"dress","cloth":"#e86878","trim":"#fbf7f0","legs":"#3a3a4a"},"16733382652":{"hair":"#2c2628","head":"crop","body":"shirt","cloth":"#3c5268","trim":"#d8c088","legs":"#343a44"},"16733382655":{"hair":"#2a262a","head":"crop","body":"shirt","cloth":"#526274","trim":"#e0e4e8","legs":"#363c46","item":"slate"},"16733382654":{"hair":"#2a2428","head":"short","body":"shirt","cloth":"#4a78c0","trim":"#e8f0f8","legs":"#32486c"},"16733382593":{"hair":"#3a2a28","head":"long","body":"dress","cloth":"#e888a4","trim":"#f8f0f4","legs":"#483848"},"16733382592":{"hair":"#362828","head":"long","body":"dress","cloth":"#3c4c70","trim":"#f2ece4","legs":"#2c344a","item":"note"},"16733382595":{"hair":"#2c2628","head":"crop","body":"shirt","cloth":"#343846","trim":"#e8b840","legs":"#2a2e38"},"16733382594":{"hair":"#2a2428","head":"crop","body":"shirt","cloth":"#303440","trim":"#d84040","legs":"#282c36"},"16733382597":{"hair":"#282226","head":"crop","body":"shirt","cloth":"#343a34","trim":"#d8b050","legs":"#2e3238"},"16733382596":{"hair":"#3a3438","head":"crop","body":"suit","cloth":"#3c3448","trim":"#d84448","legs":"#2c2836"},"16733382599":{"hair":"#2a2428","head":"crop","body":"suit","cloth":"#2c3648","trim":"#78b0e8","legs":"#242c3c","item":"slate"},"16733382598":{"hair":"#2a2228","head":"long","body":"dress","cloth":"#d85070","trim":"#f8e8c8","legs":"#3a3240"},"16733382601":{"hair":"#2c2228","head":"long","body":"dress","cloth":"#e04868","trim":"#f8e060","legs":"#442c38","hat":"flower"},"16733382600":{"hair":"#362e2c","head":"short","body":"robe","cloth":"#4c524a","trim":"#c87038","legs":"#34383e"},"16733382603":{"hair":"#2c262a","head":"short","body":"shirt","cloth":"#547098","trim":"#f0ece0","legs":"#3a4658"},"16733382602":{"hair":"#2e282c","head":"crop","body":"suit","cloth":"#5a3a2c","trim":"#e8c050","legs":"#382a24"},"16733382605":{"hair":"#322828","head":"long","body":"shirt","cloth":"#784830","trim":"#e8b848","legs":"#3a322e","item":"note"},"16733382604":{"hair":"#2c262a","head":"short","body":"suit","cloth":"#2c303c","trim":"#e0c058","legs":"#242834"},"16733382607":{"hair":"#2a2430","head":"short","body":"shirt","cloth":"#38b878","trim":"#f8e048","legs":"#2c3448","item":"note"},"16733382606":{"hair":"#282428","head":"crop","body":"suit","cloth":"#263044","trim":"#d84048","legs":"#202838"},"16733382609":{"hair":"#2c282c","head":"short","body":"suit","cloth":"#2e2a3a","trim":"#d8b458","legs":"#24222e","item":"note"},"16733382608":{"hair":"#3a2c28","head":"long","body":"suit","cloth":"#e8dce4","trim":"#c84868","legs":"#3a3444"},"16733382611":{"hair":"#282428","head":"crop","body":"suit","cloth":"#243048","trim":"#c8343c","legs":"#1e2638"},"15559361760":{"hair":"#1e1c24","eye":"#1e1c24","head":"short","body":"sash","cloth":"#f07820","trim":"#2848a8","legs":"#f07820","item":"staff"},"15559361763":{"hair":"#201e26","eye":"#201e26","head":"short","body":"shirt","cloth":"#d83034","trim":"#f0c848","legs":"#3658a0","hat":"straw"},"15559361762":{"hair":"#f5c840","eye":"#3888e8","head":"short","body":"suit","cloth":"#f07824","trim":"#24262e","legs":"#f07824"},"15559361765":{"hair":"#dce4f2","eye":"#a83844","head":"short","body":"sash","cloth":"#f2f4f8","trim":"#3878c8","legs":"#24242c","item":"sword"},"15559361764":{"hair":"#201e28","eye":"#8848c8","head":"short","body":"suit","cloth":"#1e1e28","trim":"#e8c048","legs":"#1a1a22"},"15559361767":{"hair":"#222430","eye":"#3868b8","head":"short","body":"suit","cloth":"#2c4c88","trim":"#d83840","legs":"#3a4254","item":"book"},"15559361766":{"hair":"#eef0f8","eye":"#48b878","head":"tails","body":"dress","cloth":"#f4f4f8","trim":"#d8b448","legs":"#2c2e38","item":"staff"},"15559361769":{"hair":"#f0f4fa","eye":"#48c8ff","head":"short","body":"suit","cloth":"#202230","trim":"#2c3044","legs":"#1c1e28"},"15559361768":{"hair":"#202228","eye":"#4c5c6c","head":"crop","body":"suit","cloth":"#3c6c4a","trim":"#f4f2ec","legs":"#e8e4dc","item":"sword"},"15559361771":{"hair":"#88c4f4","eye":"#d83844","head":"bob","body":"suit","cloth":"#f4f6fa","trim":"#3458a8","legs":"#e8ecf4"},"15559361770":{"hair":"#d86430","eye":"#3880d8","head":"long","body":"suit","cloth":"#d83434","trim":"#f09030","legs":"#c82c2c"},"15559361773":{"hair":"#4a2028","eye":"#8a2834","head":"short","body":"sash","cloth":"#2c9868","trim":"#1e2024","legs":"#242228","item":"sword"},"15559361772":{"hair":"#5a3a28","eye":"#7a5230","head":"bob","body":"shirt","cloth":"#f4f4f8","trim":"#e8c438","legs":"#2c4884"},"15559361775":{"hair":"#7a482c","eye":"#8a5230","head":"bob","body":"shirt","cloth":"#e8d8b8","trim":"#2c4a80","legs":"#545864"},"15559361774":{"hair":"#f49cb8","eye":"#48a8d8","head":"long","body":"shirt","cloth":"#f088a8","trim":"#f8f4f8","legs":"#3a4254","item":"note"},"15559361777":{"hair":"#f2a4bc","eye":"#48a868","head":"bob","body":"dress","cloth":"#262630","trim":"#e8c048","legs":"#f4f2f8"},"15559361776":{"hair":"#222028","eye":"#4a382c","head":"short","body":"suit","cloth":"#22222c","trim":"#d8c088","legs":"#1c1c24","hat":"tophat","item":"cane"},"15559361779":{"hair":"#242228","eye":"#2e2a30","head":"short","body":"shirt","cloth":"#c8343c","trim":"#f4f4f8","legs":"#2a2e38","item":"spear"},"15559361778":{"hair":"#202028","eye":"#343844","head":"short","body":"robe","cloth":"#22242e","trim":"#8c94a4","legs":"#1c1e26","item":"sword"},"15559361781":{"hair":"#242228","eye":"#2c2a30","head":"topknot","body":"robe","cloth":"#386858","trim":"#d8d0b8","legs":"#2a4a40","item":"sword"},"15559361780":{"hair":"#222028","eye":"#c85028","head":"short","body":"robe","cloth":"#26242c","trim":"#e86828","legs":"#201e26","item":"sword"},"15559361783":{"hair":"#d88848","eye":"#9a5a30","head":"long","body":"dress","cloth":"#f4f4f8","trim":"#d83840","legs":"#f4f4f8","item":"sword"},"15559361782":{"hair":"#68b4f4","eye":"#4898e8","head":"bob","body":"dress","cloth":"#242632","trim":"#f6f6fa","legs":"#f4f4f8","hat":"flower"},"15559361785":{"hair":"#c4743c","eye":"#d84838","head":"long","body":"dress","cloth":"#e8d8b8","trim":"#8a3830","legs":"#6a4430","item":"scroll"},"15559361784":{"hair":"#28262c","eye":"#2e2c32","head":"crop","body":"suit","cloth":"#343c4c","trim":"#c8d0dc","legs":"#282e3c","item":"book"},"15559361787":{"hair":"#2a262c","eye":"#342e32","head":"short","body":"suit","cloth":"#2c3c5c","trim":"#c8a850","legs":"#263044"},"15559361786":{"hair":"#24222c","eye":"#e8b030","head":"short","body":"armor","cloth":"#d8a838","trim":"#f4ece0","legs":"#3a3444","accent":"#e8c450","item":"sword"},"15559361789":{"hair":"#242228","eye":"#343038","head":"short","body":"shirt","cloth":"#24242c","trim":"#f07824","legs":"#22222a"},"15559361788":{"hair":"#4a3028","eye":"#d83038","head":"bob","body":"dress","cloth":"#c83038","trim":"#f0c040","legs":"#2a2228","hat":"fedora","item":"staff"},"15559361791":{"hair":"#282430","eye":"#4868a8","head":"long","body":"suit","cloth":"#34384a","trim":"#d84858","legs":"#282834"},"15559361790":{"hair":"#e4f0fc","eye":"#3878e0","head":"bob","body":"suit","cloth":"#244488","trim":"#f0d468","legs":"#1e2c52","hat":"tophat","item":"sword"},"15559361729":{"hair":"#f2f4fa","eye":"#4898f0","head":"tails","body":"dress","cloth":"#f4f4fa","trim":"#e85848","legs":"#2c3858","item":"sword"},"15559361728":{"hair":"#5a4438","eye":"#48a898","head":"long","body":"suit","cloth":"#385478","trim":"#e8e4dc","legs":"#283244"},"15559361731":{"hair":"#583898","eye":"#9868e8","head":"long","body":"sash","cloth":"#5a3898","trim":"#e8c450","legs":"#34205c","hat":"flower","item":"sword"},"15559361730":{"hair":"#3c2a22","eye":"#e8a830","head":"short","body":"suit","cloth":"#3a2c24","trim":"#e8b840","legs":"#261e1a","item":"spear"},"15559361733":{"hair":"#d8dce8","eye":"#78b8d8","head":"long","body":"dress","cloth":"#387878","trim":"#f4f0e4","legs":"#2c3444"},"15559361732":{"hair":"#f4a4c4","eye":"#68a8e8","head":"long","body":"dress","cloth":"#f6eef8","trim":"#d868a8","legs":"#e8d8f0","hat":"flower"},"15559361735":{"hair":"#dce4dc","eye":"#58a878","head":"long","body":"robe","cloth":"#384644","trim":"#68c888","legs":"#262e2c","item":"flask"},"15559361734":{"hair":"#bcc4d0","eye":"#48b8d8","head":"bob","body":"suit","cloth":"#2c4468","trim":"#58c8e8","legs":"#283248"},"15559361737":{"hair":"#4a322a","eye":"#d84838","head":"tails","body":"robe","cloth":"#2c2226","trim":"#c83430","legs":"#241c20","hat":"fedora","item":"spear"},"15559361736":{"hair":"#883864","eye":"#a84878","head":"long","body":"suit","cloth":"#302030","trim":"#d8b0c0","legs":"#261c28","item":"sword"},"15559361739":{"hair":"#f4a8c0","eye":"#58a8f0","head":"bob","body":"dress","cloth":"#e8f0fa","trim":"#e870a0","legs":"#384868"},"15559361738":{"hair":"#d8dce4","eye":"#586878","head":"short","body":"robe","cloth":"#343844","trim":"#d8dce4","legs":"#282c36","item":"cane"},"15559361741":{"hair":"#f2a4bc","eye":"#48a8e0","head":"long","body":"shirt","cloth":"#f2f4fa","trim":"#3868b0","legs":"#2c3e60"},"15559361740":{"hair":"#20222c","eye":"#c8343c","head":"long","body":"sash","cloth":"#24304c","trim":"#58b8e8","legs":"#1e2434","item":"sword"},"15559361743":{"hair":"#eef2f8","eye":"#d8a848","head":"long","body":"sash","cloth":"#e8f0f8","trim":"#58b8d8","legs":"#c8dce8","item":"sword"},"15559361742":{"hair":"#f0c848","eye":"#38a868","head":"bun","body":"armor","cloth":"#2858a8","trim":"#f0c848","legs":"#2858a8","accent":"#c8d2dc","hat":"crown","item":"sword"},"15559361745":{"hair":"#9a3830","eye":"#4878b8","head":"long","body":"suit","cloth":"#d8c4a8","trim":"#c83840","legs":"#2c2a36","item":"flask"},"15559361744":{"hair":"#a06040","eye":"#b87048","head":"bob","body":"dress","cloth":"#d8b888","trim":"#e86878","legs":"#483c38"},"15559361747":{"hair":"#221e26","eye":"#4888b8","head":"tails","body":"shirt","cloth":"#c82c34","trim":"#f4f0e8","legs":"#24222a","hat":"flower"},"15559361746":{"hair":"#282428","eye":"#4a3830","head":"short","body":"robe","cloth":"#f2f4f8","trim":"#38404c","legs":"#2c3038","item":"flask"},"15559361749":{"hair":"#48b868","eye":"#d85848","head":"long","body":"sash","cloth":"#d83848","trim":"#f8f4e8","legs":"#f8f4e8","hat":"flower","item":"sword"},"15559361748":{"hair":"#20222c","eye":"#384868","head":"long","body":"suit","cloth":"#2c3040","trim":"#e8e4dc","legs":"#242634","item":"note"},"15559361751":{"hair":"#f2d458","eye":"#d83038","head":"bob","body":"dress","cloth":"#f4f4f8","trim":"#7848a8","legs":"#683c98"},"15559361750":{"hair":"#b85028","eye":"#c88038","head":"short","body":"shirt","cloth":"#f4f4f8","trim":"#3860a8","legs":"#344058","item":"sword"},"15559361753":{"hair":"#6a4430","eye":"#7a5238","head":"long","body":"dress","cloth":"#f2e8dc","trim":"#d84858","legs":"#3a3440","item":"note"},"15559361752":{"hair":"#24222c","eye":"#4868a8","head":"long","body":"sash","cloth":"#f4f4f8","trim":"#d8343c","legs":"#d8343c","hat":"flower"},"15559361755":{"hair":"#dce4f0","eye":"#6888b8","head":"long","body":"dress","cloth":"#f4f8fc","trim":"#5898d8","legs":"#e8f0f8"},"15559361754":{"hair":"#e8ecf6","eye":"#5888d8","head":"long","body":"dress","cloth":"#242230","trim":"#f4f0f8","legs":"#201e2a","hat":"flower"},"15559361757":{"hair":"#a84430","eye":"#7a4834","head":"long","body":"shirt","cloth":"#3858a0","trim":"#f4f2ec","legs":"#2c3448","item":"staff"},"15559361756":{"hair":"#1e2028","eye":"#388878","head":"short","body":"robe","cloth":"#202434","trim":"#e8c440","legs":"#1c202c","hat":"flatcap"},"15559361759":{"hair":"#f08030","eye":"#885430","head":"short","body":"sash","cloth":"#202028","trim":"#f0f0f4","legs":"#1c1c24","item":"sword"},"15559361758":{"hair":"#48a858","eye":"#384840","head":"crop","body":"sash","cloth":"#2c583c","trim":"#b8383c","legs":"#242828","item":"sword"},"15559361697":{"hair":"#202434","eye":"#c82834","head":"short","body":"sash","cloth":"#304478","trim":"#8868b8","legs":"#242834","item":"sword"},"15559361696":{"hair":"#3a2c24","eye":"#489868","head":"short","body":"suit","cloth":"#7c5c40","trim":"#3a6c48","legs":"#e8e4dc","item":"sword"},"15559361699":{"hair":"#7a4e32","eye":"#8a5838","head":"short","body":"suit","cloth":"#343642","trim":"#c8343c","legs":"#282a34","item":"book"},"15559361698":{"hair":"#d83034","eye":"#3a2824","head":"crop","body":"shirt","cloth":"#d83034","trim":"#f8f8f8","legs":"#d83034","item":"ball"},"15559361701":{"hair":"#d8b478","eye":"#9a7a48","head":"short","body":"shirt","cloth":"#f2efe8","trim":"#5a7858","legs":"#485060","item":"book"},"15559361700":{"hair":"#a0523c","eye":"#4898a8","head":"bob","body":"robe","cloth":"#f4f4f8","trim":"#684888","legs":"#3a3848","item":"flask"},"15559361703":{"hair":"#222028","eye":"#d8a838","head":"topknot","body":"robe","cloth":"#344878","trim":"#e8c448","legs":"#263458","item":"sword"},"15559361702":{"hair":"#3858a8","eye":"#4888e8","head":"long","body":"robe","cloth":"#2c4c90","trim":"#e8c448","legs":"#22386c","item":"spear"},"15559361705":{"hair":"#222228","eye":"#2e2e36","head":"short","body":"suit","cloth":"#282a34","trim":"#f0ece4","legs":"#242630"},"15559361704":{"hair":"#e03838","eye":"#e83838","head":"long","body":"robe","cloth":"#222028","trim":"#e84838","legs":"#1e1c24","item":"sword"},"15559361707":{"hair":"#262830","eye":"#4a5460","head":"short","body":"suit","cloth":"#2c3244","trim":"#c83c44","legs":"#282c38","item":"book"},"15559361706":{"hair":"#20222a","eye":"#e8b030","head":"short","body":"suit","cloth":"#263450","trim":"#e8c048","legs":"#202a40","item":"sword"},"15559361709":{"hair":"#262428","eye":"#2e2c30","head":"topknot","body":"sash","cloth":"#546858","trim":"#e8e0cc","legs":"#3a463c","item":"sword"},"15559361708":{"hair":"#26242c","eye":"#343844","head":"topknot","body":"robe","cloth":"#e8eef4","trim":"#4888c8","legs":"#385880","item":"flask"},"15559361711":{"hair":"#202028","eye":"#24242c","head":"long","body":"robe","cloth":"#242630","trim":"#6c7488","legs":"#1e2028","item":"scroll"},"15559361710":{"hair":"#222434","eye":"#4878b8","head":"long","body":"suit","cloth":"#2c3448","trim":"#d84050","legs":"#242838","item":"book"},"15559361713":{"hair":"#22242c","eye":"#385888","head":"short","body":"suit","cloth":"#2c3834","trim":"#68c898","legs":"#242e2a","item":"slate"},"15559361712":{"hair":"#d8b0c8","eye":"#9870c8","head":"bob","body":"armor","cloth":"#342c44","trim":"#c8a0e8","legs":"#282436","accent":"#6a5c80"},"15559361715":{"hair":"#f0f6ec","eye":"#58c868","head":"long","body":"dress","cloth":"#f4faf0","trim":"#58b868","legs":"#e4f0dc","hat":"flower","item":"staff"},"15559361714":{"hair":"#785498","eye":"#d83848","head":"long","body":"robe","cloth":"#2c2238","trim":"#c83448","legs":"#221c2c","item":"sword"},"15559361717":{"hair":"#f4a8c4","eye":"#e8a848","head":"long","body":"dress","cloth":"#f6eef8","trim":"#e898c0","legs":"#484068","hat":"flower"},"15559361716":{"hair":"#242632","eye":"#e8a030","head":"long","body":"suit","cloth":"#2c3448","trim":"#d84838","legs":"#222634","item":"sword"},"15559361719":{"hair":"#22262e","eye":"#48a898","head":"short","body":"robe","cloth":"#2c484c","trim":"#e8e4d8","legs":"#222830","item":"spear"},"15559361718":{"hair":"#c4cad6","eye":"#4878a8","head":"bob","body":"suit","cloth":"#262a34","trim":"#d8b468","legs":"#20242c","hat":"tophat","item":"book"},"15559361721":{"hair":"#d8e8f8","eye":"#58c8e8","head":"long","body":"dress","cloth":"#e8f4fc","trim":"#48a8d8","legs":"#2a3854","item":"note"},"15559361720":{"hair":"#e8ecf4","eye":"#7868a8","head":"long","body":"suit","cloth":"#2c3448","trim":"#f4f4f8","legs":"#242834","hat":"flatcap"},"15559361723":{"hair":"#684898","eye":"#7858a8","head":"long","body":"dress","cloth":"#f2e8f6","trim":"#d85078","legs":"#483c5c","hat":"flower"},"15559361722":{"hair":"#f2d468","eye":"#58a8c8","head":"long","body":"dress","cloth":"#f4f6fa","trim":"#58a8e8","legs":"#e8ecf4"},"15559361725":{"hair":"#b894c8","eye":"#9870b8","head":"long","body":"dress","cloth":"#f4f0f8","trim":"#7850a8","legs":"#383048","hat":"flower"},"15559361724":{"hair":"#58b878","eye":"#58b878","head":"long","body":"dress","cloth":"#f4f8f4","trim":"#78d098","legs":"#e8f0e8"},"15559361727":{"hair":"#282634","eye":"#4878b8","head":"bob","body":"dress","cloth":"#68b4e8","trim":"#f4f4f8","legs":"#385888","hat":"beret"},"15559361726":{"hair":"#c8ccd8","eye":"#5878a8","head":"long","body":"suit","cloth":"#d8b888","trim":"#384868","legs":"#343848"},"15559361665":{"hair":"#38302c","eye":"#4a403c","head":"short","body":"shirt","cloth":"#e8e4dc","trim":"#486078","legs":"#343a44","item":"palette"},"15559361664":{"hair":"#382a2c","eye":"#586888","head":"long","body":"suit","cloth":"#2c3448","trim":"#e8e4dc","legs":"#242838","item":"book"},"15559361667":{"hair":"#a07858","eye":"#c84858","head":"long","body":"dress","cloth":"#e8f0f8","trim":"#4878b8","legs":"#384868"},"15559361666":{"hair":"#6a4430","eye":"#78a858","head":"bob","body":"sash","cloth":"#343844","trim":"#b84048","legs":"#282a34","item":"sword"},"15559361669":{"hair":"#c48860","eye":"#68a078","head":"tails","body":"suit","cloth":"#2c3858","trim":"#e8d8b8","legs":"#242c44"},"15559361668":{"hair":"#f0eef6","eye":"#5898e8","head":"long","body":"dress","cloth":"#384a78","trim":"#f5f2ea","legs":"#2c3248","hat":"beret"},"15559361671":{"hair":"#f6f4fa","eye":"#d84858","head":"long","body":"dress","cloth":"#e8eef8","trim":"#d85060","legs":"#f5f4f8","hat":"flower"},"15559361670":{"hair":"#f4f2f8","eye":"#58a8e8","head":"long","body":"dress","cloth":"#f4f6fc","trim":"#68a8e8","legs":"#e8eef8","hat":"flower"},"15559361673":{"hair":"#7a4a34","eye":"#6898c8","head":"bob","body":"suit","cloth":"#3a4258","trim":"#e88868","legs":"#2c3244"},"15559361672":{"hair":"#f4d464","eye":"#58a8e0","head":"long","body":"dress","cloth":"#f4f4f8","trim":"#4888d8","legs":"#385890","hat":"flower"},"15559361675":{"hair":"#c84048","eye":"#d84048","head":"long","body":"dress","cloth":"#302430","trim":"#d84048","legs":"#241c28","hat":"flower"},"15559361674":{"hair":"#e4e8f0","eye":"#489888","head":"tails","body":"suit","cloth":"#2c2a34","trim":"#c83848","legs":"#222028","skin":"#d8a884"},"15559361677":{"hair":"#242c44","eye":"#48a8f0","head":"long","body":"dress","cloth":"#e8eef8","trim":"#4888d8","legs":"#2c3858","item":"slate"}};
+const BOND_YUZU=new Set([15559361749,15559361752,15559361725,15559361666,15559361669,15559361670,15559361673,15559361672]);
+const BOND_HOYO=new Set([15559361790,15559361729,15559361731,15559361730,15559361733,15559361732,15559361737,15559361736,15559361739,15559361715,15559361714,15559361719]);
+const BOND_BA=new Set([15559361734,15559361741,15559361717,15559361674,15559361677]);
+const BOND_TM=new Set([15559361742,15559361747,15559361751,15559361750,15559361712,15559361723]);
+const BOND_KEY=new Set([15559361744,15559361755,15559361722,15559361726]);
 const MEME_IDS=new Set(MEME_SPEC.map(([raw])=>__u(raw)));
 const ACG_IDS=new Set(ACG_SPEC.map(([raw])=>__u(raw)));
 const CUSTOM_SCORE=new Map(CUSTOM_SPEC.map(([raw,score])=>[__u(raw),score]));
@@ -8946,7 +9181,7 @@ const PX_ITEMS={ // right-hand side
 function pxFigure(p){
   const r=randomFor(p.id,0x7f3a91c5),culture=pxCulture(p),ageY=p.age/12,male=!p.female,H=p.historical,cat=H?.categoryIndex,occ=H?.occupation||'',role=p.role||'';
   const D=PX_DRESS[culture]||PX_DRESS.modern;
-  const skin=pxPick(r,PX_SKIN[p.region]||PX_SKIN['欧洲']);
+  let skin=pxPick(r,PX_SKIN[p.region]||PX_SKIN['欧洲']);
   const darkHair=p.region!=='欧洲'&&!(p.region==='美洲'&&['north','spanish'].includes(p.profile))&&!(p.region==='大洋洲'&&p.profile==='north');
   let hair=darkHair?pxPick(r,['#2a2228','#3a2a2a','#2a2228','#33262a']):pxPick(r,['#3a2a2a','#6a4630','#9a5236','#c89a4a','#e0c070','#b85a34','#4a3428']);
   const grayRoll=r();
@@ -8980,6 +9215,19 @@ function pxFigure(p){
   if(p.id===CHIANG_ID&&ageY>=24){head='bald';body='suit';cloth='#59634a';trim='#c5b28a';legs='#454d3b';hat=null;item=ageY>=70?'cane':null;}
   const buffett=p.id===BUFFETT_ID&&ageY>=24;
   if(buffett){head='crop';body='suit';cloth='#293c58';trim='#b83b50';legs='#2a344b';hat=null;item='book';}
+  const vis=PX_VISUALS[p.id];
+  if(vis){
+    if(vis.hair)hair=vis.hair;
+    if(vis.skin)skin=vis.skin;
+    if(vis.cloth)cloth=vis.cloth;
+    if(vis.trim)trim=vis.trim;
+    if(vis.legs)legs=vis.legs;
+    if(vis.accent)accent=vis.accent;
+    if(vis.head&&PX_HEADS[vis.head])head=vis.head;
+    if(vis.body&&PX_BODIES[vis.body])body=vis.body;
+    if(vis.hat!==undefined)hat=vis.hat&&PX_HATS[vis.hat]?vis.hat:null;
+    if(vis.item!==undefined)item=vis.item&&PX_ITEMS[vis.item]?vis.item:null;
+  }
   // assemble
   let rows,beard=false;
   if(ageY<1.5){rows=[...PX_HEADS.bald.slice(1),...PX_BODIES.baby];hat=null;item=null;head='bald';}
@@ -8990,15 +9238,20 @@ function pxFigure(p){
     rows=[...PX_HEADS[head],...PX_BODIES[body]];
     beard=male&&ageY>=24&&r()<(['arab','persia','ottoman','mesopotamia','medieval','classical','china','victorian'].includes(culture)?.55:.2)+(ageY>=55?.2:0);
   }
-  if(p.id===CHIANG_ID||buffett)beard=false;
+  if(p.id===CHIANG_ID||buffett||(vis&&vis.beard!==true))beard=false;
+  if(vis&&ageY>=1.5&&ageY<12){
+    if(vis.hat&&PX_HATS[vis.hat])hat=vis.hat;
+  }
   const full=rows.map(row=>row+[...row].reverse().join(''));
   if(buffett){
     full[5]='ksggssggsk';
     full[6]='ksgeggegsk';
     full[7]='ksggssggsk';
   }
-  const headCloth=['scarf','hood','turban'].includes(head)?pxPick(r,[...PX_CLOTH[group],...PX_CLOTH.white]):head==='nemes'?'#e8b830':'#aab4c0';
-  const pal={k:'#3b2433',h:hair,H:pxMix(hair,'#ffffff',.22),s:skin,S:pxMix(skin,'#b8604a',.25),e:'#3b2433',p:pxMix(skin,'#ff7a8a',.45),
+  const headCloth=vis?.accent||(
+    ['scarf','hood','turban'].includes(head)?pxPick(r,[...PX_CLOTH[group],...PX_CLOTH.white]):head==='nemes'?'#e8b830':'#aab4c0'
+  );
+  const pal={k:'#3b2433',h:hair,H:pxMix(hair,'#ffffff',.22),s:skin,S:pxMix(skin,'#b8604a',.25),e:vis?.eye||'#3b2433',p:pxMix(skin,'#ff7a8a',.45),
     a:headCloth,A:head==='nemes'?'#3a5aa8':pxMix(headCloth,'#ffffff',.3),c:cloth,C:pxMix(cloth,'#3b2433',.16),d:trim,t:legs,o:'#5a4038'};
   if(body==='armor'){pal.a=head==='helmet'?'#aab4c0':'#aab4c0';pal.A='#d8e0e8';if(head!=='helmet'){pal.a='#aab4c0';}}
   if(buffett){pal.g='#514442';pal.s='#f2be94';pal.p='#d99479';}
@@ -12409,7 +12662,8 @@ const serial=p=>`<span class="serial">NO. ${String(p.id).padStart(11,'0')}</span
 const views={home:byId('homeView'),result:byId('resultView'),binder:byId('binderView'),market:byId('marketView'),trophy:byId('trophyView')};
 const stage=byId('stage'),pouch=byId('pouch'),card=byId('personCard'),cardStage=byId('cardStage'),dialog=byId('dialog'),packWrap=byId('packWrap');
 let screen='home',viewed=null,resultSource='home',binderReturn=null,opening=false,binderFilter=false,binderTier=null,binderPage=0,returnFocus=null;
-let binderCustom=false;
+let binderCustom=false,binderCategory='all',binderQuery='';
+const binderSearchMemo=new Map();
 const BINDER_PAGE=20;
 const baseBatchButton=byId('baseBatchButton'),BATCH_UNLOCK_LEVEL=20;
 const canBatchOpen=()=>save.level.lv>=BATCH_UNLOCK_LEVEL&&save.currentPack===BASIC_PACK&&shownCount(BASIC_PACK)>0;
@@ -13315,12 +13569,33 @@ document.addEventListener('visibilitychange',()=>{
 function updateBinderCount(){
   byId('binderCount').textContent=`已收录 ${number(save.keys.length)} 张卡 · ${number(save.favorites.length)} 张已收藏`;
 }
+function binderSearchText(key){
+  let text=binderSearchMemo.get(key);
+  if(text!==undefined)return text;
+  const id=idFromKey(key);
+  const custom=customCards.get(id);
+  if(custom){
+    text=`${custom.name} ${custom.latin||''} ${custom.role||''} ${custom.region||''} ${custom.note||''} ${custom.wish||''}`.toLowerCase();
+  }else{
+    const cat=CURATED_BY_ID.get(id);
+    const p=loadCollectedPerson(key);
+    const bio=HISTORICAL_PROFILES[id]?.[4]||'';
+    text=`${p.name} ${nameOf(p)} ${p.role||''} ${p.nation||''} ${p.place||''} ${bio} ${cat?cat[3]+' '+cat[4]+' '+cat[5]:''}`.toLowerCase();
+  }
+  binderSearchMemo.set(key,text);
+  return text;
+}
 function renderBinder(){
   const list=byId('binderList');
   const favored=new Set(save.favorites);
   let keys=binderFilter?save.keys.filter(key=>favored.has(key)):save.keys;
-  if(binderCustom)keys=keys.filter(isCustomKey);
+  if(binderCustom||binderCategory==='custom')keys=keys.filter(isCustomKey);
+  else if(binderCategory==='meme')keys=keys.filter(key=>MEME_IDS.has(idFromKey(key)));
+  else if(binderCategory==='acg')keys=keys.filter(key=>ACG_IDS.has(idFromKey(key)));
+  else if(binderCategory==='orig')keys=keys.filter(key=>{const id=idFromKey(key);return !isCustomKey(key)&&!MEME_IDS.has(id)&&!ACG_IDS.has(id);});
   if(binderTier!==null)keys=keys.filter(key=>keyTier(key)===binderTier);
+  const q=binderQuery.trim().toLowerCase();
+  if(q)keys=keys.filter(key=>binderSearchText(key).includes(q));
   const sortIndex=Number(binderSortSelect.value)-1;
   const ordered=keys.slice().reverse();
   if(sortIndex>=0){
@@ -13328,15 +13603,20 @@ function renderBinder(){
   }
   tierFilter.classList.toggle('active',binderTier!==null);
   tierFilter.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.tier)===binderTier)));
-  byId('allTab').setAttribute('aria-pressed',String(!binderFilter&&!binderCustom));
+  byId('allTab').setAttribute('aria-pressed',String(!binderFilter&&!binderCustom&&binderCategory==='all'));
   byId('favoritesTab').setAttribute('aria-pressed',String(binderFilter));
-  byId('hb-custom-tab').setAttribute('aria-pressed',String(binderCustom));
+  byId('hb-custom-tab').setAttribute('aria-pressed',String(binderCustom||binderCategory==='custom'));
+  for(const [id,cat] of [['hb-orig-tab','orig'],['hb-meme-tab','meme'],['hb-acg-tab','acg']]){
+    const btn=byId(id);if(btn)btn.setAttribute('aria-pressed',String(!binderFilter&&!binderCustom&&binderCategory===cat));
+  }
   updateBinderCount();
+  if(typeof updatePackProgress==='function')updatePackProgress();
   const pages=Math.max(1,Math.ceil(keys.length/BINDER_PAGE));binderPage=Math.min(binderPage,pages-1);
   const pager=byId('binderPager');pager.hidden=pages<=1;
   pager.innerHTML=`<button type="button" data-page="-1" aria-label="上一页" ${binderPage?'':'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${binderPage+1}</b> / ${pages}</span><button type="button" data-page="1" aria-label="下一页" ${binderPage<pages-1?'':'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   if(keys.length===0){
-    list.innerHTML=`<p class="empty">${binderFilter?'暂无收藏':'暂无卡片'}</p>`;
+    const emptyMsg=q?(LANG==='en'?'No matching cards':'没有找到匹配的卡牌'):binderFilter?'暂无收藏':'暂无卡片';
+    list.innerHTML=`<p class="empty">${emptyMsg}</p>`;
     return;
   }
   const start=binderPage*BINDER_PAGE,people=ordered.slice(start,start+BINDER_PAGE).map(loadCollectedPerson);
@@ -13524,8 +13804,8 @@ byId('binderButton').addEventListener('click',()=>{
   if(opening||chestBusy||screen==='binder')return;
   sfx('nav');showBinder();
 });
-byId('allTab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=false;binderPage=0;renderBinder();});
-byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true;binderCustom=false;binderPage=0;renderBinder();});
+byId('allTab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=false;binderCategory='all';binderPage=0;renderBinder();});
+byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true;binderCustom=false;binderCategory='all';binderPage=0;renderBinder();});
 tierFilter.addEventListener('click',event=>{
   const button=event.target.closest('[data-tier]');
   if(!button)return;
@@ -14589,16 +14869,45 @@ const TROPHY_TRACKS=[
   {id:'shares',name:'分享',goal:n=>`分享 ${n} 次卡片`,steps:[[1,TW],[5,TB],[20,TP],[50,TO],[60,TX]],value:s=>tn('shares')},
   {id:'gifts',name:'礼物',goal:n=>`领取 ${n} 份礼物`,steps:[[1,TB],[5,TP],[15,TO],[24,TX]],value:s=>tn('gifts')},
   {id:'ads',retired:true,name:'支持',goal:n=>`${n} 次`,steps:[[3,TW],[10,TB],[30,TP],[80,TO],[120,TX]],value:s=>tn('ads')},
+  {id:'meme_col',name:'玩梗达人',reward:'meme:1',goal:n=>`收集 ${n} 位网络迷因人物（赠迷因包）`,steps:[[5,TW],[15,TB],[30,TP],[50,TO]],value:s=>s.memeUnique},
+  {id:'acg_col',name:'二次元巡礼',reward:'acg:1',goal:n=>`收集 ${n} 位二次元角色（赠二次元包）`,steps:[[10,TW],[30,TB],[60,TP],[108,TX]],value:s=>s.acgUnique},
+  {id:'acg_anime',name:'番剧全明星',reward:'acg:1',goal:n=>`收集 ${n} 位动漫角色（赠二次元包）`,steps:[[5,TW],[15,TB],[25,TO]],value:s=>s.acgAnime},
+  {id:'acg_novel',name:'书海行者',reward:'acg:1',goal:n=>`收集 ${n} 位小说角色（赠二次元包）`,steps:[[5,TW],[15,TB],[25,TO]],value:s=>s.acgNovel},
+  {id:'acg_gacha',name:'抽卡指挥官',reward:'acg:1',goal:n=>`收集 ${n} 位二游角色（赠二次元包）`,steps:[[5,TW],[15,TB],[27,TO]],value:s=>s.acgGacha},
+  {id:'acg_gal',name:'纯爱战神',reward:'acg:1',goal:n=>`收集 ${n} 位 Galgame 角色（赠二次元包）`,steps:[[5,TW],[15,TB],[31,TO]],value:s=>s.acgGal},
+  {id:'bond_yuzu',name:'柚子社制霸',reward:'acg:1',goal:n=>`集齐 ${n} 位柚子社角色（赠二次元包）`,steps:[[3,TB],[6,TP],[8,TO]],value:s=>s.bondYuzu},
+  {id:'bond_hoyo',name:'崩原铁旅人',reward:'acg:1',goal:n=>`集齐 ${n} 位米哈游角色（赠二次元包）`,steps:[[4,TB],[8,TP],[12,TO]],value:s=>s.bondHoyo},
+  {id:'bond_ba',name:'基沃托斯老师',reward:'acg:1',goal:n=>`集齐 ${n} 位碧蓝档案角色（赠二次元包）`,steps:[[3,TB],[5,TO]],value:s=>s.bondBa},
+  {id:'bond_tm',name:'型月魔术师',reward:'acg:1',goal:n=>`集齐 ${n} 位型月角色（赠二次元包）`,steps:[[3,TB],[6,TO]],value:s=>s.bondTm},
+  {id:'bond_key',name:'泣系巡礼者',reward:'acg:1',goal:n=>`集齐 ${n} 位 Key 社角色（赠二次元包）`,steps:[[2,TB],[4,TO]],value:s=>s.bondKey},
   {id:'total',name:'奖杯',goal:n=>`获得 ${n} 个奖杯`,steps:[[20,TW],[50,TB],[90,TP],[140,TO],[190,TX]],value:s=>s.total},
 ];
 const stepGoal=(track,k)=>track.steps[k][0],stepGrade=(track,k)=>k<0?-1:track.steps[k][1];
 const trophyMemo=new Map();
 function trophyStats(){
-  const s={cards:0,tiers:[0,0,0,0,0],attr:[0,0,0,0,0,0],famous:0,old:0,now:0,elders:0,century:0,babies:0,gifted:0,genius:0,peak:0,hex:0,total:0};
+  const s={cards:0,tiers:[0,0,0,0,0],attr:[0,0,0,0,0,0],famous:0,old:0,now:0,elders:0,century:0,babies:0,gifted:0,genius:0,peak:0,hex:0,total:0,
+    memeUnique:0,acgUnique:0,acgAnime:0,acgNovel:0,acgGacha:0,acgGal:0,bondYuzu:0,bondHoyo:0,bondBa:0,bondTm:0,bondKey:0};
   const places=new Map(),roles=new Set(),talents=new Set(),eras=[0,0,0,0,0];
+  const uMeme=new Set(),uAcg=new Set(),uAnime=new Set(),uNovel=new Set(),uGacha=new Set(),uGal=new Set();
+  const uYuzu=new Set(),uHoyo=new Set(),uBa=new Set(),uTm=new Set(),uKey=new Set();
   for(const key of save.keys){
     if(isCustomKey(key))continue;
     s.cards++;
+    const cid=idFromKey(key);
+    if(MEME_IDS.has(cid))uMeme.add(cid);
+    if(ACG_IDS.has(cid)){
+      uAcg.add(cid);
+      const cat=CURATED_BY_ID.get(cid)?.[4];
+      if(cat==='动漫')uAnime.add(cid);
+      else if(cat==='小说')uNovel.add(cid);
+      else if(cat==='二游')uGacha.add(cid);
+      else if(cat==='Galgame')uGal.add(cid);
+      if(BOND_YUZU.has(cid))uYuzu.add(cid);
+      if(BOND_HOYO.has(cid))uHoyo.add(cid);
+      if(BOND_BA.has(cid))uBa.add(cid);
+      if(BOND_TM.has(cid))uTm.add(cid);
+      if(BOND_KEY.has(cid))uKey.add(cid);
+    }
     let m=trophyMemo.get(key);
     if(!m){
       try{const p=loadPerson(key);m={tier:p.tier,place:p.place,birth:p.birth,era:TROPHY_ERAS.filter(y=>p.birth>=y).length,life:p.life,age:p.age,role:p.role,hist:!!p.historical,attr:p.attributes.map(a=>a.tier),low:Math.min(...p.attributes.map(a=>a.score)),tags:p.tags.map(t=>[t.i,t.tier])};}
@@ -14612,6 +14921,8 @@ function trophyStats(){
     if(m.tags.length>=3)s.gifted++;for(const [i,t] of m.tags){talents.add(i);if(t>=3)s.genius++;}
   }
   s.places=places.size;s.placeMax=Math.max(0,...places.values());s.eraMin=Math.min(...eras);s.roles=roles.size;s.talents=talents.size;
+  s.memeUnique=uMeme.size;s.acgUnique=uAcg.size;s.acgAnime=uAnime.size;s.acgNovel=uNovel.size;s.acgGacha=uGacha.size;s.acgGal=uGal.size;
+  s.bondYuzu=uYuzu.size;s.bondHoyo=uHoyo.size;s.bondBa=uBa.size;s.bondTm=uTm.size;s.bondKey=uKey.size;
   return s;
 }
 function trophyStates(){
@@ -14656,7 +14967,7 @@ function checkTrophies(quiet=false){
     const seen=save.trophy.seen[s.track.id]??0;
     if(s.reached>seen){
       save.trophy.seen[s.track.id]=s.reached;changed=true;
-      if(!quiet){for(let step=seen;step<s.reached;step++){const tier=stepGrade(s.track,step),before=save.level.lv;gainExp(tier);if(save.level.lv>before)trophyUpgradePending=true;dockCharges.push(chargeItem(tier,'dock','奖杯'));}bannerQueue.push({track:s.track,level:s.reached-1});}
+      if(!quiet){let granted=false;for(let step=seen;step<s.reached;step++){const tier=stepGrade(s.track,step),before=save.level.lv;gainExp(tier);if(save.level.lv>before)trophyUpgradePending=true;dockCharges.push(chargeItem(tier,'dock','奖杯'));if(s.track.reward){save.packs[s.track.reward]=(save.packs[s.track.reward]||0)+1;granted=true;}}if(granted&&typeof renderTray==='function')renderTray();bannerQueue.push({track:s.track,level:s.reached-1});}
     }
   }
   if(changed){storeSave();nextBanner();flushTrophyExp();}
@@ -15092,7 +15403,8 @@ function commitCustom(id,card){
   const nextSave=migrateCustomKeys(id,key),nextId=Math.max(nextCustomId,id+1);
   if(!persistArchive(nextSave,registry,nextId))return false;
   save=nextSave;storageIssue=false;
-  for(const cache of [binderStats,portraitCache]){
+  for(const cache of [binderStats,portraitCache,typeof binderSearchMemo!=='undefined'?binderSearchMemo:null]){
+    if(!cache)continue;
     for(const cachedKey of cache.keys())if(idFromKey(cachedKey)===id)cache.delete(cachedKey);
   }
   customPortraits.delete(id);
@@ -15140,6 +15452,59 @@ async function exportCustom(input){
   if(!code)throw badCard();
   return code;
 }
+function exportCustomPack(ids,title=''){
+  const list=Array.isArray(ids)&&ids.length
+    ?ids.map(id=>customCards.get(Number(id))).filter(Boolean)
+    :[...customCards.values()];
+  if(!list.length)throw customError('请先选择至少一张自制卡。','Select at least one custom card.');
+  const pack=customCore.exportPack(list,ABILITY_INDEX_BY_NAME,{title});
+  if(!pack)throw badCard();
+  return JSON.stringify(pack,null,2);
+}
+function importCustomPack(raw){
+  const parsed=customCore.importPack(raw,ABILITY_INDEX_BY_NAME);
+  if(!parsed)throw customError('这不是有效的自制卡包合集文件。','This is not a valid custom card pack file.');
+  const registry=new Map(customCards);
+  const byContent=new Map([...registry.values()].map(card=>[customCore.contentKey(card),card]));
+  const now=Date.now();
+  let nextId=nextCustomId;
+  const added=[],skipped=[];
+  const keys=[...save.keys];
+  const keySet=new Set(keys);
+  for(const item of parsed.cards){
+    const ck=customCore.contentKey(item);
+    const existing=byContent.get(ck);
+    if(existing){
+      const eKey=`${existing.id}:${existing.age}`;
+      if(!keySet.has(eKey)){keys.push(eKey);keySet.add(eKey);}
+      skipped.push(structuredClone(existing));
+      continue;
+    }
+    if(registry.size>=customCore.MAX_CARDS){
+      throw customError(`自制卡总数不能超过 ${customCore.MAX_CARDS} 张。`,`Total custom cards cannot exceed ${customCore.MAX_CARDS}.`);
+    }
+    if(!customCore.isCustomId(nextId)){
+      throw customError('自制卡编号已用完。','Custom card IDs have been exhausted.');
+    }
+    const id=nextId++;
+    const card=customCore.normalizeCard({...item,created:now},ABILITY_INDEX_BY_NAME,{id,now});
+    if(!card)throw badCard();
+    registry.set(id,card);
+    byContent.set(ck,card);
+    const key=`${id}:${card.age}`;
+    if(!keySet.has(key)){keys.push(key);keySet.add(key);}
+    added.push(structuredClone(card));
+  }
+  const nextSave={...save,keys};
+  if(!persistArchive(nextSave,registry,nextId))throw staleArchiveError();
+  save=nextSave;storageIssue=false;
+  for(const cache of [binderStats,portraitCache,typeof binderSearchMemo!=='undefined'?binderSearchMemo:null])cache?.clear();
+  customPortraits.clear();
+  notifySaved(nextSave);
+  if(screen==='binder')renderBinder();
+  counters();
+  return {title:parsed.title,added:added.length,skipped:skipped.length,total:parsed.cards.length,cards:[...added,...skipped]};
+}
 async function shareCustomImage(id){
   const card=customCards.get(id);
   if(!card)throw badCard();
@@ -15149,8 +15514,8 @@ async function shareCustomImage(id){
   return giftPicture(person,null,nameOf(person),art).toDataURL('image/png');
 }
 function publicStats(){
-  const gifted=new Set(save.gifted),memes=new Set(),weights=[1,3,10,40,200];
-  const stats={cards:0,score:0,level:save.level.lv,meme:0,ur:0,ssr:0};
+  const gifted=new Set(save.gifted),memes=new Set(),acgs=new Set(),weights=[1,3,10,40,200];
+  const stats={cards:0,score:0,level:save.level.lv,meme:0,acg:0,ur:0,ssr:0};
   for(const key of save.keys){
     if(gifted.has(key)||isCustomKey(key))continue;
     const tier=keyTier(key),id=idFromKey(key);
@@ -15158,8 +15523,10 @@ function publicStats(){
     if(tier===4)stats.ur++;
     if(tier===3)stats.ssr++;
     if(MEME_IDS.has(id))memes.add(id);
+    if(ACG_IDS.has(id))acgs.add(id);
   }
   stats.meme=memes.size;
+  stats.acg=acgs.size;
   return stats;
 }
 const customSnapshotData=()=>structuredClone({v:1,cards:[...customCards.values()],nextId:nextCustomId});
@@ -15174,7 +15541,8 @@ function exportBackup(){
 function summarizeSave(raw){
   const keys=Array.isArray(raw?.keys)?raw.keys.filter(key=>typeof key==='string'):[];
   const memes=new Set(keys.map(idFromKey).filter(id=>MEME_IDS.has(id)));
-  return {cards:keys.length,level:raw?.level?.lv??1,meme:memes.size};
+  const acgs=new Set(keys.map(idFromKey).filter(id=>ACG_IDS.has(id)));
+  return {cards:keys.length,level:raw?.level?.lv??1,meme:memes.size,acg:acgs.size};
 }
 Object.assign(I18N.en.words,{
   '＋ 自制卡牌':'+ Custom card','自制':'Custom','编辑':'Edit',
@@ -15182,8 +15550,138 @@ Object.assign(I18N.en.words,{
 });
 byId('binderTitle').insertAdjacentHTML('afterend','<button type="button" class="hb-workshop-entry" id="hb-workshop">＋ 自制卡牌</button>');
 byId('allTab').parentElement.insertAdjacentHTML('beforeend','<button type="button" id="hb-custom-tab" aria-pressed="false">自制</button>');
-byId('hb-custom-tab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=true;binderPage=0;renderBinder();});
+byId('hb-custom-tab').addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=true;binderCategory='custom';binderPage=0;renderBinder();});
 shareButton.insertAdjacentHTML('afterend','<button type="button" id="hb-edit-card" class="share-button" hidden>编辑</button><button type="button" id="hb-share-card" class="share-button" hidden>分享自制卡代码</button>');
+Object.assign(I18N.en.words,{
+  '原版':'Original','迷因':'Memes','玩梗达人':'Meme Collector','二次元巡礼':'ACG Explorer',
+  '番剧全明星':'Anime All-Stars','书海行者':'Novel Voyager','抽卡指挥官':'Gacha Commander',
+  '纯爱战神':'Galgame Devotee','柚子社制霸':'Yuzusoft Fan','崩原铁旅人':'HoYoverse Traveler',
+  '基沃托斯老师':'Kivotos Sensei','型月魔术师':'Type-Moon Mage','泣系巡礼者':'Key Story Seeker',
+});
+function mountBinderTools(){
+  const tabs=byId('allTab')?.parentElement;
+  const controls=document.querySelector('#binderView .binder-controls');
+  if(!tabs||!controls||byId('hb-orig-tab'))return;
+  byId('allTab').insertAdjacentHTML('afterend',
+    '<button type="button" id="hb-orig-tab" aria-pressed="false">原版</button>' +
+    '<button type="button" id="hb-meme-tab" aria-pressed="false">迷因</button>' +
+    '<button type="button" id="hb-acg-tab" aria-pressed="false">二次元</button>');
+  for(const [id,cat] of [['hb-orig-tab','orig'],['hb-meme-tab','meme'],['hb-acg-tab','acg']]){
+    byId(id).addEventListener('click',()=>{sfx('tick');binderFilter=false;binderCustom=false;binderCategory=cat;binderPage=0;renderBinder();});
+  }
+  controls.insertAdjacentHTML('afterend',
+    '<div id="hb-binder-tools" class="hb-binder-tools" translate="no">' +
+      '<div class="hb-search-row">' +
+        '<input type="search" id="hb-binder-query" class="hb-search-input" autocomplete="off" spellcheck="false">' +
+        '<button type="button" id="hb-binder-clear" class="hb-search-clear" hidden aria-label="清除搜索">×</button>' +
+      '</div>' +
+      '<div class="hb-pack-progress" id="hb-pack-progress"></div>' +
+    '</div>');
+  const input=byId('hb-binder-query'),clearBtn=byId('hb-binder-clear');
+  const syncPlaceholder=()=>{
+    const en=LANG==='en';
+    input.placeholder=en?'Search name, work, bio…':'搜索角色名 / 作品 / 简介…';
+    clearBtn.setAttribute('aria-label',en?'Clear search':'清除搜索');
+  };
+  syncPlaceholder();
+  document.addEventListener('langchange',()=>{syncPlaceholder();updatePackProgress();});
+  input.addEventListener('input',()=>{
+    binderQuery=input.value;
+    clearBtn.hidden=!binderQuery;
+    binderPage=0;
+    renderBinder();
+  });
+  clearBtn.addEventListener('click',()=>{
+    binderQuery='';input.value='';clearBtn.hidden=true;binderPage=0;renderBinder();input.focus();
+  });
+}
+function ownedCuratedMap(){
+  const owned=new Map();
+  for(const key of save.keys){
+    if(isCustomKey(key))continue;
+    const id=idFromKey(key);
+    if(CURATED_BY_ID.has(id)&&!owned.has(id))owned.set(id,key);
+  }
+  return owned;
+}
+function updatePackProgress(){
+  const host=byId('hb-pack-progress');
+  if(!host)return;
+  const owned=ownedCuratedMap();
+  const memeTotal=MEME_IDS.size,acgTotal=ACG_IDS.size;
+  let memeOwned=0,acgOwned=0;
+  for(const id of owned.keys()){
+    if(MEME_IDS.has(id))memeOwned++;
+    else if(ACG_IDS.has(id))acgOwned++;
+  }
+  const en=LANG==='en';
+  const pill=(kind,label,got,total)=>{
+    const pct=total?Math.round(got*100/total):0;
+    return `<button type="button" class="hb-progress-pill" data-catalog="${kind}"><span class="hb-progress-head"><b>${label}</b><em>${got} / ${total}</em></span><span class="hb-progress-bar"><i style="width:${pct}%"></i></span></button>`;
+  };
+  host.innerHTML=pill('meme',en?'Meme Dex':'迷因收集',memeOwned,memeTotal)+pill('acg',en?'ACG Dex':'二次元收集',acgOwned,acgTotal);
+  host.querySelectorAll('[data-catalog]').forEach(btn=>btn.addEventListener('click',()=>{sfx('tick');openCatalogModal(btn.dataset.catalog);}));
+}
+function openCatalogModal(kind){
+  const en=LANG==='en';
+  const allEntries=CURATED_CATALOG.filter(e=>e[1]===kind);
+  const owned=ownedCuratedMap();
+  let sub='all',missingOnly=false,revealNames=false;
+  const cats=kind==='acg'?['all','动漫','小说','二游','Galgame']:['all'];
+  const catLabel=c=>c==='all'?(en?'All':'全部'):en?({动漫:'Anime',小说:'Novel',二游:'Gacha',Galgame:'Galgame'}[c]||c):c;
+  const title=kind==='acg'?(en?'ACG Pack Collection':'二次元包收集进度'):(en?'Meme Pack Collection':'网络迷因包收集进度');
+  const gotTotal=allEntries.filter(e=>owned.has(e[0])).length;
+  const pctTotal=allEntries.length?Math.round(gotTotal*100/allEntries.length):0;
+  openDialog(title,`<div class="hb-panel hb-catalog" translate="no">
+    <div class="hb-catalog-summary">
+      <span>${en?'Collected':'已收录'} <b>${gotTotal}</b> / ${allEntries.length} (${pctTotal}%)</span>
+      <span class="hb-progress-bar"><i style="width:${pctTotal}%"></i></span>
+    </div>
+    ${cats.length>1?`<div class="hb-actions hb-catalog-cats">${cats.map(c=>`<button type="button" class="hb-button" data-cat="${c}" aria-pressed="${c==='all'}">${catLabel(c)}</button>`).join('')}</div>`:''}
+    <div class="hb-catalog-toggles">
+      <label class="hb-check"><input type="checkbox" id="hb-cat-missing"> <span>${en?'Missing only':'仅看未收录'}</span></label>
+      <label class="hb-check"><input type="checkbox" id="hb-cat-reveal"> <span>${en?'Reveal missing names':'显示未收录名字提示'}</span></label>
+    </div>
+    <div class="hb-catalog-grid" id="hb-catalog-grid"></div>
+    <div class="hb-actions"><button type="button" class="hb-button" id="hb-cat-close">${en?'Close':'关闭'}</button></div>
+  </div>`);
+  const grid=byId('hb-catalog-grid');
+  function paint(){
+    let rows=sub==='all'?allEntries:allEntries.filter(e=>e[4]===sub);
+    if(missingOnly)rows=rows.filter(e=>!owned.has(e[0]));
+    rows=rows.slice().sort((a,b)=>(owned.has(b[0])-owned.has(a[0]))||(b[6]-a[6])||a[2].localeCompare(b[2],'zh-CN'));
+    if(!rows.length){
+      grid.innerHTML=`<p class="empty">${missingOnly?(en?'All collected!':'本分类已全部集齐！'):(en?'No entries':'暂无条目')}</p>`;
+      return;
+    }
+    grid.innerHTML=rows.map(e=>{
+      const [id,,zhName,enName,cat,work,tier]=e;
+      const key=owned.get(id);
+      const grade=RARITIES[tier].key;
+      const displayName=en?enName:zhName;
+      const hint=kind==='acg'?(work||catLabel(cat)):(en?'Internet Meme':'网络迷因');
+      if(key){
+        return `<button type="button" class="hb-cat-item owned" data-open-key="${key}"><span class="rarity ${grade}">${grade}</span><b>${safe(displayName)}</b><small>${safe(hint)}</small></button>`;
+      }
+      return `<div class="hb-cat-item missing"><span class="rarity ${grade}">${grade}</span><b>${revealNames?safe(displayName):'???'}</b><small>${safe(hint)}</small></div>`;
+    }).join('');
+    grid.querySelectorAll('[data-open-key]').forEach(btn=>btn.addEventListener('click',()=>{
+      const key=btn.dataset.openKey;
+      closeDialog();
+      renderPerson(loadCollectedPerson(key),'binder');
+    }));
+  }
+  dialog.querySelectorAll('.hb-catalog-cats [data-cat]').forEach(btn=>btn.addEventListener('click',()=>{
+    sub=btn.dataset.cat;
+    dialog.querySelectorAll('.hb-catalog-cats [data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    paint();
+  }));
+  byId('hb-cat-missing').addEventListener('change',e=>{missingOnly=e.target.checked;paint();});
+  byId('hb-cat-reveal').addEventListener('change',e=>{revealNames=e.target.checked;paint();});
+  byId('hb-cat-close').addEventListener('click',closeDialog);
+  paint();
+}
+mountBinderTools();
 window.HB=Object.freeze({
   version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,exportBackup,summarizeSave,
   isStale,getInitialMarket:()=>structuredClone(initialMarket),
@@ -15200,7 +15698,7 @@ window.HB=Object.freeze({
   custom:Object.freeze({
     list:()=>structuredClone([...customCards.values()]),get:id=>structuredClone(customCards.get(id)??null),snapshot:customSnapshotData,
     upsert:upsertCustom,remove(id){if(!customCards.has(id))return false;if(!commitCustom(id,null))throw staleArchiveError();return true;},
-    exportCode:exportCustom,importCode:importCustom,shareImage:shareCustomImage,
+    exportCode:exportCustom,importCode:importCustom,exportPack:exportCustomPack,importPack:importCustomPack,shareImage:shareCustomImage,
   }),
   stats:publicStats,language:()=>LANG,attributes:()=>ATTRIBUTES.map(({name})=>tr(name)),
   abilities:()=>ABILITIES.map(({name})=>({name,label:tr(name)})),
@@ -15481,6 +15979,7 @@ function editorMarkup(card) {
         <button type="submit" class="hb-button" data-hb-action="save-show">${tr('保存并查看卡面', 'Save and view card')}</button>
         ${button('export', tr('导出分享代码', 'Export share code'))}
         ${button('import', tr('导入分享代码', 'Import share code'))}
+        ${button('pack-io', tr('卡包合集导入/导出', 'Pack bundle'))}
         ${card.id ? button('delete', tr('删除', 'Delete'), 'hb-danger') : ''}
       </div>
     </footer>
@@ -15999,6 +16498,7 @@ function openEditor(id, restored) {
     }
   });
   action(form, 'import').addEventListener('click', () => openCodeImport(returnToEditor()));
+  action(form, 'pack-io').addEventListener('click', () => openPackBundle(returnToEditor()));
   action(form, 'delete')?.addEventListener('click', () => {
     const back = returnToEditor();
     const confirm = openPanel(tr('删除自制卡牌', 'Delete custom card'), `
@@ -16124,6 +16624,124 @@ function openCodeImport(back) {
       failure(panel, error);
     } finally {
       submit.disabled = file.disabled = backButton.disabled = false;
+    }
+  });
+}
+
+const maxPackFileBytes = 12 * 1024 * 1024;
+
+function openPackBundle(back) {
+  const existing = HB.custom.list();
+  const listMarkup = existing.length
+    ? existing.map(c => `<label class="hb-check"><input type="checkbox" name="packCard" value="${c.id}" checked>
+        <span>${escapeHtml(c.name)}${c.role ? ` · ${escapeHtml(c.role)}` : ''}</span></label>`).join('')
+    : `<p class="hb-hint">${tr('当前还没有已保存的自制卡，可直接导入别人分享的合集 JSON。', 'No saved custom cards yet. You can still import a shared pack JSON below.')}</p>`;
+  const panel = openPanel(tr('自制卡包合集', 'Custom card pack bundle'), `
+    <div class="hb-stack">
+      ${section(tr('导出合集 JSON', 'Export pack JSON'), `
+        <div class="hb-stack">
+          <label class="hb-field">${tr('合集名称（可选）', 'Pack title (optional)')}
+            <input id="hb-pack-title" type="text" maxlength="60" placeholder="${tr('例如：我的自推合集', 'e.g. My favorites pack')}"></label>
+          <div class="hb-pack-list">${listMarkup}</div>
+          <div class="hb-actions">
+            ${existing.length ? button('pack-all', tr('全选 / 反选', 'Toggle all')) : ''}
+            ${button('pack-export', tr('下载合集 JSON', 'Download pack JSON'), 'hb-primary', existing.length ? '' : 'disabled')}
+          </div>
+        </div>`)}
+      ${section(tr('批量导入合集 JSON', 'Import pack JSON'), `
+        <div class="hb-stack">
+          <label class="hb-field">${tr('选择卡包合集文件', 'Choose pack JSON file')}
+            <input id="hb-pack-file" type="file" accept=".json,application/json"></label>
+          <div class="hb-confirm" id="hb-pack-confirm" hidden>
+            <p></p>
+            <div class="hb-actions">
+              ${button('pack-import', tr('确认批量导入', 'Import pack'), 'hb-primary')}
+              ${button('pack-cancel', tr('取消', 'Cancel'))}
+            </div>
+          </div>
+        </div>`)}
+    </div>
+    ${status}
+    <div class="hb-actions">${button('back', tr('返回', 'Back'))}</div>`, back);
+
+  const file = panel.querySelector('#hb-pack-file');
+  const confirmBox = panel.querySelector('#hb-pack-confirm');
+  const titleInput = panel.querySelector('#hb-pack-title');
+  const exportBtn = action(panel, 'pack-export');
+  const toggleBtn = action(panel, 'pack-all');
+  const importBtn = action(panel, 'pack-import');
+  let pendingRaw = null;
+
+  action(panel, 'back').addEventListener('click', back);
+  toggleBtn?.addEventListener('click', () => {
+    const boxes = [...panel.querySelectorAll('input[name="packCard"]')];
+    const allChecked = boxes.every(b => b.checked);
+    boxes.forEach(b => { b.checked = !allChecked; });
+  });
+  exportBtn.addEventListener('click', () => {
+    tell(panel, '');
+    const ids = [...panel.querySelectorAll('input[name="packCard"]:checked')].map(b => Number(b.value));
+    if (!ids.length) {
+      tell(panel, tr('请至少勾选一张自制卡。', 'Select at least one custom card.'), true);
+      return;
+    }
+    try {
+      const json = HB.custom.exportPack(ids, titleInput.value.trim());
+      const stamp = new Date().toISOString().slice(0, 10);
+      download(`100b-pack-${stamp}.json`, new Blob([json], { type: 'application/json' }));
+      tell(panel, tr(`已导出 ${ids.length} 张自制卡。`, `Exported ${ids.length} custom cards.`));
+    } catch (error) {
+      failure(panel, error);
+    }
+  });
+  file.addEventListener('change', async () => {
+    confirmBox.hidden = true;
+    pendingRaw = null;
+    tell(panel, '');
+    const selected = file.files[0];
+    file.value = '';
+    if (!selected) return;
+    if (selected.size > maxPackFileBytes) {
+      tell(panel, tr('合集文件不能超过 12 MB。', 'The pack file exceeds 12 MB.'), true);
+      return;
+    }
+    try {
+      const text = await selected.text();
+      const parsed = window.HBCustomCore.importPack(text, new Map(HB.abilities().map((a, i) => [a.name, i])));
+      if (!parsed) throw new Error(tr('这不是有效的自制卡包合集文件。', 'This is not a valid custom card pack file.'));
+      const ownedSet = new Set(HB.custom.list().map(c => window.HBCustomCore.contentKey(c)));
+      const dupes = parsed.cards.filter(c => ownedSet.has(window.HBCustomCore.contentKey(c))).length;
+      const fresh = parsed.cards.length - dupes;
+      const namePart = parsed.title ? tr(`「${parsed.title}」`, `“${parsed.title}” `) : '';
+      confirmBox.querySelector('p').textContent = tr(
+        `合集 ${namePart}共 ${parsed.cards.length} 张卡：新增 ${fresh} 张，跳过重复 ${dupes} 张。`,
+        `Pack ${namePart}contains ${parsed.cards.length} cards: ${fresh} new, ${dupes} already in your collection.`
+      );
+      pendingRaw = text;
+      confirmBox.hidden = false;
+    } catch (error) {
+      failure(panel, error);
+    }
+  });
+  action(panel, 'pack-cancel').addEventListener('click', () => {
+    pendingRaw = null;
+    confirmBox.hidden = true;
+  });
+  importBtn.addEventListener('click', () => {
+    if (!pendingRaw) return;
+    importBtn.disabled = true;
+    try {
+      const res = HB.custom.importPack(pendingRaw);
+      pendingRaw = null;
+      confirmBox.hidden = true;
+      tell(panel, tr(
+        `已导入合集：新增 ${res.added} 张，跳过重复 ${res.skipped} 张。`,
+        `Imported pack: ${res.added} added, ${res.skipped} skipped.`
+      ));
+    } catch (error) {
+      failure(panel, error);
+    } finally {
+      importBtn.disabled = false;
     }
   });
 }
@@ -16275,9 +16893,12 @@ if (HB) {
   const boards = {
     score: ['收藏分', 'Collection score'], cards: ['收藏数', 'Cards'],
     level: ['等级', 'Level'], meme: ['迷因图鉴', 'Meme collection'],
+    acg: ['二次元图鉴', 'ACG collection'],
   };
   const errors = {
     INVALID_CREDENTIALS: ['用户名或密码错误。', 'Incorrect username or password.'],
+    INVALID_CURRENT_PASSWORD: ['当前密码错误。', 'Current password is incorrect.'],
+    SAME_PASSWORD: ['新密码不能与当前密码相同。', 'New password must be different from the current password.'],
     INVALID_USERNAME: ['用户名须为 2–20 个汉字、英文字母、数字或下划线。', 'Use 2–20 Chinese characters, English letters, digits, or underscores.'],
     USERNAME_TAKEN: ['该用户名已被使用。', 'That username is already taken.'],
     RATE_LIMITED: ['操作太频繁，请稍后再试。', 'Too many requests. Try again later.'],
@@ -16847,7 +17468,9 @@ if (HB) {
       tr('参加排行榜', 'Join the leaderboard') + '</label>' +
       '<div class="hb-actions">' + button('sync', tr('立即同步', 'Sync now'), 'hb-primary') +
       button('restore', tr('从云端恢复', 'Restore from cloud')) +
-      button('board', boardTitle()) + button('logout', tr('退出登录', 'Sign out')) +
+      button('board', boardTitle()) + button('password', tr('修改密码', 'Change password')) +
+      button('logout-others', tr('下线其他设备', 'Sign out other devices')) +
+      button('logout', tr('退出登录', 'Sign out')) +
       button('delete', tr('注销账号', 'Delete account'), 'hb-danger') + button('close', tr('关闭', 'Close')) + '</div>');
     root.dataset.view = 'account';
     fillAccount(root, current);
@@ -16885,6 +17508,21 @@ if (HB) {
       }
     });
     click(root, 'board', () => openBoard('score', openAccount));
+    click(root, 'password', () => openPassword(current));
+    click(root, 'logout-others', async event => {
+      const control = event.currentTarget;
+      control.disabled = true;
+      try {
+        const result = await api('auth/logout-others', { method: 'POST', current });
+        tell(root, result.revoked
+          ? tr(`已下线 ${result.revoked} 台其他设备。`, `Signed out ${result.revoked} other ${result.revoked === 1 ? 'device' : 'devices'}.`)
+          : tr('当前没有其他已登录设备。', 'No other signed-in devices were found.'));
+      } catch (error) {
+        tell(root, error.message, true);
+      } finally {
+        control.disabled = false;
+      }
+    });
     click(root, 'close', HB.closeDialog);
     click(root, 'delete', () => openDelete(current));
     click(root, 'logout', async event => {
@@ -16918,17 +17556,48 @@ if (HB) {
     });
   }
 
+  function openPassword(current) {
+    const root = panel(tr('修改密码', 'Change password'), 'account',
+      '<p>' + tr('修改密码后，其他已登录设备会自动下线，当前设备保持登录。',
+        'Changing your password signs out other devices while keeping this device signed in.') + '</p>' +
+      '<form class="hb-stack">' +
+      '<label class="hb-field">' + tr('当前密码', 'Current password') +
+      '<input type="password" name="currentPassword" required maxlength="256" autocomplete="current-password"></label>' +
+      '<label class="hb-field">' + tr('新密码（8–128 位）', 'New password (8–128 chars)') +
+      '<input type="password" name="newPassword" required minlength="8" maxlength="256" autocomplete="new-password"></label>' +
+      '<label class="hb-field">' + tr('确认新密码', 'Confirm new password') +
+      '<input type="password" name="confirmPassword" required minlength="8" maxlength="256" autocomplete="new-password"></label>' +
+      '<button type="submit" class="hb-button hb-primary">' + tr('保存新密码', 'Save new password') + '</button></form>' +
+      '<div class="hb-actions">' + button('back', tr('返回', 'Back')) + '</div>', openAccount);
+    click(root, 'back', openAccount);
+    formAction(root, async fields => {
+      const currentPassword = fields.get('currentPassword');
+      const newPassword = fields.get('newPassword');
+      if (newPassword !== fields.get('confirmPassword')) {
+        throw new Error(tr('两次输入的新密码不一致。', 'The new passwords do not match.'));
+      }
+      const result = await api('auth/password', {
+        method: 'POST', current, body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      current.notice = result.revoked
+        ? tr(`密码已更新，已下线 ${result.revoked} 台其他设备。`, `Password updated. Signed out ${result.revoked} other ${result.revoked === 1 ? 'device' : 'devices'}.`)
+        : tr('密码已更新。', 'Password updated.');
+      openAccount();
+    });
+  }
+
   function describe(root, selector, data, time) {
     if (!data) {
       root.querySelector(selector).textContent = tr('暂无云存档', 'No cloud save');
       return;
     }
     const summary = HB.summarizeSave(data.save);
-    const { cards, level, meme } = summary;
+    const { cards, level, meme, acg = 0 } = summary;
+    const acgPart = acg > 0 ? tr(` · ${acg} 种二次元`, ` · ${acg} ACG`) : '';
     root.querySelector(selector).textContent = tr(
       `${cards} 张卡 · 等级 ${level} · ${meme} 种迷因`,
       `${cards} ${cards === 1 ? 'card' : 'cards'} · Level ${level} · ${meme} ${meme === 1 ? 'meme' : 'memes'}`,
-    ) + ' · ' + formatTime(time);
+    ) + acgPart + ' · ' + formatTime(time);
   }
 
   function applyCloudSave(current, cloud, hash, observedRev, automatic = false) {
