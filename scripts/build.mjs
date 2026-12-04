@@ -3,9 +3,9 @@
  * Build script for 100bcards-meme.
  * Reads `100bcards-原版.html`, `data/memes.json`, and `data/acg.json`, then deterministically generates:
  *   - 100bcards.html       (single-file offline game with built-in 3-way free-pack switch: gold / meme / acg)
- *   - 礼物码生成器.html     (offline gift-code generator synced with all 2092 characters + category tabs)
+ *   - 礼物码生成器.html     (offline gift-code generator synced with all 2132 characters + category tabs)
  *   - 梗人物礼物码.txt      (ready-to-use gift codes for all 50 meme cards)
- *   - 二次元礼物码.txt      (ready-to-use gift codes for all 60 ACG cards)
+ *   - 二次元礼物码.txt      (ready-to-use gift codes for all 100 ACG cards)
  */
 
 import fs from 'node:fs';
@@ -138,7 +138,7 @@ const acgSpecLiteral = JSON.stringify(acg.map(a => [a.rawId, a.score, a.fameRank
 out = replaceOnce(
   out,
   `const HISTORICAL_ROWS=HISTORICAL_ROWS_ALL.filter(row=>row[7]!==null);`,
-  `// ---- 自定义扩展卡（网络迷因 50 张 + 二次元 60 张）：稀有度与名声排名统一由 SPEC 决定 ----\n` +
+  `// ---- 自定义扩展卡（网络迷因 ${memes.length} 张 + 二次元 ${acg.length} 张）：稀有度与名声排名统一由 SPEC 决定 ----\n` +
     `const MEME_SPEC=${memeSpecLiteral};\n` +
     `const ACG_SPEC=${acgSpecLiteral};\n` +
     `const CUSTOM_SPEC=[...MEME_SPEC,...ACG_SPEC];\n` +
@@ -726,7 +726,7 @@ console.log(`Built 梗人物礼物码.txt (${memes.length} codes)`);
 // 3b. 二次元礼物码.txt (grouped by category: 动漫 / 小说 / 二游 / Galgame, ordered UR -> SSR -> SR)
 const acgCats = ['动漫', '小说', '二游', 'Galgame'];
 const acgTxt = [
-  '二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 60 位角色）',
+  `二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 ${acg.length} 位角色）`,
   '用法：游戏首页最下面的「礼物」按钮 → 粘贴代码 → 领取。每天不限次数；已经有的卡不能再领。',
   '',
 ];

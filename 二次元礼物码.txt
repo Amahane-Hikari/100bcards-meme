@@ -1,70 +1,110 @@
-二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 60 位角色）
+二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 100 位角色）
 用法：游戏首页最下面的「礼物」按钮 → 粘贴代码 → 领取。每天不限次数；已经有的卡不能再领。
 
-── 动漫 (16 张) ──
+── 动漫 (25 张) ──
+[UR ] 黑崎一护《死神》　　　　　　　 18岁  HD5DQ-4RCQZ-PN34M-XXWSS-4956K
+[UR ] 空条承太郎《JOJO的奇妙冒险》　 21岁4个月  4RSZL-QMJUY-LP8CE-ZKDBG-BNDFS
 [UR ] 蒙奇·D·路飞《海贼王》　　　　　 18岁  7CXV3-JGS3W-2KVA7-WKW48-8SGKK
 [UR ] 孙悟空《龙珠》　　　　　　　　 23岁6个月  MDACM-Y9DUH-WR3AF-RK8YX-U5TJU
 [UR ] 漩涡鸣人《火影忍者》　　　　　 18岁3个月  M6PKV-ZGBQ4-TEAFJ-TLD3P-SMB94
+[SSR] 艾伦·耶格尔《进击的巨人》　　　 18岁  9FVN8-75VE5-V5BST-MW8FF-3L5S8
 [SSR] 坂田银时《银魂》　　　　　　　 18岁  P4CET-JXYUF-32BYD-PGX87-X5JNG
 [SSR] 芙莉莲《葬送的芙莉莲》　　　　 22岁3个月  YA4SZ-SSCCY-AJCTC-9HHC2-GDJAH
 [SSR] 工藤新一《名侦探柯南》　　　　 18岁  A5M6N-FS6YW-WAXGZ-HS648-9JX54
 [SSR] 利威尔·阿克曼《进击的巨人》　　 19岁3个月  DQJVT-XWW7B-QGXCF-P7ZR8-U3SDC
 [SSR] 鲁路修·兰佩路基《反叛的鲁路修》　 18岁  7UTFE-B2PE5-FAXEX-WYLB9-ZHYQ5
+[SSR] 罗罗诺亚·索隆《海贼王》　　　　 18岁  GMM9A-25T8R-DF9EZ-3E8M9-9XCP3
 [SSR] 五条悟《咒术回战》　　　　　　 18岁  JR34X-SL85W-AT9VL-HM7W5-8JHEB
+[SSR] 宇智波佐助《火影忍者》　　　　 18岁5个月  WK2TM-ND8Y2-46SBK-7DXAR-VR79Z
 [SR ] 阿尼亚·福杰《间谍过家家》　　　 7岁8个月  DELZR-D9AJT-JDU3G-WLTEK-2NRRJ
 [SR ] 后藤一里《孤独摇滚！》　　　　 18岁  6L95R-NPV6M-VU2UX-2DN9V-9K65M
+[SR ] 灰原哀《名侦探柯南》　　　　　 18岁  2BL7F-YN7QC-6ZPY4-QN6N9-KVJ4K
 [SR ] 凉宫春日《凉宫春日的忧郁》　　 18岁  CVXMU-LLJK5-GYYN8-ZYQ2S-HRNSV
 [SR ] 绫波丽《新世纪福音战士》　　　 18岁  83SUW-FZ3WF-4G2SV-EWGK2-TR39V
+[SR ] 夏目贵志《夏目友人帐》　　　　 18岁  99ECR-C4CBD-SADJK-HHSBT-6P8MC
+[SR ] 夜神月《死亡笔记》　　　　　　 18岁  3M77L-DE5ZH-KJA5A-WTL3P-JUJQH
+[SR ] 樱木花道《灌篮高手》　　　　　 18岁  REPA2-GHJ5X-8F469-BJNZN-H6R5P
 [SR ] 御坂美琴《某科学的超电磁炮》　 18岁  HPRMZ-L669H-JS7GV-FAS8C-ALN3H
 [SR ] 灶门炭治郎《鬼灭之刃》　　　　 18岁  4MMH8-D2C8P-M8F6W-H4PVX-C6JLS
 [SR ] 惣流·明日香·兰格雷《新世纪福音战士》　 18岁  A4AWQ-WRQPQ-HU5K5-5M42W-V6CVM
 
-── 小说 (14 张) ──
+── 小说 (25 张) ──
 [UR ] 克莱恩·莫雷蒂《诡秘之主》　　　 18岁  CYF3S-QY2GY-BYXGE-64AVE-XL9S9
+[UR ] 唐三《斗罗大陆》　　　　　　　 18岁1个月  66X4B-PL9WB-Q8XR8-EQVQJ-YE7PD
 [UR ] 桐谷和人《刀剑神域》　　　　　 18岁  AJLH7-V6Q5F-YYXU7-8H8B5-JCRBM
+[UR ] 叶凡《遮天》　　　　　　　　　 19岁5个月  9JGF2-BP9FG-VFVBU-2TA5N-5GD3J
 [UR ] 叶修《全职高手》　　　　　　　 18岁  5UGH7-P4JXX-W46WR-ZRM6K-K2JSV
+[SSR] 比企谷八幡《我的青春恋爱物语果然有问题》　 18岁  K5Y5D-Y42QE-26A3G-U63D7-6KZ5W
+[SSR] 楚子航《龙族》　　　　　　　　 18岁  RBVLS-9P9TB-RN3ZK-DUP5L-L5AE2
 [SSR] 韩立《凡人修仙传》　　　　　　 22岁2个月  6SV5R-M8Z6C-3FF77-S3Y4B-PBP72
 [SSR] 赫萝《狼与香辛料》　　　　　　 19岁11个月  RXBTK-5REPP-ZCRQM-BVA4P-UCSHH
 [SSR] 结城明日奈《刀剑神域》　　　　 18岁  XK7QX-Y32A4-ECBWX-VH5AC-ABJBU
 [SSR] 蕾姆《Re:从零开始的异世界生活》　 18岁  L8DNK-PL36P-D4HX4-9JD2M-3FRMG
+[SSR] 上条当麻《魔法禁书目录》　　　 18岁  6Q6TT-4R6JP-XFR3S-H259K-VKNW3
+[SSR] 夏娜《灼眼的夏娜》　　　　　　 18岁  JEE46-DR7SS-TUXVP-88LUN-K5JRR
 [SSR] 萧炎《斗破苍穹》　　　　　　　 19岁  HSMNG-QL5UB-3QGMD-2DJVL-JB68G
+[SR ] 白小纯《一念永恒》　　　　　　 18岁  5K2RY-YLUTN-V8KQ2-V5NGZ-CBYLM
 [SR ] 菜月昴《Re:从零开始的异世界生活》　 18岁  GUDX7-S4K67-4A3PC-PJW62-W5CTS
+[SR ] 陈平安《剑来》　　　　　　　　 18岁  7XVAP-98EH6-BTZ94-DVYCQ-PW8WD
+[SR ] 古月方源《蛊真人》　　　　　　 20岁11个月  CGU8Y-M8KUG-89E8E-N9RFY-9VBH3
 [SR ] 惠惠《为美好的世界献上祝福！》　 18岁  DM8QH-LMNJH-9HM8G-XZBG5-JM4CT
 [SR ] 路明非《龙族》　　　　　　　　 18岁  6UZHU-AG8ED-J58KX-LPN6U-HYBRF
 [SR ] 罗辑《三体》　　　　　　　　　 24岁6个月  NX7QY-KE52K-VDH7F-FAWWY-P6AK7
 [SR ] 石昊《完美世界》　　　　　　　 18岁  HWB9U-KPBEB-QSF96-FSULZ-6A8R6
+[SR ] 司波达也《魔法科高校的劣等生》　 18岁  V3DDW-3KFLP-VVHF8-CNXLB-QMF9P
+[SR ] 雪之下雪乃《我的青春恋爱物语果然有问题》　 18岁  ZEYWW-KCDW4-3VG75-DCJHF-YMGCJ
 [SR ] 樱岛麻衣《青春猪头少年》　　　 18岁  GHVCN-6Q7AK-NUCGD-VD4LU-4S7C8
 
-── 二游 (16 张) ──
+── 二游 (25 张) ──
 [UR ] 阿米娅《明日方舟》　　　　　　 18岁  76QPV-NT4LR-4YAW8-P45UB-7NQGT
 [UR ] 芙宁娜《原神》　　　　　　　　 18岁  SARPD-JTJQ3-PJWHY-ZMPEN-3JBC8
+[UR ] 玛修·基列莱特《Fate/Grand Order》　 18岁  ZHL8M-MCFS3-Q2MEQ-AQ2ZB-EG8VT
+[UR ] 纳西妲《原神》　　　　　　　　 18岁  YGML6-HUG2E-JLYKP-AD57B-3WL25
 [UR ] 琪亚娜·卡斯兰娜《崩坏3》　　　 18岁  WQH78-NC3N4-LNVQ2-X8RLA-CBYA6
 [SSR] 爱莉希雅《崩坏3》　　　　　　　 18岁  58KKQ-EU3AV-5D4P2-B2TYJ-AQX95
+[SSR] 德克萨斯《明日方舟》　　　　　 18岁  387C9-UJ356-A9L6Y-XLKGB-83Y9V
+[SSR] 黄泉《崩坏：星穹铁道》　　　　 18岁  4ASVA-LZYZD-P7XC6-ZHAES-7EGJE
 [SSR] 凯尔希《明日方舟》　　　　　　 22岁6个月  W84AS-PY9Z4-LLQKX-XESBR-Z3QH6
 [SSR] 雷电将军《原神》　　　　　　　 21岁2个月  J5BJM-6V8AY-NMY8Z-ZLXBY-U9EP6
 [SSR] 流萤《崩坏：星穹铁道》　　　　 18岁  UPHR2-2YVLK-MZ5CP-7N2ZJ-4RPZ2
 [SSR] 砂狼白子《碧蓝档案》　　　　　 18岁  9T5HZ-SYNL4-5XEL6-B8LE9-FZ9B9
+[SSR] 圣园未花《碧蓝档案》　　　　　 18岁  HBJS3-V8HKK-37F2Z-S95WA-N7L3D
 [SSR] 钟离《原神》　　　　　　　　　 23岁1个月  KD2RN-ZBBJK-MBU55-AV2EA-RXW69
+[SR ] 丹恒《崩坏：星穹铁道》　　　　 18岁  JFLHC-7HUHV-VVGDS-AM3AR-HC42N
 [SR ] 胡桃《原神》　　　　　　　　　 18岁  PGYWR-RRBAQ-ZN8BW-WFBKU-V7RKT
 [SR ] 今汐《鸣潮》　　　　　　　　　 18岁  9AJVU-XN8CN-ER3ZK-Y2CSH-X8AFA
 [SR ] 卡芙卡《崩坏：星穹铁道》　　　 18岁  JSS7T-QKJZQ-JTXWD-L2TLD-AJPHX
+[SR ] 企业《碧蓝航线》　　　　　　　 18岁  8K9H3-CRY3B-H87RJ-3RPRS-3DXEG
 [SR ] 三月七《崩坏：星穹铁道》　　　 18岁  G23Q9-J7GRQ-PGFTS-GBNA8-9QJGA
+[SR ] 守岸人《鸣潮》　　　　　　　　 18岁  5ZVH5-4Z329-VWCD2-VX9JZ-25EJA
+[SR ] 维尔汀《重返未来：1999》　　　 18岁  RHPVV-8KSZ8-JVGKZ-RSURL-2SLFW
 [SR ] 小鸟游星野《碧蓝档案》　　　　 18岁  V9H3J-GT388-WK34P-R2K5H-N2GNL
 [SR ] 星见雅《绝区零》　　　　　　　 18岁  DJQ6T-CNXJ6-SSA3K-D932A-H3PN5
 [SR ] 银灰《明日方舟》　　　　　　　 18岁1个月  PU9HM-VK3HR-MM753-8CKT8-NAAUY
 
-── Galgame (14 张) ──
+── Galgame (25 张) ──
 [UR ] 阿尔托莉雅·潘德拉贡《Fate/stay night》　 19岁  8JTF3-9D349-J5US4-QQL9Q-WZTYF
 [UR ] 古河渚《CLANNAD》　　　　　　　 18岁  KTSX4-N6XDW-GEQAN-Q32TN-ER79Y
+[UR ] 间桐樱《Fate/stay night》　　　 18岁  W5DCG-23ZYQ-5HRV4-4U4WC-9ELL4
 [UR ] 牧濑红莉栖《命运石之门》　　　 18岁  XXGRS-6WQLB-HFLX8-VAR5A-ERUYZ
+[UR ] 神尾观铃《AIR》　　　　　　　　 18岁  E939Q-QWD37-XL678-WQSV5-SN2PW
 [SSR] 爱尔奎特·布伦史塔德《月姬》　　 19岁10个月  DT2UN-U86CD-RUA9Z-KP62B-JWYGW
+[SSR] 坂上智代《CLANNAD》　　　　　　 18岁  LJL8C-Z4678-ZRN24-FM8LZ-EETHA
 [SSR] 丛雨《千恋＊万花》　　　　　　 18岁  F9LRH-BXN6J-72S5X-ER5JX-R2YH8
 [SSR] 冬马和纱《白色相簿2》　　　　　 18岁  AJTDA-J6HTJ-29U7D-KRFA3-G5XZ4
 [SSR] 冈部伦太郎《命运石之门》　　　 18岁  V23QX-TP63V-SZCNU-D8PAJ-XZDL8
+[SSR] 绫地宁宁《魔女的夜宴》　　　　 18岁  8XU5E-K5VQQ-X3TTG-NZ5QU-L3Z3A
+[SSR] 沙耶《沙耶之歌》　　　　　　　 18岁  HDZS9-EGY63-PJMAG-L7XB6-5GXKW
 [SSR] 远坂凛《Fate/stay night》　　　 18岁  QQWLX-HNNYS-UMGCB-X9UGS-KMT9B
+[SSR] 椎名真由理《命运石之门》　　　 18岁  5MNGP-P9C7X-MZQZS-7UVS9-3H3C4
 [SR ] 苍崎青子《魔法使之夜》　　　　 18岁  YUGKW-85ADK-AJSPM-ULZ8Z-V73BL
+[SR ] 草薙直哉《樱之诗》　　　　　　 18岁  KS6K4-3HRTQ-75ZTY-HZ539-K9ZVX
+[SR ] 常陆茉子《千恋＊万花》　　　　 18岁  CT3RF-JHBH7-URZTV-P4JMJ-EHWLL
 [SR ] 朝武芳乃《千恋＊万花》　　　　 18岁  SF7QJ-H6QWW-GWYMG-EKANM-YMCJD
 [SR ] 鸣濑白羽《Summer Pockets》　　 18岁  VBPLK-MQHTH-TDBJ5-69Q6S-HNH7N
+[SR ] 水上由岐《美好的每一天》　　　 18岁  VWXLT-RFBCH-5BT3S-SVQWX-UD4CW
 [SR ] 卫宫士郎《Fate/stay night》　　 18岁  38CGV-6KY2F-WK6BG-QVXZT-M62FX
 [SR ] 小木曾雪菜《白色相簿2》　　　　 18岁  EZ4XC-ZFZJN-9GL5M-SPC5B-MX9XQ
+[SR ] 亚托莉《ATRI -My Dear Moments-》　 18岁  2GUMW-2QS7Q-Z8K3G-T4YM7-6PS6J
 [SR ] 樱小路露娜《近月少女的礼仪》　 18岁  54VZ8-TWM9Z-HH5N2-FEBBE-DCBMQ
+[SR ] 在原七海《RIDDLE JOKER》　　　 18岁  HW4W6-8C8EW-5JHHB-RJZB7-7DPTE

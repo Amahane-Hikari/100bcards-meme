@@ -55,9 +55,9 @@ check('Valid JavaScript syntax in 100bcards.html and 礼物码生成器.html', (
   new vm.Script(genScript, { filename: '礼物码生成器.html' });
 });
 
-check('110 unique custom cards (50 meme + 60 ACG across 4 categories) with HTTPS URLs & EN translations', () => {
+check('150 unique custom cards (50 meme + 100 ACG across 4 categories) with HTTPS URLs & EN translations', () => {
   assert.equal(memes.length, 50);
-  assert.equal(acg.length, 60);
+  assert.equal(acg.length, 100);
   const ids = new Set();
   const rawIds = new Set();
   const qids = new Set();
@@ -255,17 +255,17 @@ function createSandbox() {
 
 const T = createSandbox();
 
-check('Runtime engine boots cleanly with 2092 rows (50 meme + 60 ACG) and custom ACG pack art', () => {
-  assert.equal(T.HISTORICAL_ROWS.length, 2092);
+check('Runtime engine boots cleanly with 2132 rows (50 meme + 100 ACG) and custom ACG pack art', () => {
+  assert.equal(T.HISTORICAL_ROWS.length, 2132);
   assert.equal(T.MEME_IDS.size, 50);
-  assert.equal(T.ACG_IDS.size, 60);
-  assert.equal(T.CUSTOM_IDS.size, 110);
+  assert.equal(T.ACG_IDS.size, 100);
+  assert.equal(T.CUSTOM_IDS.size, 150);
   assert.ok(T.PACK_KINDS.meme && T.PACK_KINDS.acg);
   assert.ok(T.PACK_ART.acg && typeof T.NATION_ICONS.acg === 'function');
   assert.equal(JSON.stringify(T.LANGS), JSON.stringify([['en', 'English'], ['zh', '简体中文']]));
 });
 
-check('All 50 meme + 60 ACG cards have valid occupations, abilities, tiers, fame ranks, ages, wishes & EN i18n', () => {
+check('All 50 meme + 100 ACG cards have valid occupations, abilities, tiers, fame ranks, ages, wishes & EN i18n', () => {
   const abilityNames = new Set(T.ABILITIES.map(a => a.name));
   const singerNames = new Set(['蔡徐坤', '庞麦郎', '大衣哥', '周杰伦', '陈一发儿', '面筋哥', '大张伟', '张学友', '小木曾雪菜']);
   const olderLiving = new Set(['马保国', '成龙', '潘长江', '张学友']);
@@ -387,10 +387,10 @@ check('claimGoldPack() grants skipped levels sequentially across 3-way switch (g
   assert.equal(T.goldTaken(m), true);
 });
 
-check('All 50 meme gift codes and all 60 ACG gift codes round-trip cleanly', () => {
+check('All 50 meme gift codes and all 100 ACG gift codes round-trip cleanly', () => {
   for (const [txt, expectedCount, idSet, label] of [
     [memeCodesTxt, 50, T.MEME_IDS, '梗人物礼物码.txt'],
-    [acgCodesTxt, 60, T.ACG_IDS, '二次元礼物码.txt'],
+    [acgCodesTxt, 100, T.ACG_IDS, '二次元礼物码.txt'],
   ]) {
     const codeLines = txt.split(/\r?\n/).filter(l => /[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/.test(l));
     assert.equal(codeLines.length, expectedCount, `Expected ${expectedCount} codes in ${label}, got ${codeLines.length}`);
