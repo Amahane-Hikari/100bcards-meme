@@ -275,7 +275,7 @@ test('round-trips distinct R and SR pity state through load and storeSave',()=>{
 
 test('round-trips every persisted field of a populated archive',()=>{
   const {archive:fixture}=openArchive();
-  const key='1:20',famousKey=`${fixture.memes[0]}:240`;
+  const key='1:20',famousKey=`${fixture.memes[0]}:240`,parkedKey='2:21';
   const {wishId}=fixture.loadPerson(famousKey);
   // Use canonical values so load has no reason to reroll drama or migrate a pending pack.
   // baseLimited is always true in a current save. This harness reads market before shelf restock.
@@ -289,8 +289,11 @@ test('round-trips every persisted field of a populated archive',()=>{
     freeUsed:['gold:1'],giftDay:{day:'2026-12-04',count:2},
     trophy:{seen:{market:1},n:{gifts:2},kinds:['base','meme'],day:'2026-12-04'},
     level:{lv:24,charge:2,tints:[2,4]},
-    parked:{'asia:5':{cards:['2:21'],queue:[famousKey],name:'暂存卡',wishId:3,pack:'asia:5',
-      rest:[{key:'3:22',wishId:4,queue:[famousKey],tier:1}]}},
+    parked:{'asia:5':{cards:[parkedKey],queue:[famousKey],name:'暂存卡',wishId:fixture.loadPerson(parkedKey).wishId,pack:'asia:5',
+      rest:['3:22','4:23','5:24','6:25'].map(key=>{
+        const {wishId,tier}=fixture.loadPerson(key);
+        return {key,wishId,queue:[famousKey],tier};
+      })}},
     baseLimited:true,chests:5,pity:{off:true,boost:0},pitySR:{off:false,boost:0.14},urPity:37,
   };
   const seed=new Map([[STORE,JSON.stringify(saved)]]);

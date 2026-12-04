@@ -924,7 +924,18 @@ function openBackup() {
 if (HB) {
   const flushDraft = () => activeDraft ? activeDraft.flush() : true;
   HB.onBeforeReload(flushDraft);
-  window.addEventListener('pagehide', flushDraft);
+  let draftAtPagehide;
+  window.addEventListener('pagehide', () => {
+    draftAtPagehide = flushDraft();
+  });
+  window.addEventListener('pageshow', event => {
+    const saved = draftAtPagehide;
+    draftAtPagehide = undefined;
+    // pagehide canceled the debounce that would otherwise announce the result.
+    if (event.persisted && typeof saved === 'boolean') {
+      document.dispatchEvent(new CustomEvent('hb-draft-settled', { detail: saved }));
+    }
+  });
   document.querySelector('#hb-stale-export').addEventListener('click', () => {
     if (!activeDraft) return;
     const json = JSON.stringify(activeDraft.collect(true));

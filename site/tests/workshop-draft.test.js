@@ -135,6 +135,7 @@ function openWorkshop({
     },
     beforeReload() { return beforeReload(); },
     pagehide() { window.dispatchEvent(new Event('pagehide')); },
+    pageshow(persisted) { window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted })); },
     tick() { timer?.(); },
     draft() { return JSON.parse(window.sessionStorage.getItem(key)); },
     get reloads() { return reloads; },
@@ -220,6 +221,47 @@ test('a failed image decode uses the stale draft export or discard prompt', asyn
   game.staleAction('export');
   assert.equal(JSON.parse(await game.download.text()).fields.name, 'Keep this text');
 });
+
+for (const succeeded of [true, false]) {
+  test(`persisted pageshow settles a stale draft after image decode ${succeeded ? 'succeeds' : 'fails'}`, async () => {
+    const { promise, resolve, reject } = Promise.withResolvers();
+    const game = openWorkshop({ useReloadBridge: true, decode: () => promise });
+    game.open();
+    game.editor.elements.name.value = 'Keep this draft';
+    game.paste();
+    game.staleEvent();
+    game.staleAction('reload');
+    assert.equal(game.staleButton('reload').disabled, true);
+
+    if (succeeded) resolve();
+    else reject(new Error('Invalid image'));
+    await settle();
+    game.pagehide();
+    assert.equal(game.reloads, 0);
+    assert.equal(game.staleButton('reload').disabled, true);
+    game.pageshow(true);
+
+    if (succeeded) {
+      assert.equal(game.staleButton('reload').disabled, false);
+      assert.equal(game.staleButton('export').hidden, true);
+      assert.equal(game.draft().artwork.image.data, 'data:image/jpeg;base64,bmV3LWltYWdl');
+      game.staleAction('reload');
+      assert.deepEqual(game.draftAtReload, game.draft());
+    } else {
+      assert.equal(game.rawDraft, undefined);
+      assert.equal(game.staleButton('reload').hidden, true);
+      assert.equal(game.staleButton('export').hidden, false);
+      assert.equal(game.staleButton('discard').hidden, false);
+      assert.equal(game.staleButton('export').textContent, '导出草稿');
+      assert.equal(game.staleButton('discard').textContent, '放弃草稿并刷新');
+      game.staleAction('export');
+      assert.equal(JSON.parse(await game.download.text()).fields.name, 'Keep this draft');
+      game.confirmDiscard();
+      game.staleAction('discard');
+    }
+    assert.equal(game.reloads, 1);
+  });
+}
 
 test('workshop draft restores incomplete fields, talent choices and artwork after reload', async () => {
   const game = openWorkshop();

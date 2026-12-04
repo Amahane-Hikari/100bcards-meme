@@ -183,20 +183,39 @@ function validKey(key,registry=customCards){
     `    const urPity=readUrPity(raw.urPity,keys,gifted);`,
     `    const urPity=readUrPity(raw.urPity,nativeKeys,gifted);`,
   );
-  patch("classify the first card draw for each pack",
-    `const packCards=key=>Number(String(key).split(':')[1])||1;`,
-    `function packDrawBranch(kind){
-  if(kind===PACK_KINDS.past)return 'past';
-  if(kind===PACK_KINDS.namesake)return 'namesake';
-  if(kind.famous)return 'famous';
-  if(kind.filter)return 'filtered';
-  return 'dramatic';
-}
-const packCards=key=>Number(String(key).split(':')[1])||1;`,
-  );
-  patch("check drama pity only for dramatic draws on reload",
-    `      if(!packKind(pending.pack).famous&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
-    `      if(packDrawBranch(packKind(pending.pack))==='dramatic'&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
+  patch("restore pre-drawn packs independently of current draw conditions",
+    `    // a pre-drawn pack keeps all of its cards, so neither a reload nor a detour can redraw it
+    const readPending=p=>validPack(p?.cards)?{cards:p.cards.slice(0,1),queue:validDramaQueue(p.queue),name:typeof p.name==='string'?p.name.slice(0,20):undefined,wishId:p.wishId,pack:validPackKey(p.pack)?p.pack:'base:1',
+      rest:Array.isArray(p.rest)&&p.rest.length<10&&p.rest.every(c=>c&&validPack([c.key])&&Number.isInteger(c.tier))?p.rest.map(c=>({key:c.key,wishId:c.wishId,queue:validDramaQueue(c.queue),tier:c.tier})):undefined}:null;
+    let pending=readPending(raw.pending);
+    const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p)]).filter(([,p])=>p).slice(0,80));
+    if(pending){
+      const person=availableWish(applyWish(loadPerson(pending.cards[0]),pending.wishId),new Set(wishHistory));
+      pending.wishId=person.wishId;
+      if(!pending.rest&&packCards(pending.pack)<=1)pending.rest=[];
+      if(!packKind(pending.pack).famous&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){
+        const carried=pending.queue.concat(person.historical?pending.cards:[]);
+        drama.queue=[...new Set([...drama.queue,...carried])];
+        pending=null;
+      }
+    }`,
+    `    // Pre-drawn packs have already passed the draw rules, even if the player's state has since changed.
+    const validPendingQueue=queue=>Array.isArray(queue)&&queue.every(key=>validKey(key));
+    const readPending=p=>{
+      if(!validPack(p?.cards)||p.cards.length!==1)return null;
+      // Older single-card saves omit pack, queue or rest.
+      const {pack=BASIC_PACK,queue=[],rest=[],wishId}=p;
+      if(!validPackKey(pack)||!validPendingQueue(queue)||!Array.isArray(rest)||rest.length!==packCards(pack)-1)return null;
+      if(!rest.every(card=>card&&validPack([card.key])&&validPendingQueue(card.queue)&&
+        Number.isInteger(card.tier)&&card.tier>=0&&card.tier<RARITIES.length))return null;
+      if(p.name!==undefined&&(typeof p.name!=='string'||p.name.length>20))return null;
+      const person=loadPerson(p.cards[0]);
+      const restored=validWish(wishId)&&applyWish(person,wishId).wishId===wishId
+        ? wishId : availableWish(person,new Set(wishHistory)).wishId;
+      return {...p,pack,queue,rest,wishId:restored};
+    };
+    const pending=readPending(raw.pending);
+    const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p)]).filter(([,p])=>p).slice(0,80));`,
   );
   patch("publish successful saves and exclude custom keys from pity",
     `    hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
@@ -344,33 +363,6 @@ const BINDER_PAGE=20;`,
   );
 
   // Draw and binder behavior.
-  patch("route regular draws through the shared pack classification",
-    `  const kind=packKind(key);
-  if(kind.famous)return {person:drawFamousPack(kind),queue:state.queue.slice()};`,
-    `  const kind=packKind(key),branch=packDrawBranch(kind);
-  if(branch==='famous')return {person:drawFamousPack(kind),queue:state.queue.slice()};`,
-  );
-  patch("route filtered draws through the shared pack classification",
-    `  if(kind.filter)return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};`,
-    `  if(branch==='filtered')return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};`,
-  );
-  patch("route named draws through the shared pack classification",
-    `  if(isPastPack()){
-    pending=pastLife(pastName);
-    save.pending={cards:[personKey(pending)],queue:save.drama.queue.slice(),wishId:pending.wishId,pack:save.currentPack,name:pastName,rest:[]};
-    storeSave();counters();return;
-  }
-  if(namePackKind()==='namesake'){
-    pending=namesake(pastName);`,
-    `  const branch=packDrawBranch(packKind(save.currentPack));
-  if(branch==='past'||branch==='namesake'){
-    pending=branch==='past'?pastLife(pastName):namesake(pastName);`,
-  );
-  patch("drop the unreachable namesake write from ordinary draws",
-    `  if(namePackKind()==='namesake')save.pending.name=pastName;
-  save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);`,
-    `  save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);`,
-  );
   patch("ignore custom names and keys in ordinary draws",
     `  const recentNames=new Set(save.keys.slice(-99).map(item=>identityOf(Number(item.split(':')[0])).name));
   if(!save.draws&&!save.keys.length){ // a new player's very first card is always an N`,
@@ -457,9 +449,9 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
     if(isCustomKey(key))continue;
     s.cards++;`,
   );
-  patch("keep the first native draw at N",
+  patch("retain the saved first draw at startup",
     `if(!save.draws&&!save.keys.length&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}`,
-    `if(!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0&&packDrawBranch(packKind(save.pending.pack))==='dramatic'){pending=null;save.pending=null;createPending();}`,
+    '',
   );
 
   // Backup and workshop bridge.

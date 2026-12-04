@@ -10432,13 +10432,6 @@ for(const [key,name,region] of [
     shelf:gold?'gold':'purple',famous:gold?{regularTiers:[3],urChance:.05}:FAMOUS_PACK_ODDS};
 }
 const packKind=key=>PACK_KINDS[String(key).split(':')[0]]??PACK_KINDS.base;
-function packDrawBranch(kind){
-  if(kind===PACK_KINDS.past)return 'past';
-  if(kind===PACK_KINDS.namesake)return 'namesake';
-  if(kind.famous)return 'famous';
-  if(kind.filter)return 'filtered';
-  return 'dramatic';
-}
 const packCards=key=>Number(String(key).split(':')[1])||1;
 function packTiers(key){
   const kind=packKind(key);
@@ -10981,21 +10974,23 @@ function load(rawSave,registry=customCards){
     const nameOverrides=Object.fromEntries(Object.entries(raw.nameOverrides??{}).filter(([key,name])=>present.has(key)&&typeof name==='string').map(([key,name])=>[key,name.slice(0,20)]));
     const gifted=Array.isArray(raw.gifted)?raw.gifted.filter(key=>present.has(key)):[];
     const urPity=readUrPity(raw.urPity,nativeKeys,gifted);
-    // a pre-drawn pack keeps all of its cards, so neither a reload nor a detour can redraw it
-    const readPending=p=>validPack(p?.cards)?{cards:p.cards.slice(0,1),queue:validDramaQueue(p.queue),name:typeof p.name==='string'?p.name.slice(0,20):undefined,wishId:p.wishId,pack:validPackKey(p.pack)?p.pack:'base:1',
-      rest:Array.isArray(p.rest)&&p.rest.length<10&&p.rest.every(c=>c&&validPack([c.key])&&Number.isInteger(c.tier))?p.rest.map(c=>({key:c.key,wishId:c.wishId,queue:validDramaQueue(c.queue),tier:c.tier})):undefined}:null;
-    let pending=readPending(raw.pending);
+    // Pre-drawn packs have already passed the draw rules, even if the player's state has since changed.
+    const validPendingQueue=queue=>Array.isArray(queue)&&queue.every(key=>validKey(key));
+    const readPending=p=>{
+      if(!validPack(p?.cards)||p.cards.length!==1)return null;
+      // Older single-card saves omit pack, queue or rest.
+      const {pack=BASIC_PACK,queue=[],rest=[],wishId}=p;
+      if(!validPackKey(pack)||!validPendingQueue(queue)||!Array.isArray(rest)||rest.length!==packCards(pack)-1)return null;
+      if(!rest.every(card=>card&&validPack([card.key])&&validPendingQueue(card.queue)&&
+        Number.isInteger(card.tier)&&card.tier>=0&&card.tier<RARITIES.length))return null;
+      if(p.name!==undefined&&(typeof p.name!=='string'||p.name.length>20))return null;
+      const person=loadPerson(p.cards[0]);
+      const restored=validWish(wishId)&&applyWish(person,wishId).wishId===wishId
+        ? wishId : availableWish(person,new Set(wishHistory)).wishId;
+      return {...p,pack,queue,rest,wishId:restored};
+    };
+    const pending=readPending(raw.pending);
     const parked=Object.fromEntries(Object.entries(raw.parked&&typeof raw.parked==='object'?raw.parked:{}).filter(([k])=>validPackKey(k)).map(([k,p])=>[k,readPending(p)]).filter(([,p])=>p).slice(0,80));
-    if(pending){
-      const person=availableWish(applyWish(loadPerson(pending.cards[0]),pending.wishId),new Set(wishHistory));
-      pending.wishId=person.wishId;
-      if(!pending.rest&&packCards(pending.pack)<=1)pending.rest=[];
-      if(packDrawBranch(packKind(pending.pack))==='dramatic'&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){
-        const carried=pending.queue.concat(person.historical?pending.cards:[]);
-        drama.queue=[...new Set([...drama.queue,...carried])];
-        pending=null;
-      }
-    }
     if(!checking)hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
     return {keys,favorites:[...favorites],wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,nativeKeys),pitySR:readPity(raw.pitySR,.5,nativeKeys),urPity};
   }catch(error){
@@ -12831,11 +12826,11 @@ function pityAfterPack(people){
   }
 }
 function drawFromPack(key,state=save.drama,lv=save.level.lv){
-  const kind=packKind(key),branch=packDrawBranch(kind);
-  if(branch==='famous')return {person:drawFamousPack(kind),queue:state.queue.slice()};
+  const kind=packKind(key);
+  if(kind.famous)return {person:drawFamousPack(kind),queue:state.queue.slice()};
   const baseWeights=pityWeights(kind.weights),weights=urPityWeights(baseWeights,lv);
   const keepUR=weights!==baseWeights;
-  if(branch==='filtered')return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};
+  if(kind.filter)return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};
   const nativeKeys=save.keys.filter(key=>!isCustomKey(key));
   const recentNames=new Set(nativeKeys.slice(-99).map(item=>identityOf(idFromKey(item)).name));
   if(!save.draws&&!nativeKeys.length){ // a new player's very first card is always an N
@@ -12993,15 +12988,20 @@ function createPending(){
     delete save.parked[save.currentPack];
     save.pending=parked;pending=savedPending();if(parked.name)pastName=parked.name;storeSave();counters();return;
   }
-  const branch=packDrawBranch(packKind(save.currentPack));
-  if(branch==='past'||branch==='namesake'){
-    pending=branch==='past'?pastLife(pastName):namesake(pastName);
+  if(isPastPack()){
+    pending=pastLife(pastName);
+    save.pending={cards:[personKey(pending)],queue:save.drama.queue.slice(),wishId:pending.wishId,pack:save.currentPack,name:pastName,rest:[]};
+    storeSave();counters();return;
+  }
+  if(namePackKind()==='namesake'){
+    pending=namesake(pastName);
     save.pending={cards:[personKey(pending)],queue:save.drama.queue.slice(),wishId:pending.wishId,pack:save.currentPack,name:pastName,rest:[]};
     storeSave();counters();return;
   }
   let next=drawFromPack(save.currentPack);
   pending=next.person;
   save.pending={cards:[personKey(pending)],queue:next.queue,wishId:pending.wishId,pack:save.currentPack};
+  if(namePackKind()==='namesake')save.pending.name=pastName;
   save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);
   storeSave();
   counters();
@@ -14697,7 +14697,7 @@ byId('trophyButton').addEventListener('click',showTrophies);
 document.body.dataset.screen??=screen;
 trophyReady=true;
 checkTrophies(trophyFirstRun);
-if(!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0&&packDrawBranch(packKind(save.pending.pack))==='dramatic'){pending=null;save.pending=null;createPending();}
+
 if(!save.sound){save.sound=true;storeSave();}
 document.addEventListener('keydown',event=>{if(event.key==='Tab')document.body.classList.add('kbd');});document.addEventListener('pointerdown',()=>document.body.classList.remove('kbd'));
 
@@ -16280,7 +16280,18 @@ function openBackup() {
 if (HB) {
   const flushDraft = () => activeDraft ? activeDraft.flush() : true;
   HB.onBeforeReload(flushDraft);
-  window.addEventListener('pagehide', flushDraft);
+  let draftAtPagehide;
+  window.addEventListener('pagehide', () => {
+    draftAtPagehide = flushDraft();
+  });
+  window.addEventListener('pageshow', event => {
+    const saved = draftAtPagehide;
+    draftAtPagehide = undefined;
+    // pagehide canceled the debounce that would otherwise announce the result.
+    if (event.persisted && typeof saved === 'boolean') {
+      document.dispatchEvent(new CustomEvent('hb-draft-settled', { detail: saved }));
+    }
+  });
   document.querySelector('#hb-stale-export').addEventListener('click', () => {
     if (!activeDraft) return;
     const json = JSON.stringify(activeDraft.collect(true));
