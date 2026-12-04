@@ -279,7 +279,8 @@ function createSandbox(entries = []) {
     marketState,goldNeed,goldTaken,claimGoldPack,SHELF_INTERVAL,BASE_CD,GOLD_CLAIM_INTERVAL,GIFT_DAILY_LIMIT,slotKey,
     currentSave:()=>save,HB:window.HB,FAMOUS_BY_NAME,idForTicket,TOTAL,HISTORICAL_BONUS,DRAW_WEIGHT,
     getMarketFree:()=>MARKET_FREE,setMarketFree,
-    activePending:()=>pending,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement
+    activePending:()=>pending, pendingName:()=>pastName, createPending, collectPendingPack, loadCollectedPerson,
+    dramaScore,requiredDrama,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement
   };`;
   const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
   assert.notEqual(instrumented, gameScript, 'Expected IIFE ending in gameScript');
@@ -291,6 +292,46 @@ function createSandbox(entries = []) {
 }
 
 const T = createSandbox();
+
+check('Full startup and opening preserve a pre-drawn China card and wish when drama pity is due', () => {
+  const key = '35979351518:256', pack = 'cn:1', store = 'human-archive-pixel-2';
+  const person = T.loadCollectedPerson(key);
+  const pending = { cards: [key], queue: [], pack, wishId: person.wishId, rest: [] };
+  const drama = { left: [1, 5], targets: [7, 9], queue: [] };
+  assert.ok(T.PACK_KINDS.cn.filter);
+  assert.ok(person.wish);
+  const booted = createSandbox([[store, JSON.stringify({
+    keys: ['1:20'], draws: 9, packs: { [pack]: 1 }, currentPack: pack, pending, drama,
+  })]]);
+  assert.equal(booted.requiredDrama(booted.currentSave().drama), 7);
+  assert.ok(booted.dramaScore(person) < 7);
+  assert.deepEqual(JSON.parse(booted.storage.getItem(store)).pending, pending);
+  assert.equal(booted.personKey(booted.activePending()), key);
+  assert.equal(booted.activePending().wishId, pending.wishId);
+  assert.equal(booted.activePending().wish, person.wish);
+  booted.createPending();
+  const collected = booted.collectPendingPack();
+  assert.equal(booted.personKey(collected), key);
+  assert.equal(collected.wishId, pending.wishId);
+  assert.equal(collected.wish, person.wish);
+  assert.ok(JSON.parse(booted.storage.getItem(store)).keys.includes(key));
+});
+
+check('Full startup preserves the first namesake pack R card, wish and entered name', () => {
+  const key = '86867263051:164', pack = 'namesake:1', store = 'human-archive-pixel-2';
+  const person = T.loadCollectedPerson(key);
+  assert.equal(person.tier, 1);
+  assert.ok(person.wish);
+  const pending = { cards: [key], queue: [], pack, wishId: person.wishId, name: '张小明', rest: [] };
+  const booted = createSandbox([[store, JSON.stringify({
+    keys: [], draws: 0, packs: { [pack]: 1 }, currentPack: pack, pending,
+  })]]);
+  assert.deepEqual(JSON.parse(booted.storage.getItem(store)).pending, pending);
+  assert.equal(booted.personKey(booted.activePending()), key);
+  assert.equal(booted.activePending().wishId, pending.wishId);
+  assert.equal(booted.activePending().wish, person.wish);
+  assert.equal(booted.pendingName(), pending.name);
+});
 
 for (const [kind, cards] of [['acg', acg], ['meme', memes]]) {
   check(`Full startup preserves the first ${kind} pack's pre-drawn card and wish`, () => {

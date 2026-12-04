@@ -183,10 +183,20 @@ function validKey(key,registry=customCards){
     `    const urPity=readUrPity(raw.urPity,keys,gifted);`,
     `    const urPity=readUrPity(raw.urPity,nativeKeys,gifted);`,
   );
-  patch("keep pre-drawn curated packs on reload",
+  patch("classify the first card draw for each pack",
+    `const packCards=key=>Number(String(key).split(':')[1])||1;`,
+    `function packDrawBranch(kind){
+  if(kind===PACK_KINDS.past)return 'past';
+  if(kind===PACK_KINDS.namesake)return 'namesake';
+  if(kind.famous)return 'famous';
+  if(kind.filter)return 'filtered';
+  return 'dramatic';
+}
+const packCards=key=>Number(String(key).split(':')[1])||1;`,
+  );
+  patch("check drama pity only for dramatic draws on reload",
     `      if(!packKind(pending.pack).famous&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
-    `      const kind=packKind(pending.pack);
-      if(!kind.famous&&!kind.curated&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
+    `      if(packDrawBranch(packKind(pending.pack))==='dramatic'&&dramaScore(person)<requiredDrama(drama)&&!pending.rest?.length){`,
   );
   patch("publish successful saves and exclude custom keys from pity",
     `    hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
@@ -334,6 +344,33 @@ const BINDER_PAGE=20;`,
   );
 
   // Draw and binder behavior.
+  patch("route regular draws through the shared pack classification",
+    `  const kind=packKind(key);
+  if(kind.famous)return {person:drawFamousPack(kind),queue:state.queue.slice()};`,
+    `  const kind=packKind(key),branch=packDrawBranch(kind);
+  if(branch==='famous')return {person:drawFamousPack(kind),queue:state.queue.slice()};`,
+  );
+  patch("route filtered draws through the shared pack classification",
+    `  if(kind.filter)return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};`,
+    `  if(branch==='filtered')return {person:availableWish(drawFiltered(kind,weights,lv,keepUR),new Set(save.wishHistory)),queue:state.queue.slice()};`,
+  );
+  patch("route named draws through the shared pack classification",
+    `  if(isPastPack()){
+    pending=pastLife(pastName);
+    save.pending={cards:[personKey(pending)],queue:save.drama.queue.slice(),wishId:pending.wishId,pack:save.currentPack,name:pastName,rest:[]};
+    storeSave();counters();return;
+  }
+  if(namePackKind()==='namesake'){
+    pending=namesake(pastName);`,
+    `  const branch=packDrawBranch(packKind(save.currentPack));
+  if(branch==='past'||branch==='namesake'){
+    pending=branch==='past'?pastLife(pastName):namesake(pastName);`,
+  );
+  patch("drop the unreachable namesake write from ordinary draws",
+    `  if(namePackKind()==='namesake')save.pending.name=pastName;
+  save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);`,
+    `  save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);`,
+  );
   patch("ignore custom names and keys in ordinary draws",
     `  const recentNames=new Set(save.keys.slice(-99).map(item=>identityOf(Number(item.split(':')[0])).name));
   if(!save.draws&&!save.keys.length){ // a new player's very first card is always an N`,
@@ -422,9 +459,7 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
   );
   patch("keep the first native draw at N",
     `if(!save.draws&&!save.keys.length&&pending&&pending.tier>0&&!packKind(save.currentPack).famous){pending=null;save.pending=null;createPending();}`,
-    `// Like drawFromPack, apply the first-draw guarantee only to ordinary packs.
-const startingPackKind=packKind(save.currentPack);
-if(!startingPackKind.famous&&!startingPackKind.filter&&!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0){pending=null;save.pending=null;createPending();}`,
+    `if(!save.draws&&!save.keys.some(key=>!isCustomKey(key))&&pending&&pending.tier>0&&packDrawBranch(packKind(save.pending.pack))==='dramatic'){pending=null;save.pending=null;createPending();}`,
   );
 
   // Backup and workshop bridge.
@@ -484,35 +519,44 @@ function reloadArchive(){
   archiveReloading=true;
   location.reload();
 }
+let staleDraftStatus;
 function stashBeforeReload(){
   try{
-    for(const listener of reloadListeners)if(listener()===false)return false;
+    for(const listener of reloadListeners){
+      const result=listener();
+      if(result===false||result===null)return result;
+    }
     return true;
   }catch{return false;}
 }
 function reloadStaleArchive(){
   if(archiveReloading)return;
-  if(stashBeforeReload()){reloadArchive();return;}
-  reloadWhenVisible=false;
+  staleDraftStatus=stashBeforeReload();
+  if(staleDraftStatus===true){reloadArchive();return;}
+  if(staleDraftStatus===false)reloadWhenVisible=false;
   showStaleArchive(true);
 }
-function showStaleArchive(draftFailed=false){
-  if(document.hidden)return;
-  if(reloadWhenVisible){reloadStaleArchive();return;}
+function showStaleArchive(update=false){
   const dialog=byId('hb-archive-stale');
-  if(dialog.open&&!draftFailed)return;
+  if(document.hidden&&!dialog.open)return;
+  if(!document.hidden&&reloadWhenVisible&&staleDraftStatus!==null){reloadStaleArchive();return;}
+  if(dialog.open&&!update)return;
+  const draftFailed=staleDraftStatus===false,draftPending=staleDraftStatus===null;
   const en=LANG==='en';
   dialog.lang=LANG;
   byId('hb-stale-title').textContent=en?'Save updated in another tab':'存档已在其他标签页更新';
   byId('hb-stale-detail').textContent=draftFailed
     ?en?'Your latest workshop draft could not be saved. Export the draft or discard it to reload.':'最新的工坊草稿暂存失败。你可以导出草稿，或放弃草稿后刷新。'
-    :byId('hb-editor')
+    :draftPending
+      ?en?'Processing the workshop image. You can reload once the draft is saved.':'正在处理工坊图片，草稿暂存完成后可以刷新。'
+      :byId('hb-editor')
       ?en?'Reload to continue. This tab will first try to save your workshop draft.':'刷新前，此标签页会先尝试暂存工坊草稿。'
       :en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
   byId('hb-stale-reload').textContent=en?'Reload':'刷新';
   byId('hb-stale-export').textContent=en?'Export draft':'导出草稿';
   byId('hb-stale-discard').textContent=en?'Discard draft and reload':'放弃草稿并刷新';
   byId('hb-stale-reload').hidden=draftFailed;
+  byId('hb-stale-reload').disabled=draftPending;
   byId('hb-stale-export').hidden=byId('hb-stale-discard').hidden=!draftFailed;
   if(!dialog.open)dialog.showModal();
   if(draftFailed)byId('hb-stale-export').focus();
@@ -537,6 +581,12 @@ function watchArchive(){
   const staleDialog=byId('hb-archive-stale');
   staleDialog.addEventListener('cancel',event=>event.preventDefault());
   byId('hb-stale-reload').addEventListener('click',reloadStaleArchive);
+  document.addEventListener('hb-draft-settled',event=>{
+    if(staleDraftStatus!==null)return;
+    staleDraftStatus=event.detail;
+    if(staleDraftStatus===false)reloadWhenVisible=false;
+    showStaleArchive(true);
+  });
   byId('hb-stale-discard').addEventListener('click',()=>{
     const en=LANG==='en';
     if(!confirm(en?'Discard your workshop draft and reload?':'确定放弃工坊草稿并刷新吗？'))return;
@@ -637,7 +687,7 @@ function replaceSave(raw,{custom,language}={}){
     entries.unshift([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom?.nextId??nextCustomId)})]);
   }
   entries.push([STORE,stored]);
-  if(!stashBeforeReload())throw customError('无法暂存工坊草稿，存档未恢复。','Could not save the workshop draft. The archive was not restored.');
+  if(stashBeforeReload()!==true)throw customError('无法暂存工坊草稿，存档未恢复。','Could not save the workshop draft. The archive was not restored.');
   if(!writeArchiveEntries(entries))throw staleArchiveError();
   notifySaved(loaded);
   reloadArchive();
