@@ -289,7 +289,7 @@ function createSandbox(entries = []) {
     finishReveal:()=>{pending=null;},
     enterPastName:name=>{pastName=name;},
     dramaScore,requiredDrama,HISTORICAL_FAME_ORDER,ORDINARY_POPULATION,scorePlacement,lifespanPlacement,
-    PX_VISUALS,CURATED_CATALOG,TROPHY_TRACKS,trophyStats
+    PX_VISUALS,CURATED_CATALOG,TROPHY_TRACKS,trophyStats,claimCompensation,COMP_GIFT_ID
   };`;
   const instrumented = gameScript.replace(/\}\)\(\);\s*$/, `${exportTail}\n})();`);
   assert.notEqual(instrumented, gameScript, 'Expected IIFE ending in gameScript');
@@ -1009,6 +1009,21 @@ check('All 158 Meme & ACG cards apply bespoke pixel visuals and curated bond tro
     'bond_yuzu', 'bond_hoyo', 'bond_ba', 'bond_tm', 'bond_key']) {
     assert.ok(trackIds.has(id), `Missing trophy track ${id}`);
   }
+});
+
+check('One-time compensation grants 3 meme packs and 3 ACG packs once per archive', () => {
+  const fresh = createSandbox();
+  const beforeMeme = fresh.currentSave().packs['meme:1'] ?? 0;
+  const beforeAcg = fresh.currentSave().packs['acg:1'] ?? 0;
+  assert.equal(fresh.claimCompensation(), true);
+  assert.equal(fresh.currentSave().packs['meme:1'], beforeMeme + 3);
+  assert.equal(fresh.currentSave().packs['acg:1'], beforeAcg + 3);
+  assert.ok(fresh.currentSave().freeUsed.includes(fresh.COMP_GIFT_ID));
+  assert.equal(fresh.claimCompensation(), false);
+  assert.equal(fresh.currentSave().packs['meme:1'], beforeMeme + 3);
+  assert.equal(fresh.currentSave().packs['acg:1'], beforeAcg + 3);
+  const reloaded = fresh.load(JSON.parse(JSON.stringify(fresh.currentSave())));
+  assert.ok(reloaded.freeUsed.includes(fresh.COMP_GIFT_ID));
 });
 
 console.log(`\nAll ${passed} checks passed!`);
