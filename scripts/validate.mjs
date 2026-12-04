@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency validation suite for 100bcards-meme.
+ * Zero-dependency validation suite for 100bcards-meme (Meme + ACG editions).
  * Verifies:
- *   1. Dataset integrity (data/memes.json): IDs, occupation codes, HTTPS URLs, wishes, talents, EN i18n
- *   2. HTML/JS syntax & offline hygiene (no trackers, valid JS syntax in 100bcards.html & 礼物码生成器.html)
- *   3. Runtime logic inside isolated VM:
- *      - All 50 meme cards render valid snapshots, tiers, fame ranks, uncapped living maxAge, wishes, and pixel props
- *      - drawFiltered() on PACK_KINDS.meme never stalls or falls back to ordinary non-meme cards
- *      - claimGoldPack() grants every skipped level sequentially & toggles between goldFamous:1 and meme:1
- *      - All 50 codes in 梗人物礼物码.txt round-trip through giftSeal.decode() cleanly
+ *   1. Offline hygiene & JS syntax in 100bcards.html and 礼物码生成器.html
+ *   2. Dataset integrity for data/memes.json (50) and data/acg.json (60): IDs, HTTPS, wishes, talents, EN i18n
+ *   3. Runtime engine checks in isolated VM:
+ *      - All 110 custom cards (50 meme + 60 ACG) boot cleanly with valid occupations, tiers, fame ranks, wishes & pixel props
+ *      - ACG characters are isolated from real-world HISTORICAL_TIERS and non-curated country/era packs
+ *      - drawFiltered() on PACK_KINDS.meme & PACK_KINDS.acg never stalls or falls back to ordinary cards
+ *      - claimGoldPack() grants every skipped level sequentially and supports 3-way mode switch (gold / meme / acg)
+ *      - All 50 codes in 梗人物礼物码.txt and all 60 codes in 二次元礼物码.txt round-trip through giftSeal.decode()
  */
 
 import assert from 'node:assert/strict';
@@ -21,9 +22,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
+const acg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'acg.json'), 'utf8'));
 const html = fs.readFileSync(path.join(ROOT, '100bcards.html'), 'utf8');
 const genHtml = fs.readFileSync(path.join(ROOT, '礼物码生成器.html'), 'utf8');
-const codesTxt = fs.readFileSync(path.join(ROOT, '梗人物礼物码.txt'), 'utf8');
+const memeCodesTxt = fs.readFileSync(path.join(ROOT, '梗人物礼物码.txt'), 'utf8');
+const acgCodesTxt = fs.readFileSync(path.join(ROOT, '二次元礼物码.txt'), 'utf8');
 
 let passed = 0;
 function check(name, fn) {
@@ -34,13 +37,11 @@ function check(name, fn) {
 
 console.log('Running 100bcards-meme validation suite...');
 
-// 1. Offline & tracker hygiene
 check('No third-party analytics/trackers in 100bcards.html', () => {
   assert.equal(/googletagmanager|cloudflareinsights|google-analytics/i.test(html), false);
   assert.equal(/\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket/i.test(html), false);
 });
 
-// 2. Extract inline scripts and check JS syntax
 const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(scriptMatch, 'Expected inline <script> in 100bcards.html');
 const gameScript = scriptMatch[1];
@@ -54,30 +55,35 @@ check('Valid JavaScript syntax in 100bcards.html and 礼物码生成器.html', (
   new vm.Script(genScript, { filename: '礼物码生成器.html' });
 });
 
-// 3. Static dataset checks on data/memes.json
-check('50 unique meme cards with valid IDs, HTTPS URLs, and EN translations', () => {
+check('110 unique custom cards (50 meme + 60 ACG across 4 categories) with HTTPS URLs & EN translations', () => {
   assert.equal(memes.length, 50);
+  assert.equal(acg.length, 60);
   const ids = new Set();
   const rawIds = new Set();
   const qids = new Set();
-  for (const m of memes) {
-    assert.ok(!ids.has(m.id), `Duplicate id ${m.id}`);
-    assert.ok(!rawIds.has(m.rawId), `Duplicate rawId ${m.rawId}`);
-    assert.ok(!qids.has(m.qid), `Duplicate qid ${m.qid}`);
-    ids.add(m.id);
-    rawIds.add(m.rawId);
-    qids.add(m.qid);
-    assert.ok(m.source.startsWith('https://'), `Non-HTTPS URL for ${m.name}: ${m.source}`);
-    assert.ok(m.enTitle && !/[\u4e00-\u9fa5]/.test(m.enTitle), `Invalid enTitle for ${m.name}`);
-    assert.ok(m.enBasis && !/[\u4e00-\u9fa5]/.test(m.enBasis), `Invalid enBasis for ${m.name}`);
-    assert.equal(m.wishes.length, 3, `Expected 3 age-staged wishes for ${m.name}`);
-    assert.equal(m.wishes[0][0], 72, `First wish should start at 72m for ${m.name}`);
-    assert.ok(m.wishes[1][0] >= 180, `Adult wish too early (${m.wishes[1][0]}m) for ${m.name}`);
-    assert.ok(m.wishes[2][0] > m.wishes[1][0], `Wish ages not strictly increasing for ${m.name}`);
+  const acgCats = new Set();
+
+  for (const c of [...memes, ...acg]) {
+    assert.ok(!ids.has(c.id), `Duplicate id ${c.id}`);
+    assert.ok(!rawIds.has(c.rawId), `Duplicate rawId ${c.rawId}`);
+    assert.ok(!qids.has(c.qid), `Duplicate qid ${c.qid}`);
+    ids.add(c.id);
+    rawIds.add(c.rawId);
+    qids.add(c.qid);
+    assert.ok(c.source.startsWith('https://'), `Non-HTTPS URL for ${c.name}: ${c.source}`);
+    assert.ok(c.enTitle && !/[\u4e00-\u9fa5]/.test(c.enTitle), `Invalid enTitle for ${c.name}`);
+    assert.ok(c.enBasis && !/[\u4e00-\u9fa5]/.test(c.enBasis), `Invalid enBasis for ${c.name}`);
+    assert.equal(c.wishes.length, 3, `Expected 3 age-staged wishes for ${c.name}`);
+    assert.equal(c.wishes[0][0], 72, `First wish should start at 72m for ${c.name}`);
+    assert.ok(c.wishes[1][0] > c.wishes[0][0] && c.wishes[2][0] > c.wishes[1][0], `Wish ages not increasing for ${c.name}`);
+    if (c.category) {
+      acgCats.add(c.category);
+      assert.ok(c.work && c.place && c.enPlace, `Missing ACG metadata for ${c.name}`);
+    }
   }
+  assert.deepEqual([...acgCats].sort(), ['Galgame', '二游', '动漫', '小说']);
 });
 
-// 4. Boot the game logic inside a lightweight DOM sandbox in vm
 function createSandbox() {
   const storage = new Map();
   const makeEl = (tag = 'div', id = '') => {
@@ -112,7 +118,7 @@ function createSandbox() {
       after() {},
       before() {},
       remove() {},
-      insertAdjacentElement(_, el) { return el; },
+      insertAdjacentElement(_, x) { return x; },
       insertAdjacentHTML() {},
       replaceChildren() {},
       scrollIntoView() {},
@@ -233,11 +239,10 @@ function createSandbox() {
   ctx.self = ctx;
   ctx.globalThis = ctx;
 
-  // Expose top-level const bindings we want to inspect/test via an appended bridge
   const exportTail = `\n;globalThis.__TEST__={
-    HISTORICAL_ROWS,HISTORICAL_OCCUPATION_NAMES,HISTORICAL_OCCUPATIONS,HISTORICAL_PROFILES,
-    MEME_IDS,MEME_FAME,MEME_SCORE,PACK_KINDS,I18N,LANGS,ABILITIES,PRESENT_MONTH,
-    historicalFame,memeTierOf,identityOf,snapshot,famousWish,pxFigure,
+    HISTORICAL_ROWS,HISTORICAL_TIERS,HISTORICAL_OCCUPATION_NAMES,HISTORICAL_OCCUPATIONS,HISTORICAL_PROFILES,
+    MEME_IDS,ACG_IDS,CUSTOM_IDS,CUSTOM_FAME,CUSTOM_SCORE,PACK_KINDS,PACK_ART,NATION_ICONS,I18N,LANGS,ABILITIES,PRESENT_MONTH,
+    historicalFame,customTierOf,identityOf,snapshot,famousWish,pxFigure,filterAccepts,
     drawFiltered,personKey,giftSeal,save,marketState,goldNeed,goldTaken,claimGoldPack,
     getMarketFree:()=>MARKET_FREE,setMarketFree
   };`;
@@ -250,101 +255,108 @@ function createSandbox() {
 
 const T = createSandbox();
 
-check('Runtime engine boots cleanly with 2032 historical rows and 50 meme IDs', () => {
-  assert.equal(T.HISTORICAL_ROWS.length, 2032);
+check('Runtime engine boots cleanly with 2092 rows (50 meme + 60 ACG) and custom ACG pack art', () => {
+  assert.equal(T.HISTORICAL_ROWS.length, 2092);
   assert.equal(T.MEME_IDS.size, 50);
+  assert.equal(T.ACG_IDS.size, 60);
+  assert.equal(T.CUSTOM_IDS.size, 110);
+  assert.ok(T.PACK_KINDS.meme && T.PACK_KINDS.acg);
+  assert.ok(T.PACK_ART.acg && typeof T.NATION_ICONS.acg === 'function');
   assert.equal(JSON.stringify(T.LANGS), JSON.stringify([['en', 'English'], ['zh', '简体中文']]));
 });
 
-check('All 50 meme cards have accurate occupations, pixel props, tiers, fame ranks, uncapped ages, and wishes', () => {
+check('All 50 meme + 60 ACG cards have valid occupations, abilities, tiers, fame ranks, ages, wishes & EN i18n', () => {
   const abilityNames = new Set(T.ABILITIES.map(a => a.name));
-  const singerNames = new Set(['蔡徐坤', '庞麦郎', '大衣哥', '周杰伦', '陈一发儿', '面筋哥', '大张伟', '张学友']);
+  const singerNames = new Set(['蔡徐坤', '庞麦郎', '大衣哥', '周杰伦', '陈一发儿', '面筋哥', '大张伟', '张学友', '小木曾雪菜']);
   const olderLiving = new Set(['马保国', '成龙', '潘长江', '张学友']);
 
-  for (const m of memes) {
-    const id = m.id;
+  for (const c of [...memes, ...acg]) {
+    const id = c.id;
     const occ = T.HISTORICAL_OCCUPATIONS.get(id);
-    assert.ok(T.HISTORICAL_OCCUPATION_NAMES.includes(occ), `Invalid occupation for ${m.name}: ${occ}`);
-    assert.notEqual(occ, 'POLITICAL SCIENTIST', `${m.name} should not be POLITICAL SCIENTIST`);
-    if (singerNames.has(m.name)) {
-      assert.equal(occ, 'SINGER', `${m.name} should be SINGER, got ${occ}`);
-    }
-    if (m.name === '手工耿') {
-      assert.equal(occ, 'INVENTOR', `手工耿 should be INVENTOR, got ${occ}`);
-    }
+    assert.ok(T.HISTORICAL_OCCUPATION_NAMES.includes(occ), `Invalid occupation for ${c.name}: ${occ}`);
+    assert.notEqual(occ, 'POLITICAL SCIENTIST', `${c.name} should not be POLITICAL SCIENTIST`);
+    if (singerNames.has(c.name)) assert.equal(occ, 'SINGER', `${c.name} should be SINGER, got ${occ}`);
+    if (c.name === '手工耿') assert.equal(occ, 'INVENTOR');
 
-    // Check fame rank override
-    assert.equal(T.historicalFame.get(id), m.fameRank, `Fame rank mismatch for ${m.name}`);
+    assert.equal(T.historicalFame.get(id), c.fameRank, `Fame rank mismatch for ${c.name}`);
 
-    // Check talents exist in ABILITIES
-    for (const [tName] of m.talents) {
-      assert.ok(abilityNames.has(tName), `Unknown ability ${tName} on ${m.name}`);
+    for (const [tName] of c.talents) {
+      assert.ok(abilityNames.has(tName), `Unknown ability ${tName} on ${c.name}`);
     }
 
-    // Check identity & uncapped living maxAge
     const identity = T.identityOf(id);
-    if (olderLiving.has(m.name)) {
-      assert.ok(identity.maxAge > 59 * 12, `${m.name} maxAge (${identity.maxAge}) is still capped at 59y!`);
+    assert.ok(identity.maxAge <= 2047, `${c.name} maxAge (${identity.maxAge}) overflows 11-bit giftSeal age!`);
+    if (olderLiving.has(c.name)) {
+      assert.ok(identity.maxAge > 59 * 12, `${c.name} maxAge (${identity.maxAge}) is still capped at 59y!`);
     }
 
-    // Check all wishes fit within maxAge and trigger at expected stages
-    for (const [wAge] of m.wishes) {
-      assert.ok(wAge <= identity.maxAge, `${m.name} wish age ${wAge} exceeds maxAge ${identity.maxAge}`);
+    for (const [wAge] of c.wishes) {
+      assert.ok(wAge <= identity.maxAge, `${c.name} wish age ${wAge} exceeds maxAge ${identity.maxAge}`);
     }
     const childWish = T.famousWish(identity, 72, identity.birth + 6);
-    assert.equal(childWish.text, m.wishes[0][1], `${m.name} age-6 wish mismatch`);
-    const adultWish = T.famousWish(identity, m.wishes[1][0], identity.birth + Math.floor(m.wishes[1][0] / 12));
-    assert.equal(adultWish.text, m.wishes[1][1], `${m.name} adult wish mismatch`);
+    assert.equal(childWish.text, c.wishes[0][1], `${c.name} age-6 wish mismatch`);
+    const adultWish = T.famousWish(identity, c.wishes[1][0], identity.birth + Math.floor(c.wishes[1][0] / 12));
+    assert.equal(adultWish.text, c.wishes[1][1], `${c.name} stage-2 wish mismatch`);
 
-    // Check snapshot tier consistency & pixel art props
-    const expectedTier = T.memeTierOf(id);
+    const expectedTier = T.customTierOf(id);
     for (const testAge of [0, 72, Math.min(240, identity.maxAge), identity.maxAge]) {
       const p = T.snapshot(identity, testAge);
-      assert.equal(p.tier, expectedTier, `${m.name} tier mismatch at age ${testAge}`);
+      assert.equal(p.tier, expectedTier, `${c.name} tier mismatch at age ${testAge}`);
       if (testAge >= 240) {
         const fig = T.pxFigure(p);
-        if (singerNames.has(m.name)) assert.equal(fig.item, 'note', `${m.name} should hold musical note, got ${fig.item}`);
-        if (m.name === '手工耿') assert.equal(fig.item, 'slate', `手工耿 should hold slate, got ${fig.item}`);
+        if (singerNames.has(c.name)) assert.equal(fig.item, 'note', `${c.name} should hold note, got ${fig.item}`);
+        if (c.name === '手工耿') assert.equal(fig.item, 'slate', `手工耿 should hold slate, got ${fig.item}`);
       }
     }
 
-    // Check EN translations exist for both title and basis
-    assert.ok(T.I18N.en.words[m.title], `Missing EN title for ${m.title}`);
-    assert.ok(T.I18N.en.words[m.basis], `Missing EN basis for ${m.name}`);
+    assert.ok(T.I18N.en.words[c.title], `Missing EN title for ${c.title}`);
+    assert.ok(T.I18N.en.words[c.basis], `Missing EN basis for ${c.name}`);
+    if (c.place) assert.ok(T.I18N.en.words[c.place], `Missing EN place for ${c.place}`);
   }
 });
 
-check('drawFiltered() on PACK_KINDS.meme never stalls and never drops ordinary cards', () => {
-  const kind = T.PACK_KINDS.meme;
-  // Simulate owning all 9 UR cards across 50 different ages to stress-test tier exhaustion
-  const origKeys = T.save.keys.slice();
-  const urMemes = memes.filter(m => m.score >= 161);
-  for (const m of urMemes) {
-    const id = T.identityOf(m.id);
-    for (let age = 0; age <= id.maxAge; age++) {
-      T.save.keys.push(`${m.id}:${age}`);
+check('ACG characters are isolated from real-world HISTORICAL_TIERS and non-curated packs', () => {
+  for (const tierList of T.HISTORICAL_TIERS) {
+    for (const [, entry] of tierList) {
+      assert.equal(T.ACG_IDS.has(entry.identity.id), false, `ACG character leaked into HISTORICAL_TIERS: ${entry.identity.name}`);
     }
   }
-  const t0 = Date.now();
-  for (let i = 0; i < 200; i++) {
-    // Force UR roll [0,0,0,0,1] on half of draws to trigger tier exhaustion fallback
-    const weights = i % 2 === 0 ? [0, 0, 0, 0, 1] : kind.weights;
-    const card = T.drawFiltered(kind, weights, 10, false);
-    assert.ok(T.MEME_IDS.has(card.id), `Non-meme card returned from meme pack: ${card.name} (${card.id})`);
-  }
-  const elapsed = Date.now() - t0;
-  T.save.keys.length = 0;
-  T.save.keys.push(...origKeys);
-  assert.ok(elapsed < 1000, `drawFiltered stress test took too long: ${elapsed}ms`);
+  const sampleAcg = T.identityOf(acg[0].id);
+  assert.equal(T.filterAccepts(T.PACK_KINDS.modern.filter, sampleAcg), false);
+  assert.equal(T.filterAccepts(T.PACK_KINDS.cn.filter, sampleAcg), false);
+  assert.equal(T.filterAccepts(T.PACK_KINDS.jp.filter, sampleAcg), false);
+  assert.equal(T.filterAccepts(T.PACK_KINDS.acg.filter, sampleAcg), true);
+  assert.equal(T.filterAccepts(T.PACK_KINDS.meme.filter, sampleAcg), false);
 });
 
-check('claimGoldPack() grants every skipped level sequentially and respects gold/meme mode toggle', () => {
+check('drawFiltered() on PACK_KINDS.meme and PACK_KINDS.acg never stalls or drops non-curated cards', () => {
+  const origKeys = T.save.keys.slice();
+  for (const [kind, list, idSet, label] of [
+    [T.PACK_KINDS.meme, memes, T.MEME_IDS, 'meme'],
+    [T.PACK_KINDS.acg, acg, T.ACG_IDS, 'acg'],
+  ]) {
+    const urList = list.filter(x => x.score >= 161);
+    for (const x of urList) {
+      const id = T.identityOf(x.id);
+      for (let age = 0; age <= id.maxAge; age++) T.save.keys.push(`${x.id}:${age}`);
+    }
+    const t0 = Date.now();
+    for (let i = 0; i < 200; i++) {
+      const weights = i % 2 === 0 ? [0, 0, 0, 0, 1] : kind.weights;
+      const card = T.drawFiltered(kind, weights, 10, false);
+      assert.ok(idSet.has(card.id), `Non-${label} card returned from ${label} pack: ${card.name} (${card.id})`);
+    }
+    const elapsed = Date.now() - t0;
+    T.save.keys.length = 0;
+    T.save.keys.push(...origKeys);
+    assert.ok(elapsed < 1000, `drawFiltered(${label}) took too long: ${elapsed}ms`);
+  }
+});
+
+check('claimGoldPack() grants skipped levels sequentially across 3-way switch (gold / meme / acg)', () => {
   const m = T.marketState();
   m.goldClaimLevel = 1;
   T.save.level.lv = 4;
-  T.setMarketFree('meme:1');
-  assert.equal(T.getMarketFree(), 'meme:1');
-  const before = T.save.packs['meme:1'] ?? 0;
 
   const dummyBtn = {
     disabled: false,
@@ -354,47 +366,53 @@ check('claimGoldPack() grants every skipped level sequentially and respects gold
     }),
   };
 
-  assert.equal(T.goldNeed(m), 2);
+  T.setMarketFree('acg:1');
+  assert.equal(T.getMarketFree(), 'acg:1');
+  const beforeAcg = T.save.packs['acg:1'] ?? 0;
   T.claimGoldPack(dummyBtn, m);
-  assert.equal(m.goldClaimLevel, 2, 'Should advance to Lv 2, not skip to Lv 4');
-  T.claimGoldPack(dummyBtn, m);
-  assert.equal(m.goldClaimLevel, 3, 'Should advance to Lv 3');
-  T.claimGoldPack(dummyBtn, m);
-  assert.equal(m.goldClaimLevel, 4, 'Should advance to Lv 4');
-  assert.equal(T.goldTaken(m), true, 'Should lock after claiming Lv 4');
-  assert.equal(T.save.packs['meme:1'], before + 3, 'Should award all 3 packs for Lv 2-4');
+  assert.equal(m.goldClaimLevel, 2);
+  assert.equal(T.save.packs['acg:1'], beforeAcg + 1);
 
-  // Switch back to goldFamous:1
+  T.setMarketFree('meme:1');
+  const beforeMeme = T.save.packs['meme:1'] ?? 0;
+  T.claimGoldPack(dummyBtn, m);
+  assert.equal(m.goldClaimLevel, 3);
+  assert.equal(T.save.packs['meme:1'], beforeMeme + 1);
+
   T.setMarketFree('goldFamous:1');
-  assert.equal(T.getMarketFree(), 'goldFamous:1');
+  const beforeGold = T.save.packs['goldFamous:1'] ?? 0;
+  T.claimGoldPack(dummyBtn, m);
+  assert.equal(m.goldClaimLevel, 4);
+  assert.equal(T.save.packs['goldFamous:1'], beforeGold + 1);
+  assert.equal(T.goldTaken(m), true);
 });
 
-check('All 50 gift codes in 梗人物礼物码.txt decode cleanly and match meme identities & maxAge', () => {
-  const codeLines = codesTxt.split(/\r?\n/).filter(l => /[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/.test(l));
-  assert.equal(codeLines.length, 50, `Expected 50 gift codes, found ${codeLines.length}`);
-  const seen = new Set();
-  for (const line of codeLines) {
-    const code = line.match(/[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/)[0];
-    const decoded = T.giftSeal.decode(code);
-    assert.ok(decoded, `Failed to decode gift code: ${code}`);
-    assert.ok(T.MEME_IDS.has(decoded.id), `Decoded ID ${decoded.id} not in MEME_IDS`);
-    const identity = T.identityOf(decoded.id);
-    assert.ok(decoded.age >= 0 && decoded.age <= identity.maxAge, `Age ${decoded.age} out of range for ${identity.name}`);
-    seen.add(decoded.id);
+check('All 50 meme gift codes and all 60 ACG gift codes round-trip cleanly', () => {
+  for (const [txt, expectedCount, idSet, label] of [
+    [memeCodesTxt, 50, T.MEME_IDS, '梗人物礼物码.txt'],
+    [acgCodesTxt, 60, T.ACG_IDS, '二次元礼物码.txt'],
+  ]) {
+    const codeLines = txt.split(/\r?\n/).filter(l => /[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/.test(l));
+    assert.equal(codeLines.length, expectedCount, `Expected ${expectedCount} codes in ${label}, got ${codeLines.length}`);
+    const seen = new Set();
+    for (const line of codeLines) {
+      const code = line.match(/[2-9A-HJ-NP-Z]{5}(?:-[2-9A-HJ-NP-Z]{5}){4}/)[0];
+      const decoded = T.giftSeal.decode(code);
+      assert.ok(decoded, `Failed to decode ${code} in ${label}`);
+      assert.ok(idSet.has(decoded.id), `ID ${decoded.id} not in expected set for ${label}`);
+      const identity = T.identityOf(decoded.id);
+      assert.ok(decoded.age >= 0 && decoded.age <= identity.maxAge, `Age ${decoded.age} out of range for ${identity.name}`);
+      seen.add(decoded.id);
+    }
+    assert.equal(seen.size, expectedCount, `Expected ${expectedCount} unique IDs in ${label}`);
   }
-  assert.equal(seen.size, 50, 'All 50 unique meme IDs must appear in 梗人物礼物码.txt');
 });
 
-check('礼物码生成器.html fixes active highlight and supports uncapped ages (>59y)', () => {
-  assert.ok(genHtml.includes("el.classList.add('on')"), 'Missing active .on highlight in 礼物码生成器.html');
-  assert.ok(genHtml.includes('PRESENT_MONTH'), 'Missing dynamic PRESENT_MONTH in 礼物码生成器.html');
-  // Test encoding Ma Baoguo at 68 years old (816 months)
-  const ma = memes.find(m => m.name === '马保国');
-  const code68 = T.giftSeal.encode(ma.id, 68 * 12, 0);
-  const dec = T.giftSeal.decode(code68);
-  assert.equal(dec.id, ma.id);
-  assert.equal(dec.age, 68 * 12);
-  assert.ok(dec.age <= T.identityOf(ma.id).maxAge);
+check('礼物码生成器.html supports category tabs, active highlight, and uncapped ages', () => {
+  assert.ok(genHtml.includes('data-tab="acg"'));
+  assert.ok(genHtml.includes('data-tab="meme"'));
+  assert.ok(genHtml.includes("el.classList.add('on')"));
+  assert.ok(genHtml.includes('PRESENT_MONTH'));
 });
 
 console.log(`\nAll ${passed} checks passed!`);

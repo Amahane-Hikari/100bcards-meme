@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * Build script for 100bcards-meme.
- * Reads `100bcards-原版.html` and `data/memes.json`, then deterministically generates:
- *   - 100bcards.html       (single-file offline game with built-in free-pack mode switch)
- *   - 礼物码生成器.html     (offline gift-code generator synced with all 2032 characters)
+ * Reads `100bcards-原版.html`, `data/memes.json`, and `data/acg.json`, then deterministically generates:
+ *   - 100bcards.html       (single-file offline game with built-in 3-way free-pack switch: gold / meme / acg)
+ *   - 礼物码生成器.html     (offline gift-code generator synced with all 2092 characters + category tabs)
  *   - 梗人物礼物码.txt      (ready-to-use gift codes for all 50 meme cards)
+ *   - 二次元礼物码.txt      (ready-to-use gift codes for all 60 ACG cards)
  */
 
 import fs from 'node:fs';
@@ -16,6 +17,11 @@ const ROOT = path.resolve(__dirname, '..');
 
 const origHtml = fs.readFileSync(path.join(ROOT, '100bcards-原版.html'), 'utf8').replace(/\r\n/g, '\n');
 const memes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'memes.json'), 'utf8'));
+const acg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'acg.json'), 'utf8'));
+const allCustom = [
+  ...memes.map(m => ({ ...m, packGroup: 'meme', place: '中国', region: '东亚', country: 'CN' })),
+  ...acg.map(a => ({ ...a, packGroup: 'acg', country: 'ACG' })),
+];
 
 // Exact same XOR de-obfuscator used by the original game
 const __u = i => {
@@ -25,9 +31,9 @@ const __u = i => {
 };
 
 // Sanity-check rawId -> id consistency before patching
-for (const m of memes) {
-  if (__u(m.rawId) !== m.id) {
-    throw new Error(`ID mismatch for ${m.name} (${m.qid}): __u(${m.rawId})=${__u(m.rawId)} !== ${m.id}`);
+for (const c of allCustom) {
+  if (__u(c.rawId) !== c.id) {
+    throw new Error(`ID mismatch for ${c.name} (${c.qid}): __u(${c.rawId})=${__u(c.rawId)} !== ${c.id}`);
   }
 }
 
@@ -47,7 +53,7 @@ function replaceOnce(src, target, replacement, label) {
 // ---------- 1. Build 100bcards.html ----------
 let out = origHtml;
 
-// 1a. Add CSS for purple meme free-pack offer & mode toggle button
+// 1a. Add CSS for purple meme free-pack offer, sakura-violet ACG free-pack offer, and 3-way mode toggle pills
 out = replaceOnce(
   out,
   `.offer.free .free-timer{color:#ffe9a6}`,
@@ -55,33 +61,38 @@ out = replaceOnce(
     `.offer.free.meme-free{--a:#c29bff;--lamp:#a874ffb0;--badge-outline:#1f0d4f;background:linear-gradient(170deg,#5626b4,var(--badge-outline))}\n` +
     `.offer.free.meme-free .market-timer{color:#d8c4ffb8}.offer.free.meme-free .market-timer b,.offer.free.meme-free .free-timer{color:#efe3ff}\n` +
     `.offer.free.meme-free .claim{color:#2a0d5e;background:linear-gradient(180deg,#ffffff,#e4d3ff);box-shadow:none}\n` +
-    `.offer.free.meme-free.locked .claim{background:#ffffff1f;color:#ffffff8c;box-shadow:none}\n` +
-    `.offer.free .free-switch{align-self:flex-start;margin:0 0 2px;padding:2px 9px;border:1px solid #ffffff44;border-radius:999px;background:#00000028;color:#fff;font:600 11px/1.45 var(--ui);letter-spacing:.04em;cursor:pointer}\n` +
-    `.offer.free .free-switch:hover{background:#00000048}`,
-  'CSS meme-free offer & toggle'
+    `.offer.free.acg-free{--a:#f3a6ff;--lamp:#ff8ad8b0;--badge-outline:#1b154d;background:linear-gradient(155deg,#8b2f88,#3d2498 56%,var(--badge-outline))}\n` +
+    `.offer.free.acg-free .market-timer{color:#ffd8f6c4}.offer.free.acg-free .market-timer b,.offer.free.acg-free .free-timer{color:#fff0fc}\n` +
+    `.offer.free.acg-free .claim{color:#3a104c;background:linear-gradient(180deg,#ffffff,#ffd8f5);box-shadow:none}\n` +
+    `.offer.free.meme-free.locked .claim,.offer.free.acg-free.locked .claim{background:#ffffff1f;color:#ffffff8c;box-shadow:none}\n` +
+    `.offer.free .free-modes{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 3px}\n` +
+    `.offer.free .free-pill{padding:2px 8px;border:1px solid #ffffff38;border-radius:999px;background:#00000028;color:#ffffffcc;font:600 11px/1.45 var(--ui);letter-spacing:.03em;cursor:pointer}\n` +
+    `.offer.free .free-pill:hover{background:#00000048;color:#fff}\n` +
+    `.offer.free .free-pill.on{background:#ffffffeb;border-color:#ffffff;color:#22163b}`,
+  'CSS meme-free & acg-free offer & 3-way pills'
 );
 
-// 1b. Append 50 meme cards to HISTORICAL_ROWS_ALL
-const memeRowLines = memes
-  .map(m =>
+// 1b. Append all 110 custom cards (50 meme + 60 ACG) to HISTORICAL_ROWS_ALL
+const customRowLines = allCustom
+  .map(c =>
     JSON.stringify([
-      m.rawId,
-      m.name,
+      c.rawId,
+      c.name,
       6,
-      m.title,
-      m.birthMonth,
-      m.birthDetail,
-      m.birthDay,
-      m.deathMonth,
-      m.deathDetail,
-      '中国',
-      '东亚',
-      'CN',
-      m.female,
+      c.title,
+      c.birthMonth,
+      c.birthDetail,
+      c.birthDay,
+      c.deathMonth,
+      c.deathDetail,
+      c.place,
+      c.region,
+      c.country,
+      c.female,
       0,
-      m.qid,
+      c.qid,
       [],
-      m.enName,
+      c.enName,
       50,
       50,
     ])
@@ -91,25 +102,25 @@ const memeRowLines = memes
 out = replaceOnce(
   out,
   `[17384321205,"利昂内尔·梅西",6,"足球运动员",23849,6,24,null,0,"阿根廷","美洲","AR",0,0,"X74458539604",[[2,60493,3],[3,8030292,2],[4,6893364,2]],"Lionel Messi",70,85]\n];for(const r of HISTORICAL_ROWS_ALL)r[0]=__u(r[0]);`,
-  `[17384321205,"利昂内尔·梅西",6,"足球运动员",23849,6,24,null,0,"阿根廷","美洲","AR",0,0,"X74458539604",[[2,60493,3],[3,8030292,2],[4,6893364,2]],"Lionel Messi",70,85],\n${memeRowLines}\n];for(const r of HISTORICAL_ROWS_ALL)r[0]=__u(r[0]);`,
+  `[17384321205,"利昂内尔·梅西",6,"足球运动员",23849,6,24,null,0,"阿根廷","美洲","AR",0,0,"X74458539604",[[2,60493,3],[3,8030292,2],[4,6893364,2]],"Lionel Messi",70,85],\n${customRowLines}\n];for(const r of HISTORICAL_ROWS_ALL)r[0]=__u(r[0]);`,
   'HISTORICAL_ROWS_ALL append'
 );
 
-// 1c. Append 50 meme rawIds to HISTORICAL_FAME_ORDER_ALL
-const memeRawIdsCsv = memes.map(m => m.rawId).join(',');
+// 1c. Append all 110 custom rawIds to HISTORICAL_FAME_ORDER_ALL
+const customRawIdsCsv = allCustom.map(c => c.rawId).join(',');
 out = replaceOnce(
   out,
   `94678834761,6958958595,73550429300].map(__u);`,
-  `94678834761,6958958595,73550429300,${memeRawIdsCsv}].map(__u);`,
+  `94678834761,6958958595,73550429300,${customRawIdsCsv}].map(__u);`,
   'HISTORICAL_FAME_ORDER_ALL append'
 );
 
-// 1d. Append 50 corrected occupation codes to HISTORICAL_OCCUPATION_CODES_ALL
-const memeOccCodesCsv = memes.map(m => m.occCode).join(',');
+// 1d. Append all 110 occupation codes to HISTORICAL_OCCUPATION_CODES_ALL
+const customOccCodesCsv = allCustom.map(c => c.occCode).join(',');
 out = replaceOnce(
   out,
   `61,8,8,55,58,8,55];`,
-  `61,8,8,55,58,8,55,${memeOccCodesCsv}];`,
+  `61,8,8,55,58,8,55,${customOccCodesCsv}];`,
   'HISTORICAL_OCCUPATION_CODES_ALL append'
 );
 
@@ -121,40 +132,45 @@ out = replaceOnce(
   'Dynamic PRESENT_MONTH'
 );
 
-// 1f. Define MEME_SPEC / MEME_SCORE / MEME_IDS / MEME_FAME and include meme cards in HISTORICAL_ROWS
+// 1f. Define MEME_SPEC & ACG_SPEC + unified CUSTOM_SCORE / CUSTOM_FAME / CUSTOM_IDS
 const memeSpecLiteral = JSON.stringify(memes.map(m => [m.rawId, m.score, m.fameRank]));
+const acgSpecLiteral = JSON.stringify(acg.map(a => [a.rawId, a.score, a.fameRank]));
 out = replaceOnce(
   out,
   `const HISTORICAL_ROWS=HISTORICAL_ROWS_ALL.filter(row=>row[7]!==null);`,
-  `// ---- 网络迷因卡：只收录在此清单里的人，稀有度由 MEME_SCORE 决定，名声排名由 MEME_FAME 决定 ----\n` +
+  `// ---- 自定义扩展卡（网络迷因 50 张 + 二次元 60 张）：稀有度与名声排名统一由 SPEC 决定 ----\n` +
     `const MEME_SPEC=${memeSpecLiteral};\n` +
-    `const MEME_SCORE=new Map(MEME_SPEC.map(([raw,score])=>[__u(raw),score]));\n` +
-    `const MEME_FAME=new Map(MEME_SPEC.map(([raw,,fame])=>[__u(raw),fame]));\n` +
-    `const MEME_IDS=new Set(MEME_SCORE.keys());\n` +
-    `const memeTargetX=id=>SCORE_A*SCORE_Q**((MEME_SCORE.get(id)-100)/10);\n` +
-    `const memeTierOf=id=>MEME_SCORE.has(id)?tierForX(memeTargetX(id)):null;\n` +
-    `const HISTORICAL_ROWS=HISTORICAL_ROWS_ALL.filter(row=>row[7]!==null||MEME_IDS.has(row[0]));`,
-  'MEME_SPEC and HISTORICAL_ROWS'
+    `const ACG_SPEC=${acgSpecLiteral};\n` +
+    `const CUSTOM_SPEC=[...MEME_SPEC,...ACG_SPEC];\n` +
+    `const MEME_IDS=new Set(MEME_SPEC.map(([raw])=>__u(raw)));\n` +
+    `const ACG_IDS=new Set(ACG_SPEC.map(([raw])=>__u(raw)));\n` +
+    `const CUSTOM_SCORE=new Map(CUSTOM_SPEC.map(([raw,score])=>[__u(raw),score]));\n` +
+    `const CUSTOM_FAME=new Map(CUSTOM_SPEC.map(([raw,,fame])=>[__u(raw),fame]));\n` +
+    `const CUSTOM_IDS=new Set(CUSTOM_SCORE.keys());\n` +
+    `const customTargetX=id=>SCORE_A*SCORE_Q**((CUSTOM_SCORE.get(id)-100)/10);\n` +
+    `const customTierOf=id=>CUSTOM_SCORE.has(id)?tierForX(customTargetX(id)):null;\n` +
+    `const HISTORICAL_ROWS=HISTORICAL_ROWS_ALL.filter(row=>row[7]!==null||CUSTOM_IDS.has(row[0]));`,
+  'MEME_SPEC / ACG_SPEC and HISTORICAL_ROWS'
 );
 
 out = replaceOnce(
   out,
   `const HISTORICAL_OCCUPATION_CODES=HISTORICAL_OCCUPATION_CODES_ALL.filter((_,i)=>HISTORICAL_ROWS_ALL[i][7]!==null);`,
-  `const HISTORICAL_OCCUPATION_CODES=HISTORICAL_OCCUPATION_CODES_ALL.filter((_,i)=>HISTORICAL_ROWS_ALL[i][7]!==null||MEME_IDS.has(HISTORICAL_ROWS_ALL[i][0]));`,
+  `const HISTORICAL_OCCUPATION_CODES=HISTORICAL_OCCUPATION_CODES_ALL.filter((_,i)=>HISTORICAL_ROWS_ALL[i][7]!==null||CUSTOM_IDS.has(HISTORICAL_ROWS_ALL[i][0]));`,
   'HISTORICAL_OCCUPATION_CODES filter'
 );
 
-// 1g. Append 50 curated profiles to HISTORICAL_PROFILES
-const memeProfileLines = memes
+// 1g. Append all 110 curated profiles to HISTORICAL_PROFILES
+const customProfileLines = allCustom
   .map(
-    m =>
-      `  ${JSON.stringify(String(m.id))}:${JSON.stringify([
-        m.stats,
-        m.changes,
-        m.talents,
-        m.wishes,
-        m.basis,
-        m.source,
+    c =>
+      `  ${JSON.stringify(String(c.id))}:${JSON.stringify([
+        c.stats,
+        c.changes,
+        c.talents,
+        c.wishes,
+        c.basis,
+        c.source,
       ])}`
   )
   .join(',\n');
@@ -162,7 +178,7 @@ const memeProfileLines = memes
 out = replaceOnce(
   out,
   `  "83150908241":[[54,150,58,null,49,46],[[0,0,7],[72,0,39],[192,0,54],[300,2,67],[408,0,34],[408,2,40]],[["作曲",4,60],["和声感",4,0],["音高辨识",6,0],["乐器演奏",12,60],["节奏感",13,0],["幽默感",711,0]],[[72,"希望下一座宫廷里的人也愿意听我弹一段新的","I hope the next court will listen to a new piece of mine."],[228,"想给管弦乐里的木管再多写一点自己的旋律","I want to give the woodwinds a little more melody of their own."],[300,"希望在维也纳还能靠自己的音乐谋生","I hope I can make a living from my own music in Vienna."],[408,"希望那份新委托的乐谱还能赶在我病倒前多写几页","I hope I can finish a few more pages of the new commission before my illness stops me."]],"儿童时期登台演奏及作曲，成年后离开萨尔茨堡任职，在维也纳创作歌剧与协奏曲。","https://mozarteum.at/en/wolfgang-amade-mozart"],\n};`,
-  `  "83150908241":[[54,150,58,null,49,46],[[0,0,7],[72,0,39],[192,0,54],[300,2,67],[408,0,34],[408,2,40]],[["作曲",4,60],["和声感",4,0],["音高辨识",6,0],["乐器演奏",12,60],["节奏感",13,0],["幽默感",711,0]],[[72,"希望下一座宫廷里的人也愿意听我弹一段新的","I hope the next court will listen to a new piece of mine."],[228,"想给管弦乐里的木管再多写一点自己的旋律","I want to give the woodwinds a little more melody of their own."],[300,"希望在维也纳还能靠自己的音乐谋生","I hope I can make a living from my own music in Vienna."],[408,"希望那份新委托的乐谱还能赶在我病倒前多写几页","I hope I can finish a few more pages of the new commission before my illness stops me."]],"儿童时期登台演奏及作曲，成年后离开萨尔茨堡任职，在维也纳创作歌剧与协奏曲。","https://mozarteum.at/en/wolfgang-amade-mozart"],\n${memeProfileLines}\n};`,
+  `  "83150908241":[[54,150,58,null,49,46],[[0,0,7],[72,0,39],[192,0,54],[300,2,67],[408,0,34],[408,2,40]],[["作曲",4,60],["和声感",4,0],["音高辨识",6,0],["乐器演奏",12,60],["节奏感",13,0],["幽默感",711,0]],[[72,"希望下一座宫廷里的人也愿意听我弹一段新的","I hope the next court will listen to a new piece of mine."],[228,"想给管弦乐里的木管再多写一点自己的旋律","I want to give the woodwinds a little more melody of their own."],[300,"希望在维也纳还能靠自己的音乐谋生","I hope I can make a living from my own music in Vienna."],[408,"希望那份新委托的乐谱还能赶在我病倒前多写几页","I hope I can finish a few more pages of the new commission before my illness stops me."]],"儿童时期登台演奏及作曲，成年后离开萨尔茨堡任职，在维也纳创作歌剧与协奏曲。","https://mozarteum.at/en/wolfgang-amade-mozart"],\n${customProfileLines}\n};`,
   'HISTORICAL_PROFILES append'
 );
 
@@ -182,31 +198,65 @@ out = replaceOnce(
   'historical.tags fallback'
 );
 
-// 1j. Override historicalFame for meme cards so they aren't all ranked last behind obscure historical figures
+// 1j. Override historicalFame for all custom cards
 out = replaceOnce(
   out,
   `historicalFame.set(BUFFETT_ID,937);`,
-  `historicalFame.set(BUFFETT_ID,937);\nfor(const [id,rank] of MEME_FAME)historicalFame.set(id,rank);`,
-  'historicalFame override for meme cards'
+  `historicalFame.set(BUFFETT_ID,937);\nfor(const [id,rank] of CUSTOM_FAME)historicalFame.set(id,rank);`,
+  'historicalFame override for custom cards'
 );
 
-// 1k. Fixed tier target for meme cards
+// 1k. Fixed tier target for all custom cards
 out = replaceOnce(
   out,
   `function historicalCardTarget(id,merit){\n  if(id===CHIANG_ID)return SCORE_A*SCORE_Q**6.2;`,
-  `function historicalCardTarget(id,merit){\n  if(MEME_SCORE.has(id))return memeTargetX(id);\n  if(id===CHIANG_ID)return SCORE_A*SCORE_Q**6.2;`,
-  'historicalCardTarget for meme cards'
+  `function historicalCardTarget(id,merit){\n  if(CUSTOM_SCORE.has(id))return customTargetX(id);\n  if(id===CHIANG_ID)return SCORE_A*SCORE_Q**6.2;`,
+  'historicalCardTarget for custom cards'
 );
 
-// 1l. Add PACK_KINDS.meme
+// 1l. Custom 3D pack cover art & holographic foil for acg (sparkle star) & meme
+out = replaceOnce(
+  out,
+  `  americas:['#1f6f8a','#ffd23f','#167a5c','#9bd45a','disc'],oceania:['#0e7f9a','#ffe9b0','#0e6a86','#bff6ff','disc'],\n};`,
+  `  americas:['#1f6f8a','#ffd23f','#167a5c','#9bd45a','disc'],oceania:['#0e7f9a','#ffe9b0','#0e6a86','#bff6ff','disc'],\n` +
+    `  acg:['#5a24a8','#fff2fb','#ff9de6','#8be8ff',''],\n};`,
+  'PACK_ART.acg'
+);
+
+out = replaceOnce(
+  out,
+  `const foil=kind.famous?kind.shelf:name==='gold'?'gold':name==='superRare'||name==='mega'?'purple':kind.shelf==='blue'?'blue':null;`,
+  `const foil=kind.famous?kind.shelf:name==='gold'?'gold':name==='superRare'||name==='mega'||name==='meme'||name==='acg'?'purple':kind.shelf==='blue'?'blue':null;`,
+  'packLook foil for meme & acg'
+);
+
+out = replaceOnce(
+  out,
+  `  warrior(x,c,a,T){for(const s of [-1,1]){x.save();x.rotate(s*.72);x.fillStyle=c;T.poly([[-3,-26],[0,-33],[3,-26],[3,10],[-3,10]]);x.fillStyle=a;x.fillRect(-10,10,20,3.600);x.fillStyle=c;x.fillRect(-2.200,13.600,4.400,10);T.dot(0,25.500,3);x.restore();}},`,
+  `  warrior(x,c,a,T){for(const s of [-1,1]){x.save();x.rotate(s*.72);x.fillStyle=c;T.poly([[-3,-26],[0,-33],[3,-26],[3,10],[-3,10]]);x.fillStyle=a;x.fillRect(-10,10,20,3.600);x.fillStyle=c;x.fillRect(-2.200,13.600,4.400,10);T.dot(0,25.500,3);x.restore();}},\n` +
+    `  acg(x,c,a,T){const sp=(cx,cy,r,ir,col)=>{x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const ang=i*Math.PI/4-Math.PI/2,rad=i%2?ir:r;const px=cx+Math.cos(ang)*rad,py=cy+Math.sin(ang)*rad;if(!i)x.moveTo(px,py);else x.lineTo(px,py);}x.closePath();x.fill();};sp(0,0,26,8.5,c);sp(-17,-15,8,2.8,a);sp(18,14,9.5,3.2,a);T.dot(17,-16,2.8);T.dot(-18,16,2.4);},`,
+  'NATION_ICONS.acg starlight emblem'
+);
+
+// 1m. Add PACK_KINDS.meme & PACK_KINDS.acg
 out = replaceOnce(
   out,
   `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};`,
-  `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};\nPACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',curated:true,filter:{ids:MEME_IDS}};`,
-  'PACK_KINDS.meme'
+  `PACK_KINDS.mega={name:'超大稀有包',groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',shelf:'purple'};\n` +
+    `PACK_KINDS.meme={name:'网络迷因包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',curated:true,filter:{ids:MEME_IDS}};\n` +
+    `PACK_KINDS.acg={name:'二次元包',groups:null,weights:[0,0,100,10,1],lon:null,sky:'rare',shelf:'purple',curated:true,filter:{ids:ACG_IDS}};`,
+  'PACK_KINDS.meme & PACK_KINDS.acg'
 );
 
-// 1m. Language restriction: en & zh only
+// 1n. Keep fictional ACG characters out of real-world HISTORICAL_TIERS (famous/base packs)
+out = replaceOnce(
+  out,
+  `for(const [id] of HISTORICAL_ROWS){\n  const identity=identityOf(id),ages=historicalAgeBoundaries(identity);`,
+  `for(const [id] of HISTORICAL_ROWS){\n  if(ACG_IDS.has(id))continue;\n  const identity=identityOf(id),ages=historicalAgeBoundaries(identity);`,
+  'Exclude ACG_IDS from HISTORICAL_TIERS'
+);
+
+// 1o. Language restriction: en & zh only
 out = replaceOnce(
   out,
   `const LANGS=[['en','English'],['zh','简体中文'],['zh-Hant','繁體中文'],['ja','日本語'],['ko','한국어'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['id','Bahasa Indonesia'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย']];`,
@@ -220,22 +270,22 @@ out = replaceOnce(
   'detectLang zh fallback'
 );
 
-// 1n. filterAccepts + fixed drawFiltered (curated pool never spins 60k tries or falls back to base:1)
+// 1p. filterAccepts + fixed drawFiltered (curated pool isolated & fast; ACG isolated from non-curated packs)
 out = replaceOnce(
   out,
   `function filterAccepts(f,identity){\n  if(f.from!==undefined&&(f.from!==null&&identity.birth<f.from||f.to!==null&&identity.birth>=f.to))return false;`,
-  `function filterAccepts(f,identity){\n  if(f.ids&&!f.ids.has(identity.id))return false;\n  if(f.from!==undefined&&(f.from!==null&&identity.birth<f.from||f.to!==null&&identity.birth>=f.to))return false;`,
-  'filterAccepts f.ids'
+  `function filterAccepts(f,identity){\n  if(f.ids&&!f.ids.has(identity.id))return false;\n  if(!f.ids&&ACG_IDS.has(identity.id))return false;\n  if(f.from!==undefined&&(f.from!==null&&identity.birth<f.from||f.to!==null&&identity.birth>=f.to))return false;`,
+  'filterAccepts f.ids & ACG isolation'
 );
 
 out = replaceOnce(
   out,
   `function drawFiltered(kind,weights,lv,keepUR){\n  const f=kind.filter,owned=ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;\n  for(let tier=rollCardTier(weights);tier>=0;tier--){\n    if(tier===4||tier===3&&Math.random()<.05){ // famous people who fit the pack\n      const pool=HISTORICAL_ROWS.filter(row=>f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n      for(let n=0;n<40&&pool.length;n++){\n        const identity=identityOf(pool[Math.floor(Math.random()*pool.length)][0]);\n        const p=snapshot(identity,filterAges(f,identity,false)[0]);\n        if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n      }\n    }`,
-  `function drawFiltered(kind,weights,lv,keepUR){\n  const f=kind.filter,owned=ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;\n  if(kind.curated){\n    const allPool=HISTORICAL_ROWS.filter(row=>(!f.ids||f.ids.has(row[0]))&&filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n    for(let tier=rollCardTier(weights);tier>=0;tier--){\n      const pool=allPool.filter(row=>memeTierOf(row[0])===tier);\n      if(!pool.length)continue;\n      const shuffled=pool.slice();\n      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}\n      for(const row of shuffled){\n        const identity=identityOf(row[0]);\n        for(let n=0;n<8;n++){\n          const p=snapshot(identity,filterAges(f,identity,false)[0]);\n          if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n        }\n      }\n      if(!kind.weights.slice(0,tier).some(Boolean))break;\n    }\n    if(allPool.length){\n      const row=allPool[Math.floor(Math.random()*allPool.length)];\n      const identity=identityOf(row[0]);\n      return snapshot(identity,filterAges(f,identity,false)[0]);\n    }\n  }\n  for(let tier=rollCardTier(weights);tier>=0;tier--){\n    if(tier===4||tier===3&&Math.random()<.05){ // famous people who fit the pack\n      const pool=HISTORICAL_ROWS.filter(row=>f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n      for(let n=0;n<40&&pool.length;n++){\n        const identity=identityOf(pool[Math.floor(Math.random()*pool.length)][0]);\n        const p=snapshot(identity,filterAges(f,identity,false)[0]);\n        if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n      }\n    }`,
-  'drawFiltered curated isolation'
+  `function drawFiltered(kind,weights,lv,keepUR){\n  const f=kind.filter,owned=ownedHistoricalStages(save.keys),fits=p=>!f.test||f.test(p),tries=f.test||f.age?9000:60000;\n  if(kind.curated){\n    const allPool=HISTORICAL_ROWS.filter(row=>(!f.ids||f.ids.has(row[0]))&&filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));\n    for(let tier=rollCardTier(weights);tier>=0;tier--){\n      const pool=allPool.filter(row=>customTierOf(row[0])===tier);\n      if(!pool.length)continue;\n      const shuffled=pool.slice();\n      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}\n      for(const row of shuffled){\n        const identity=identityOf(row[0]);\n        for(let n=0;n<8;n++){\n          const p=snapshot(identity,filterAges(f,identity,false)[0]);\n          if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n        }\n      }\n      if(!kind.weights.slice(0,tier).some(Boolean))break;\n    }\n    if(allPool.length){\n      const row=allPool[Math.floor(Math.random()*allPool.length)];\n      const identity=identityOf(row[0]);\n      return snapshot(identity,filterAges(f,identity,false)[0]);\n    }\n  }\n  for(let tier=rollCardTier(weights);tier>=0;tier--){\n    if(tier===4||tier===3&&Math.random()<.05){ // famous people who fit the pack\n      const pool=HISTORICAL_ROWS.filter(row=>!ACG_IDS.has(row[0])&&(f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0]))));\n      for(let n=0;n<40&&pool.length;n++){\n        const identity=identityOf(pool[Math.floor(Math.random()*pool.length)][0]);\n        const p=snapshot(identity,filterAges(f,identity,false)[0]);\n        if(p.tier===tier&&fits(p)&&!owned.has(personKey(p)))return p;\n      }\n    }`,
+  'drawFiltered curated isolation & ACG exclusion'
 );
 
-// 1o. Market pacing + built-in free-pack toggle (goldFamous:1 <-> meme:1) + URL param + purple styling + fix skipped-level bug
+// 1q. Market pacing + 3-way free-pack selector (goldFamous:1 / meme:1 / acg:1) + URL param + themed styles + sequential level claims
 out = replaceOnce(
   out,
   `/* ---------- market: the shelf resets on each quarter hour ---------- */\nconst dayKey=(d=new Date())=>\`\${d.getFullYear()}-\${String(d.getMonth()+1).padStart(2,'0')}-\${String(d.getDate()).padStart(2,'0')}\`;\nconst SHELF_INTERVAL=15*60*1000;\nconst shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);\nconst slotKey=now=>'15m#'+shelfSlot(now);`,
@@ -254,31 +304,33 @@ out = replaceOnce(
   out,
   `const MARKET_FREE='goldFamous:1';\nconst FREE_CLAIM_LABEL='免费领取<i class="entry-badge" aria-hidden="true">1</i>';`,
   `const MARKET_FREE_KEY='archive-market-free';\n` +
+    `const MARKET_FREE_MODES=[['goldFamous:1','黄金名人'],['meme:1','网络迷因'],['acg:1','二次元']];\n` +
     `let MARKET_FREE=(()=>{\n` +
     `  try{\n` +
     `    const m=new URLSearchParams(location.search).get('mode');\n` +
     `    if(m==='meme')return 'meme:1';\n` +
+    `    if(m==='acg')return 'acg:1';\n` +
     `    if(m==='gold')return 'goldFamous:1';\n` +
     `    const saved=localStorage.getItem(MARKET_FREE_KEY);\n` +
-    `    if(saved==='meme:1'||saved==='goldFamous:1')return saved;\n` +
+    `    if(MARKET_FREE_MODES.some(([k])=>k===saved))return saved;\n` +
     `  }catch{}\n` +
     `  return 'goldFamous:1';\n` +
     `})();\n` +
     `function setMarketFree(next){\n` +
-    `  MARKET_FREE=next==='meme:1'?'meme:1':'goldFamous:1';\n` +
+    `  MARKET_FREE=MARKET_FREE_MODES.some(([k])=>k===next)?next:'goldFamous:1';\n` +
     `  try{localStorage.setItem(MARKET_FREE_KEY,MARKET_FREE);}catch{}\n` +
     `}\n` +
     `const FREE_CLAIM_LABEL='免费领取<i class="entry-badge" aria-hidden="true">1</i>';`,
-  'MARKET_FREE mode switch state'
+  'MARKET_FREE 3-way mode state'
 );
 
 out = replaceOnce(
   out,
   `  free.innerHTML=\`<div class="offer free famous-offer\${gold?' locked':''}"><div class="offer-pack"><canvas data-mini="\${MARKET_FREE}" aria-hidden="true"></canvas></div><div class="free-side"><div class="offer-name">\${packKind(MARKET_FREE).name}</div><p class="market-timer free-timer" id="freeTimer">\${goldNeed(state)}级可免费领取</p><button type="button" class="claim" data-free \${gold?'disabled':''}>\${FREE_CLAIM_LABEL}</button></div></div>\`;`,
-  `  const isMemeFree=MARKET_FREE==='meme:1';\n` +
-    `  const switchLabel=isMemeFree?'切换为黄金名人包':'切换为网络迷因包';\n` +
-    `  free.innerHTML=\`<div class="offer free \${isMemeFree?'meme-free':'famous-offer'}\${gold?' locked':''}"><div class="offer-pack"><canvas data-mini="\${MARKET_FREE}" aria-hidden="true"></canvas></div><div class="free-side"><div class="offer-name">\${packKind(MARKET_FREE).name}</div><p class="market-timer free-timer" id="freeTimer">\${goldNeed(state)}级可免费领取</p><button type="button" class="free-switch" data-free-mode>\${switchLabel}</button><button type="button" class="claim" data-free \${gold?'disabled':''}>\${FREE_CLAIM_LABEL}</button></div></div>\`;`,
-  'renderMarket meme-free class & switch button'
+  `  const freeTheme=MARKET_FREE==='acg:1'?'acg-free':MARKET_FREE==='meme:1'?'meme-free':'famous-offer';\n` +
+    `  const modePills=MARKET_FREE_MODES.map(([k,label])=>\`<button type="button" class="free-pill\${MARKET_FREE===k?' on':''}" data-free-mode="\${k}">\${label}</button>\`).join('');\n` +
+    `  free.innerHTML=\`<div class="offer free \${freeTheme}\${gold?' locked':''}"><div class="offer-pack"><canvas data-mini="\${MARKET_FREE}" aria-hidden="true"></canvas></div><div class="free-side"><div class="offer-name">\${packKind(MARKET_FREE).name}</div><p class="market-timer free-timer" id="freeTimer">\${goldNeed(state)}级可免费领取</p><div class="free-modes">\${modePills}</div><button type="button" class="claim" data-free \${gold?'disabled':''}>\${FREE_CLAIM_LABEL}</button></div></div>\`;`,
+  'renderMarket 3-way theme & pills'
 );
 
 out = replaceOnce(
@@ -291,11 +343,11 @@ out = replaceOnce(
 out = replaceOnce(
   out,
   `byId('marketView').addEventListener('click',event=>{\n  const button=event.target.closest('[data-claim],[data-free],[data-base]');\n  if(!button||button.disabled)return;\n  const state=marketState();\n  if('free' in button.dataset){claimGoldPack(button,state);return;}`,
-  `byId('marketView').addEventListener('click',event=>{\n  const button=event.target.closest('[data-claim],[data-free],[data-base],[data-free-mode]');\n  if(!button||button.disabled)return;\n  const state=marketState();\n  if('freeMode' in button.dataset){setMarketFree(MARKET_FREE==='meme:1'?'goldFamous:1':'meme:1');sfx('nav');renderMarket(state);return;}\n  if('free' in button.dataset){claimGoldPack(button,state);return;}`,
-  'marketView click handler for free-mode toggle'
+  `byId('marketView').addEventListener('click',event=>{\n  const button=event.target.closest('[data-claim],[data-free],[data-base],[data-free-mode]');\n  if(!button||button.disabled)return;\n  const state=marketState();\n  if('freeMode' in button.dataset){const next=button.dataset.freeMode;if(next&&next!==MARKET_FREE){setMarketFree(next);sfx('nav');renderMarket(state);}return;}\n  if('free' in button.dataset){claimGoldPack(button,state);return;}`,
+  'marketView click handler for 3-way free-mode pills'
 );
 
-// 1p. Unlimited daily gift claims
+// 1r. Unlimited daily gift claims
 out = replaceOnce(out, `const GIFT_DAILY_LIMIT=3;`, `const GIFT_DAILY_LIMIT=Infinity;`, 'GIFT_DAILY_LIMIT');
 out = replaceOnce(
   out,
@@ -322,16 +374,19 @@ out = replaceOnce(
   'gift photo remove daily limit'
 );
 
-// 1q. Complete English translations: all meme titles + all 50 basis descriptions + UI strings
+// 1s. Complete English translations: all meme & ACG titles, places, basis descriptions, and UI strings
 const enWords = {
   '网络迷因包': 'Internet Meme Pack',
-  '切换为黄金名人包': 'Switch to Gold Famous Pack',
-  '切换为网络迷因包': 'Switch to Internet Meme Pack',
+  '二次元包': 'ACG Pack',
+  '黄金名人': 'Famous',
+  '网络迷因': 'Meme',
+  '二次元': 'ACG',
   '未详': 'unknown',
 };
-for (const m of memes) {
-  enWords[m.title] = m.enTitle;
-  enWords[m.basis] = m.enBasis;
+for (const c of allCustom) {
+  enWords[c.title] = c.enTitle;
+  enWords[c.basis] = c.enBasis;
+  if (c.enPlace) enWords[c.place] = c.enPlace;
 }
 
 out = replaceOnce(
@@ -344,7 +399,7 @@ out = replaceOnce(
 fs.writeFileSync(path.join(ROOT, '100bcards.html'), out, 'utf8');
 console.log(`Built 100bcards.html (${(Buffer.byteLength(out, 'utf8') / 1024 / 1024).toFixed(2)} MB)`);
 
-// ---------- 2. Extract all active historical people to generate 礼物码生成器.html & 梗人物礼物码.txt ----------
+// ---------- 2. Extract all active historical people + 110 custom cards for 礼物码生成器.html ----------
 const origLines = origHtml.split('\n');
 const rowStart = origLines.findIndex(l => l.includes('const HISTORICAL_ROWS_ALL = ['));
 const rowEnd = origLines.findIndex((l, i) => i > rowStart && l.startsWith('];for(const r of HISTORICAL_ROWS_ALL)'));
@@ -355,26 +410,26 @@ const BUFFETT_ID = 100_000_000_001;
 const now = new Date();
 const BUILD_PRESENT_MONTH = Math.max(2026 * 12 + 10, now.getFullYear() * 12 + now.getMonth());
 
-// Build PEOPLE list for 礼物码生成器.html:
-// [id, name, maxAgeOrNegBirth, tierTag]
-// - If deathMonth !== null: static maxAge = Math.max(1, deathMonth - birthMonth - (deathDay!==undefined && deathDay<birthDay ? 1 : 0)) - 1
-// - If living (deathMonth === null): store negative birthMonth so generator computes Math.max(0, PRESENT_MONTH - birthMonth) live!
+// PEOPLE tuple: [id, name, maxAgeOrNegBirth, group, tier, subTag]
+// group: '' (historical) | 'meme' | 'acg'
 const peopleList = [];
 for (const r of origRawRows) {
-  if (r[7] === null) continue; // original game filters out living rows except Buffett
+  if (r[7] === null) continue;
   const id = __u(r[0]);
   const life = Math.max(1, r[7] - r[4] - (r[19] !== undefined && r[19] < r[6] ? 1 : 0));
-  peopleList.push([id, r[1], life - 1, '']);
+  peopleList.push([id, r[1], life - 1, '', '', '']);
 }
-// Chiang Kai-shek & Warren Buffett (added manually in engine)
-peopleList.push([CHIANG_ID, '蒋介石', Math.max(1, 23703 - 22653) - 1, '']);
-peopleList.push([BUFFETT_ID, '沃伦·巴菲特', Math.max(1, 24323 - 23167 - (1 < 30 ? 1 : 0)) - 1, '']);
+peopleList.push([CHIANG_ID, '蒋介石', Math.max(1, 23703 - 22653) - 1, '', '', '']);
+peopleList.push([BUFFETT_ID, '沃伦·巴菲特', Math.max(1, 24323 - 23167 - (1 < 30 ? 1 : 0)) - 1, '', '', '']);
 
-// 50 meme cards
 const tierLabelForScore = s => (s >= 161 ? 'UR' : s >= 141 ? 'SSR' : 'SR');
 for (const m of memes) {
   const ageVal = m.deathMonth === null ? -m.birthMonth : Math.max(1, m.deathMonth - m.birthMonth) - 1;
-  peopleList.push([m.id, m.name, ageVal, tierLabelForScore(m.score)]);
+  peopleList.push([m.id, m.name, ageVal, 'meme', tierLabelForScore(m.score), '梗']);
+}
+for (const a of acg) {
+  const ageVal = a.deathMonth === null ? -a.birthMonth : Math.max(1, a.deathMonth - a.birthMonth) - 1;
+  peopleList.push([a.id, a.name, ageVal, 'acg', tierLabelForScore(a.score), `${a.category}·${a.work}`]);
 }
 
 const giftGenHtml = `<!DOCTYPE html>
@@ -388,17 +443,20 @@ const giftGenHtml = `<!DOCTYPE html>
 *{box-sizing:border-box}
 body{margin:0;background:#07070d;color:#e8e6f0;font:15px/1.6 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;padding:16px 14px 40px;max-width:680px;margin-inline:auto}
 h1{font-size:17px;margin:0 0 4px;letter-spacing:.04em}
-p.lead{margin:0 0 14px;color:#9a96b0;font-size:13px}
-.bar{display:flex;gap:8px;align-items:center}
-input[type=search]{flex:1;padding:11px 12px;border-radius:12px;border:1px solid #2a2740;background:#12101c;color:#e8e6f0;font-size:15px;outline:none}
+p.lead{margin:0 0 12px;color:#9a96b0;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button{padding:5px 11px;border-radius:999px;border:1px solid #2a2740;background:#12101c;color:#b8b3cc;font-size:12.5px;cursor:pointer}
+.tabs button.on{background:#6a5acd;border-color:#8a7bff;color:#fff;font-weight:600}
+input[type=search]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #2a2740;background:#12101c;color:#e8e6f0;font-size:15px;outline:none}
 input[type=search]:focus{border-color:#6a5acd}
 #list{margin:10px 0 0;display:flex;flex-direction:column;gap:6px;max-height:38vh;overflow:auto;-webkit-overflow-scrolling:touch}
-.item{display:flex;gap:8px;align-items:center;padding:9px 11px;border-radius:10px;background:#12101c;border:1px solid #1e1b2e;cursor:pointer;font-size:14px}
+.item{display:flex;gap:6px;align-items:center;padding:9px 11px;border-radius:10px;background:#12101c;border:1px solid #1e1b2e;cursor:pointer;font-size:14px;flex-wrap:wrap}
 .item:hover,.item.on{border-color:#8a7bff;background:#1d1836}
 .badge{font-size:10px;padding:1px 6px;border-radius:5px;background:#3a2b6b;color:#c9b8ff;font-weight:600}
 .badge.UR{background:#5c4212;color:#ffd875}
 .badge.SSR{background:#47226e;color:#dfbbff}
 .badge.SR{background:#1c3b6b;color:#9cc7ff}
+.sub{font-size:11.5px;color:#a99fc7}
 .muted{color:#817c99;font-size:12px;margin-left:auto}
 #panel{margin-top:16px;border-top:1px solid #221f33;padding-top:14px;display:none}
 #who{font-size:16px;font-weight:600}
@@ -418,7 +476,12 @@ input[type=range]{width:100%;accent-color:#8a7bff;margin:6px 0}
 <body>
 <h1>礼物码生成器</h1>
 <p class="lead">选一个人、拖一个年龄，生成一张卡的礼物码。年龄不同算不同的卡。</p>
-<div class="bar"><input type="search" id="q" placeholder="搜索名字或编号（留空仅显示 50 位梗人物）…" autocomplete="off"></div>
+<div class="tabs" id="tabs">
+  <button type="button" data-tab="acg" class="on">二次元 (${acg.length})</button>
+  <button type="button" data-tab="meme">网络迷因 (${memes.length})</button>
+  <button type="button" data-tab="all">全部人物 (${peopleList.length})</button>
+</div>
+<input type="search" id="q" placeholder="搜索名字、作品、分类或编号…" autocomplete="off">
 <div id="list"></div>
 
 <div id="panel">
@@ -483,19 +546,21 @@ const PEOPLE=${JSON.stringify(peopleList)};
 const maxAgeOf=p=>p[2]<0?Math.max(0,PRESENT_MONTH-(-p[2])):p[2];
 const q=document.getElementById('q'),list=document.getElementById('list'),panel=document.getElementById('panel');
 const ageEl=document.getElementById('age'),ageTxt=document.getElementById('ageTxt'),codeEl=document.getElementById('code');
-let cur=null;
+let cur=null,tab='acg';
 const fmt=m=>m<12?m+'个月':(Math.floor(m/12)+'岁'+(m%12?m%12+'个月':''));
 function render(){
-  const k=q.value.trim();
-  const hits=k?PEOPLE.filter(p=>String(p[0]).includes(k)||p[1].includes(k)):PEOPLE.filter(p=>p[3]);
+  const k=q.value.trim().toLowerCase();
+  const base=k?PEOPLE:tab==='all'?PEOPLE:PEOPLE.filter(p=>p[3]===tab);
+  const hits=k?base.filter(p=>String(p[0]).includes(k)||p[1].toLowerCase().includes(k)||p[5].toLowerCase().includes(k)||p[4].toLowerCase()===k):base;
   list.innerHTML='';
   const frag=document.createDocumentFragment();
   hits.slice(0,120).forEach(p=>{
     const d=document.createElement('div');
     d.className='item'+(cur&&cur[0]===p[0]?' on':'');
     const maxA=maxAgeOf(p);
-    d.innerHTML='<span>'+p[1]+'</span>'+(p[3]?'<span class="badge '+p[3]+'">梗·'+p[3]+'</span>':'')+
-      '<span class="muted">0~'+fmt(maxA)+'</span>';
+    const badge=p[4]?'<span class="badge '+p[4]+'">'+(p[3]==='acg'?'二次元':'梗')+'·'+p[4]+'</span>':'';
+    const sub=p[3]==='acg'?'<span class="sub">'+p[5]+'</span>':'';
+    d.innerHTML='<span>'+p[1]+'</span>'+badge+sub+'<span class="muted">0~'+fmt(maxA)+'</span>';
     d.onclick=()=>pick(p,d);
     frag.appendChild(d);
   });
@@ -506,10 +571,10 @@ function render(){
 function pick(p,el){
   cur=p;
   const maxA=maxAgeOf(p);
-  document.getElementById('who').textContent=p[1]+(p[3]?' · '+p[3]:'');
+  document.getElementById('who').textContent=p[1]+(p[4]?' · '+p[4]:'')+(p[3]==='acg'?' · '+p[5]:'');
   document.getElementById('range').textContent='可领取的年龄：0 ~ '+fmt(maxA)+'（共 '+maxA+' 个月）';
   ageEl.max=maxA;
-  ageEl.value=Math.min(maxA,Math.max(216,Math.round(maxA*0.55)));
+  ageEl.value=Math.min(maxA,Math.max(Math.min(216,maxA),Math.round(maxA*0.55)));
   paint();
   panel.style.display='block';
   [...document.querySelectorAll('.item')].forEach(item=>item.classList.remove('on'));
@@ -521,6 +586,12 @@ function paint(){
   ageTxt.textContent='年龄：'+fmt(age);
   codeEl.textContent=giftSeal.encode(cur[0],age,0);
 }
+document.getElementById('tabs').onclick=e=>{
+  const b=e.target.closest('button[data-tab]');if(!b)return;
+  tab=b.dataset.tab;
+  [...document.querySelectorAll('#tabs button')].forEach(x=>x.classList.toggle('on',x===b));
+  render();
+};
 ageEl.oninput=paint;
 document.querySelectorAll('.ages button').forEach(b=>b.onclick=()=>{
   if(!cur)return;const maxA=maxAgeOf(cur);ageEl.value=Math.min(maxA,Math.round(maxA*Number(b.dataset.k)));paint();});
@@ -540,7 +611,7 @@ render();
 fs.writeFileSync(path.join(ROOT, '礼物码生成器.html'), giftGenHtml, 'utf8');
 console.log(`Built 礼物码生成器.html (${peopleList.length} people)`);
 
-// ---------- 3. Generate 梗人物礼物码.txt using exact giftSeal ----------
+// ---------- 3. Generate 梗人物礼物码.txt & 二次元礼物码.txt ----------
 const giftSeal = (() => {
   const PX_W = 84, PX_H = 44, TOTAL = 100000000000;
   const mul = Math.imul, rot = (x, r) => ((x << r) | (x >>> (32 - r))) >>> 0;
@@ -622,30 +693,54 @@ const padCjk = (s, width) => {
   return s + '　'.repeat(Math.max(1, Math.ceil((width - w) / 2)));
 };
 
-const groups = [
+function pickGiftAge(c) {
+  const maxAge =
+    c.deathMonth === null
+      ? Math.max(0, BUILD_PRESENT_MONTH - c.birthMonth)
+      : Math.max(1, c.deathMonth - c.birthMonth) - 1;
+  return Math.min(maxAge, Math.max(Math.min(216, maxAge), Math.round(maxAge * 0.55)));
+}
+
+// 3a. 梗人物礼物码.txt
+const memeGroups = [
   ['UR', memes.filter(m => m.score >= 161)],
   ['SSR', memes.filter(m => m.score >= 141 && m.score < 161)],
   ['SR', memes.filter(m => m.score < 141)],
 ];
-
-const txtLines = [
+const memeTxt = [
   '梗人物卡·礼物码（一张卡 = 一个人 + 一个年龄；同一个人换个年龄就是另一张卡）',
   '用法：游戏首页最下面的「礼物」按钮 → 粘贴代码 → 领取。每天不限次数；已经有的卡不能再领。',
   '',
 ];
-
-for (const [tier, list] of groups) {
-  txtLines.push(`── ${tier} (${list.length} 张) ──`);
-  const sorted = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
-  for (const m of sorted) {
-    const maxAge = m.deathMonth === null ? Math.max(0, BUILD_PRESENT_MONTH - m.birthMonth) : Math.max(1, m.deathMonth - m.birthMonth) - 1;
-    // Pick a signature adult age (55% of maxAge, clamped to [18y, maxAge])
-    const age = Math.min(maxAge, Math.max(216, Math.round(maxAge * 0.55)));
-    const code = giftSeal.encode(m.id, age, 0);
-    txtLines.push(`${padCjk(m.name, 16)} ${fmtAge(age)}  ${code}`);
+for (const [tier, list] of memeGroups) {
+  memeTxt.push(`── ${tier} (${list.length} 张) ──`);
+  for (const m of list.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))) {
+    const age = pickGiftAge(m);
+    memeTxt.push(`${padCjk(m.name, 16)} ${fmtAge(age)}  ${giftSeal.encode(m.id, age, 0)}`);
   }
-  txtLines.push('');
+  memeTxt.push('');
 }
+fs.writeFileSync(path.join(ROOT, '梗人物礼物码.txt'), memeTxt.join('\n'), 'utf8');
+console.log(`Built 梗人物礼物码.txt (${memes.length} codes)`);
 
-fs.writeFileSync(path.join(ROOT, '梗人物礼物码.txt'), txtLines.join('\n'), 'utf8');
-console.log('Built 梗人物礼物码.txt (50 codes)');
+// 3b. 二次元礼物码.txt (grouped by category: 动漫 / 小说 / 二游 / Galgame, ordered UR -> SSR -> SR)
+const acgCats = ['动漫', '小说', '二游', 'Galgame'];
+const acgTxt = [
+  '二次元人物卡·礼物码（覆盖动漫 / 小说 / 二游 / Galgame 共 60 位角色）',
+  '用法：游戏首页最下面的「礼物」按钮 → 粘贴代码 → 领取。每天不限次数；已经有的卡不能再领。',
+  '',
+];
+for (const cat of acgCats) {
+  const list = acg
+    .filter(a => a.category === cat)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'zh-CN'));
+  acgTxt.push(`── ${cat} (${list.length} 张) ──`);
+  for (const a of list) {
+    const age = pickGiftAge(a);
+    const tier = tierLabelForScore(a.score).padEnd(3, ' ');
+    acgTxt.push(`[${tier}] ${padCjk(`${a.name}${a.work}`, 30)} ${fmtAge(age)}  ${giftSeal.encode(a.id, age, 0)}`);
+  }
+  acgTxt.push('');
+}
+fs.writeFileSync(path.join(ROOT, '二次元礼物码.txt'), acgTxt.join('\n'), 'utf8');
+console.log(`Built 二次元礼物码.txt (${acg.length} codes)`);

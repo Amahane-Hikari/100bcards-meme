@@ -1,0 +1,4697 @@
+[
+  {
+    "rawId": 97800000001,
+    "id": 15559361760,
+    "qid": "ACG01",
+    "category": "动漫",
+    "work": "《龙珠》",
+    "name": "孙悟空",
+    "enName": "Son Goku",
+    "title": "武道家",
+    "enTitle": "martial artist",
+    "place": "包子山",
+    "enPlace": "Mount Paozu",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 260,
+    "occCode": 35,
+    "birthMonth": 23811,
+    "birthDetail": 0,
+    "birthDay": 16,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      172,
+      86,
+      148,
+      null,
+      110,
+      142
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        101,
+        48
+      ],
+      [
+        "爆发力",
+        340,
+        0
+      ],
+      [
+        "耐力",
+        940,
+        0
+      ],
+      [
+        "好胜心",
+        4712,
+        0
+      ],
+      [
+        "愈合力",
+        11256,
+        0
+      ],
+      [
+        "消化力",
+        43510,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能早点吃饱饭，再和爷爷多练几招拳",
+        "I hope I can eat my fill and spar a few more rounds with Grandpa."
+      ],
+      [
+        192,
+        "想和全宇宙最强的对手痛痛快快打一场",
+        "I want to fight the strongest opponents in the universe."
+      ],
+      [
+        348,
+        "希望地球一直平平安安，大家都能继续变强",
+        "I hope Earth stays safe and everyone keeps getting stronger."
+      ]
+    ],
+    "basis": "出自《龙珠》，以纯粹的武道之心与不断突破极限闻名，数值按热血少年漫巅峰战力印象设定。",
+    "enBasis": "From Dragon Ball; iconic martial artist famed for pure fighting spirit and breaking limits.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%AD%AB%E6%82%9F%E7%A9%BA_(%E4%B8%83%E9%BE%8D%E7%8F%A0)"
+  },
+  {
+    "rawId": 97800000002,
+    "id": 15559361763,
+    "qid": "ACG02",
+    "category": "动漫",
+    "work": "《海贼王》",
+    "name": "蒙奇·D·路飞",
+    "enName": "Monkey D. Luffy",
+    "title": "草帽船长",
+    "enTitle": "pirate captain",
+    "place": "东海",
+    "enPlace": "East Blue",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 310,
+    "occCode": 45,
+    "birthMonth": 23968,
+    "birthDetail": 0,
+    "birthDay": 5,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      164,
+      88,
+      152,
+      null,
+      108,
+      150
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "领导力",
+        77,
+        96
+      ],
+      [
+        "胆量",
+        378,
+        0
+      ],
+      [
+        "航海",
+        1076,
+        180
+      ],
+      [
+        "感染力",
+        3520,
+        0
+      ],
+      [
+        "耐痛",
+        13062,
+        0
+      ],
+      [
+        "乐观",
+        44802,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想快点出海，去找香克斯把草帽还给他",
+        "I want to set sail soon and return this straw hat to Shanks."
+      ],
+      [
+        204,
+        "想和最好的伙伴们一起找到 ONE PIECE",
+        "I want to find the One Piece together with my crew."
+      ],
+      [
+        264,
+        "希望开一场所有人都能吃肉吃饱的大宴会",
+        "I want to throw a massive banquet where everyone eats their fill."
+      ]
+    ],
+    "basis": "出自《海贼王》，以自由意志与凝聚伙伴的感染力著称，数值取海贼王冒险故事中的表现。",
+    "enBasis": "From One Piece; fearless captain renowned for boundless freedom and inspiring loyalty.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%85%B6%C2%B7D%C2%B7%E9%AD%AF%E5%A4%AB"
+  },
+  {
+    "rawId": 97800000003,
+    "id": 15559361762,
+    "qid": "ACG03",
+    "category": "动漫",
+    "work": "《火影忍者》",
+    "name": "漩涡鸣人",
+    "enName": "Naruto Uzumaki",
+    "title": "七代目火影",
+    "enTitle": "Seventh Hokage",
+    "place": "木叶村",
+    "enPlace": "Konohagakure",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 340,
+    "occCode": 35,
+    "birthMonth": 23925,
+    "birthDetail": 0,
+    "birthDay": 10,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      160,
+      102,
+      134,
+      null,
+      114,
+      138
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "毅力",
+        103,
+        0
+      ],
+      [
+        "感染力",
+        406,
+        96
+      ],
+      [
+        "武术",
+        1350,
+        84
+      ],
+      [
+        "说服力",
+        3049,
+        144
+      ],
+      [
+        "愈合力",
+        17164,
+        0
+      ],
+      [
+        "耐力",
+        31350,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望村子里的人有一天能真正认可我",
+        "I hope everyone in the village will acknowledge me one day."
+      ],
+      [
+        192,
+        "想把迷失的羁绊亲手带回木叶",
+        "I want to bring my stray bond back to the Leaf Village myself."
+      ],
+      [
+        336,
+        "希望忍界不再有仇恨，孩子们都能笑着长大",
+        "I hope the shinobi world grows up free of hatred."
+      ]
+    ],
+    "basis": "出自《火影忍者》，从吊车尾一路成长为火影，以毅力、羁绊与“嘴遁”感染力著称。",
+    "enBasis": "From Naruto; grew from village outcast to Seventh Hokage through unyielding willpower and empathy.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA"
+  },
+  {
+    "rawId": 97800000004,
+    "id": 15559361765,
+    "qid": "ACG04",
+    "category": "动漫",
+    "work": "《银魂》",
+    "name": "坂田银时",
+    "enName": "Gintoki Sakata",
+    "title": "万事屋老板",
+    "enTitle": "odd-jobs fixer",
+    "place": "歌舞伎町",
+    "enPlace": "Kabukicho",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1180,
+    "occCode": 35,
+    "birthMonth": 23937,
+    "birthDetail": 0,
+    "birthDay": 10,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      148,
+      122,
+      118,
+      null,
+      126,
+      98
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        2054,
+        96
+      ],
+      [
+        "幽默感",
+        7780,
+        0
+      ],
+      [
+        "反应速度",
+        54528,
+        0
+      ],
+      [
+        "冷静",
+        263970,
+        144
+      ],
+      [
+        "同理心",
+        1074480,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能吃上一份永远吃不完的草莓芭菲",
+        "I hope for a strawberry parfait that never runs out."
+      ],
+      [
+        216,
+        "希望这个月能按时交上房租，再买期新 JUMP",
+        "I hope I can pay rent this month and still buy Jump."
+      ],
+      [
+        312,
+        "想守住眼前这群吵吵闹闹却珍贵的家伙",
+        "I want to protect this noisy, precious group in front of me."
+      ]
+    ],
+    "basis": "出自《银魂》，平时懒散吐槽、关键时刻挺身而出的“白夜叉”，兼具剑术与吐槽功底。",
+    "enBasis": "From Gintama; laid-back odd-jobs founder hiding a legendary swordsman's resolve.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%9D%82%E7%94%B0%E9%8A%80%E6%99%82"
+  },
+  {
+    "rawId": 97800000005,
+    "id": 15559361764,
+    "qid": "ACG05",
+    "category": "动漫",
+    "work": "《反叛的鲁路修》",
+    "name": "鲁路修·兰佩路基",
+    "enName": "Lelouch Lamperouge",
+    "title": "黑色骑士团首领",
+    "enTitle": "rebel strategist",
+    "place": "十一区",
+    "enPlace": "Area 11",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1120,
+    "occCode": 13,
+    "birthMonth": 23999,
+    "birthDetail": 0,
+    "birthDay": 5,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      78,
+      166,
+      76,
+      null,
+      140,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "谋略",
+        1805,
+        120
+      ],
+      [
+        "逻辑推理",
+        8626,
+        84
+      ],
+      [
+        "领导力",
+        44736,
+        180
+      ],
+      [
+        "口才",
+        162120,
+        144
+      ],
+      [
+        "电影表演",
+        771760,
+        168
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想为娜娜莉创造一个温柔而安全的世界",
+        "I want to build a gentle, safe world for Nunnally."
+      ],
+      [
+        204,
+        "想亲手推翻这个腐朽不公的帝国棋盘",
+        "I want to overturn this unjust imperial chessboard myself."
+      ],
+      [
+        264,
+        "希望明天的世界能迎来真正和平的黎明",
+        "I hope tomorrow's world wakes up to genuine peace."
+      ]
+    ],
+    "basis": "出自《Code Geass 反叛的鲁路修》，以顶级智谋、国际象棋布局与戏剧化指挥著称。",
+    "enBasis": "From Code Geass; master tactician and charismatic rebel leader driven by devotion to his sister.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%AF%E8%B7%AF%E4%BF%AE%C2%B7%E8%98%AD%E4%BD%A9%E8%B7%AF%E5%9F%BA"
+  },
+  {
+    "rawId": 97800000006,
+    "id": 15559361767,
+    "qid": "ACG06",
+    "category": "动漫",
+    "work": "《名侦探柯南》",
+    "name": "工藤新一",
+    "enName": "Shinichi Kudo",
+    "title": "高中生侦探",
+    "enTitle": "high-school detective",
+    "place": "米花町",
+    "enPlace": "Beika Town",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 640,
+    "occCode": 31,
+    "birthMonth": 23980,
+    "birthDetail": 0,
+    "birthDay": 4,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      112,
+      162,
+      108,
+      null,
+      134,
+      92
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "逻辑推理",
+        2099,
+        72
+      ],
+      [
+        "细心",
+        10659,
+        0
+      ],
+      [
+        "足球",
+        43200,
+        84
+      ],
+      [
+        "音高辨识",
+        218820,
+        0
+      ],
+      [
+        "长期记忆",
+        841280,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想成为像福尔摩斯一样一眼看穿真相的侦探",
+        "I want to become a detective as sharp as Sherlock Holmes."
+      ],
+      [
+        204,
+        "想早日追查到黑衣组织的真相，变回原来的样子",
+        "I want to uncover the truth behind the organization and return to normal."
+      ],
+      [
+        276,
+        "希望米花町能度过一个没有案件的平静周末",
+        "I hope Beika Town gets one quiet weekend without a case."
+      ]
+    ],
+    "basis": "出自《名侦探柯南》，推理能力与观察力拉满，常年与各种离奇案件相伴。",
+    "enBasis": "From Detective Conan; prodigy detective known for razor-sharp deduction and endless cases.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%B7%A5%E8%97%A4%E6%96%B0%E4%B8%80"
+  },
+  {
+    "rawId": 97800000007,
+    "id": 15559361766,
+    "qid": "ACG07",
+    "category": "动漫",
+    "work": "《葬送的芙莉莲》",
+    "name": "芙莉莲",
+    "enName": "Frieren",
+    "title": "精灵魔法使",
+    "enTitle": "elven mage",
+    "place": "北境大陆",
+    "enPlace": "Northern Lands",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1380,
+    "occCode": 41,
+    "birthMonth": 23837,
+    "birthDetail": 0,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      106,
+      158,
+      114,
+      null,
+      146,
+      126
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "耐心",
+        1807,
+        0
+      ],
+      [
+        "冷静",
+        7562,
+        0
+      ],
+      [
+        "文献整理",
+        35136,
+        144
+      ],
+      [
+        "教学",
+        182490,
+        240
+      ],
+      [
+        "抽象思维",
+        1054240,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在旅途中多收集几本稀奇古怪的民间魔法书",
+        "I want to collect a few more quirky folk grimoires along the way."
+      ],
+      [
+        216,
+        "希望能更好地了解人类短短一生里的喜怒哀乐",
+        "I want to better understand the fleeting lives of humans."
+      ],
+      [
+        384,
+        "想再次抵达灵魂长眠之地，再和老友说说话",
+        "I want to reach Ende and talk with old friends once more."
+      ]
+    ],
+    "basis": "出自《葬送的芙莉莲》，漫长旅途中重新理解时间、回忆与羁绊的精灵魔法使。",
+    "enBasis": "From Frieren: Beyond Journey's End; ageless elven mage learning to cherish fleeting human memories.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E7%9A%84%E8%8A%99%E8%8E%89%E8%93%AE"
+  },
+  {
+    "rawId": 97800000008,
+    "id": 15559361769,
+    "qid": "ACG08",
+    "category": "动漫",
+    "work": "《咒术回战》",
+    "name": "五条悟",
+    "enName": "Satoru Gojo",
+    "title": "特级咒术师",
+    "enTitle": "special-grade sorcerer",
+    "place": "东京咒术高专",
+    "enPlace": "Tokyo Jujutsu High",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1050,
+    "occCode": 35,
+    "birthMonth": 23963,
+    "birthDetail": 0,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      162,
+      156,
+      118,
+      null,
+      154,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "反应速度",
+        2099,
+        0
+      ],
+      [
+        "空间推理",
+        7363,
+        72
+      ],
+      [
+        "教学",
+        55248,
+        240
+      ],
+      [
+        "武术",
+        260820,
+        84
+      ],
+      [
+        "冷静",
+        1019040,
+        144
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想试试把全世界的甜点都尝一遍",
+        "I want to try every sweet treat in the world."
+      ],
+      [
+        216,
+        "想培养出一群强大又自由、能并肩前行的学生",
+        "I want to raise students strong and free enough to stand beside me."
+      ],
+      [
+        300,
+        "希望年轻一代不必再被腐朽的规矩束缚",
+        "I hope the next generation is no longer bound by rotten rules."
+      ]
+    ],
+    "basis": "出自《咒术回战》，兼具压倒性战力、六眼洞察力与放荡不羁气场的现代最强咒术师。",
+    "enBasis": "From Jujutsu Kaisen; peerless modern sorcerer combining Six Eyes mastery with playful swagger.",
+    "source": "https://zh.wikipedia.org/wiki/%E4%BA%94%E6%A2%9D%E6%82%9F"
+  },
+  {
+    "rawId": 97800000009,
+    "id": 15559361768,
+    "qid": "ACG09",
+    "category": "动漫",
+    "work": "《进击的巨人》",
+    "name": "利威尔·阿克曼",
+    "enName": "Levi Ackerman",
+    "title": "调查兵团兵长",
+    "enTitle": "Scout Regiment captain",
+    "place": "帕拉迪岛",
+    "enPlace": "Paradis Island",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1260,
+    "occCode": 37,
+    "birthMonth": 23903,
+    "birthDetail": 0,
+    "birthDay": 25,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      164,
+      132,
+      74,
+      null,
+      138,
+      86
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "身体协调",
+        1805,
+        0
+      ],
+      [
+        "爆发力",
+        7068,
+        0
+      ],
+      [
+        "反应速度",
+        35376,
+        0
+      ],
+      [
+        "冷静",
+        226800,
+        120
+      ],
+      [
+        "细心",
+        746240,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望有一天能走出地下街，呼吸干净的空气",
+        "I hope to leave the Underground one day and breathe clean air."
+      ],
+      [
+        228,
+        "想做出让自己和同伴都不会后悔的选择",
+        "I want to make choices neither I nor my comrades will regret."
+      ],
+      [
+        348,
+        "希望战后能开一家干干净净的红茶店",
+        "I hope to open a spotless tea shop once the fighting ends."
+      ]
+    ],
+    "basis": "出自《进击的巨人》，以“人类最强士兵”的立体机动战力、冷静决断与洁癖闻名。",
+    "enBasis": "From Attack on Titan; humanity's strongest soldier famed for blade mastery, grit, and cleanliness.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%80%B2%E6%93%8A%E7%9A%84%E5%B7%A8%E4%BA%BA%E8%A7%92%E8%89%B2%E5%88%97%E8%A1%A8"
+  },
+  {
+    "rawId": 97800000010,
+    "id": 15559361771,
+    "qid": "ACG10",
+    "category": "动漫",
+    "work": "《新世纪福音战士》",
+    "name": "绫波丽",
+    "enName": "Rei Ayanami",
+    "title": "零号机驾驶员",
+    "enTitle": "Unit-00 pilot",
+    "place": "第三新东京市",
+    "enPlace": "Tokyo-3",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1450,
+    "occCode": 44,
+    "birthMonth": 24014,
+    "birthDetail": 0,
+    "birthDay": 30,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      104,
+      128,
+      72,
+      null,
+      148,
+      84
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "冷静",
+        94680,
+        0
+      ],
+      [
+        "专注力",
+        677440,
+        0
+      ],
+      [
+        "自律",
+        1716000,
+        96
+      ],
+      [
+        "抗压力",
+        9644400,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想知道人们为什么会在温暖的时候微笑",
+        "I want to understand why people smile when they feel warm."
+      ],
+      [
+        180,
+        "希望能守护好眼前这个让我感到安心的地方",
+        "I hope to protect this place that brings me a sense of belonging."
+      ],
+      [
+        240,
+        "想凭自己的心意，而不是指令去做出选择",
+        "I want to make a choice of my own rather than follow orders."
+      ]
+    ],
+    "basis": "出自《新世纪福音战士》，三无少女形象的开山代表，冷静克制却暗藏细腻情感。",
+    "enBasis": "From Neon Genesis Evangelion; stoic Eva pilot and archetype of quiet introspection.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%B6%BE%E6%B3%A2%E9%9B%B6"
+  },
+  {
+    "rawId": 97800000011,
+    "id": 15559361770,
+    "qid": "ACG11",
+    "category": "动漫",
+    "work": "《新世纪福音战士》",
+    "name": "惣流·明日香·兰格雷",
+    "enName": "Asuka Langley Soryu",
+    "title": "二号机驾驶员",
+    "enTitle": "Unit-02 pilot",
+    "place": "第三新东京市",
+    "enPlace": "Tokyo-3",
+    "region": "欧洲",
+    "score": 130,
+    "fameRank": 1520,
+    "occCode": 44,
+    "birthMonth": 24023,
+    "birthDetail": 0,
+    "birthDay": 4,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      118,
+      138,
+      76,
+      null,
+      146,
+      86
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "好胜心",
+        89520,
+        0
+      ],
+      [
+        "反应速度",
+        622340,
+        0
+      ],
+      [
+        "语言习得",
+        2697200,
+        84
+      ],
+      [
+        "飞行",
+        7303600,
+        156
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想成为最优秀的人，让所有人把目光投向我",
+        "I want to be the very best so everyone has to look at me."
+      ],
+      [
+        180,
+        "想在实战中证明自己绝不会输给任何人",
+        "I want to prove in combat that I will never lose to anyone."
+      ],
+      [
+        240,
+        "希望有人能真正看见逞强背后的我",
+        "I hope someone truly sees the person behind all the bravado."
+      ]
+    ],
+    "basis": "出自《新世纪福音战士》，傲娇系代表角色，14 岁即大学毕业、自信好胜的王牌驾驶员。",
+    "enBasis": "From Neon Genesis Evangelion; fiery prodigy pilot and iconic tsundere archetype.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%83%A3%E6%B5%81%C2%B7%E6%98%8E%E6%97%A5%E9%A6%99%C2%B7%E8%98%AD%E6%A0%BC%E9%9B%B7"
+  },
+  {
+    "rawId": 97800000012,
+    "id": 15559361773,
+    "qid": "ACG12",
+    "category": "动漫",
+    "work": "《鬼灭之刃》",
+    "name": "灶门炭治郎",
+    "enName": "Tanjiro Kamado",
+    "title": "鬼杀队剑士",
+    "enTitle": "Demon Slayer swordsman",
+    "place": "云取山",
+    "enPlace": "Mount Kumotori",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1620,
+    "occCode": 35,
+    "birthMonth": 24030,
+    "birthDetail": 0,
+    "birthDay": 14,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      142,
+      108,
+      122,
+      null,
+      114,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "嗅觉辨别",
+        100320,
+        0
+      ],
+      [
+        "同理心",
+        689620,
+        0
+      ],
+      [
+        "武术",
+        1817200,
+        156
+      ],
+      [
+        "毅力",
+        7326400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想多卖几筐木炭，让弟弟妹妹过个暖和的新年",
+        "I want to sell enough charcoal for my siblings to have a warm New Year."
+      ],
+      [
+        180,
+        "无论付出什么代价，都要找到让祢豆子变回人的办法",
+        "No matter the cost, I will find a way to turn Nezuko human again."
+      ],
+      [
+        240,
+        "希望天亮之后，所有人都不用再害怕黑夜",
+        "I hope once dawn breaks, nobody has to fear the night anymore."
+      ]
+    ],
+    "basis": "出自《鬼灭之刃》，拥有超常嗅觉与钢铁意志的温柔长兄，始终坚守善意与守护之心。",
+    "enBasis": "From Demon Slayer; kindhearted swordsman gifted with acute smell and unbreakable devotion.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%81%B6%E9%96%80%E7%82%AD%E6%B2%BB%E9%83%8E"
+  },
+  {
+    "rawId": 97800000013,
+    "id": 15559361772,
+    "qid": "ACG13",
+    "category": "动漫",
+    "work": "《凉宫春日的忧郁》",
+    "name": "凉宫春日",
+    "enName": "Haruhi Suzumiya",
+    "title": "SOS团团长",
+    "enTitle": "SOS Brigade chief",
+    "place": "西宫市",
+    "enPlace": "Nishinomiya",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1780,
+    "occCode": 26,
+    "birthMonth": 24009,
+    "birthDetail": 0,
+    "birthDay": 8,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      128,
+      134,
+      124,
+      null,
+      136,
+      152
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "领导力",
+        88920,
+        120
+      ],
+      [
+        "想象力",
+        640320,
+        0
+      ],
+      [
+        "导演",
+        2191200,
+        180
+      ],
+      [
+        "歌唱",
+        8831200,
+        144
+      ],
+      [
+        "好胜心",
+        23104000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能遇见外星人、未来人和超能力者",
+        "I want to meet aliens, time travelers, and espers."
+      ],
+      [
+        192,
+        "想让 SOS 团把平淡的校园生活搅得天翻地覆",
+        "I want the SOS Brigade to turn ordinary school life upside down."
+      ],
+      [
+        252,
+        "希望这个世界永远保持足够有趣，绝不无聊",
+        "I hope this world stays endlessly exciting and never turns dull."
+      ]
+    ],
+    "basis": "出自《凉宫春日的忧郁》，行动力爆表、不甘平庸的 SOS 团团长，曾掀起现象级二次元热潮。",
+    "enBasis": "From The Melancholy of Haruhi Suzumiya; irrepressible brigade chief seeking the extraordinary.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%B6%BC%E5%AE%AE%E6%98%A5%E6%97%A5"
+  },
+  {
+    "rawId": 97800000014,
+    "id": 15559361775,
+    "qid": "ACG14",
+    "category": "动漫",
+    "work": "《某科学的超电磁炮》",
+    "name": "御坂美琴",
+    "enName": "Mikoto Misaka",
+    "title": "超电磁炮",
+    "enTitle": "Railgun esper",
+    "place": "学园都市",
+    "enPlace": "Academy City",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1680,
+    "occCode": 23,
+    "birthMonth": 24040,
+    "birthDetail": 0,
+    "birthDay": 2,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      130,
+      144,
+      114,
+      null,
+      136,
+      106
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "逻辑推理",
+        134760,
+        96
+      ],
+      [
+        "反应速度",
+        547520,
+        0
+      ],
+      [
+        "投掷准度",
+        2602600,
+        120
+      ],
+      [
+        "电路维修",
+        6536000,
+        144
+      ],
+      [
+        "胆量",
+        21166000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想攒够零花钱买到最新款的呱太周边",
+        "I want to save up for the newest Gekota plushie."
+      ],
+      [
+        180,
+        "绝不袖手旁观，要把陷入黑暗实验的妹妹们都救下来",
+        "I won't stand by—I will save every single Sister from the dark experiments."
+      ],
+      [
+        228,
+        "希望能和伙伴们在学园都市度过安稳快乐的日常",
+        "I hope to enjoy peaceful everyday days in Academy City with my friends."
+      ]
+    ],
+    "basis": "出自《魔法禁书目录 / 某科学的超电磁炮》，学园都市七位超能力者之一，以硬币电磁炮与正义感闻名。",
+    "enBasis": "From A Certain Scientific Railgun; Level 5 electro-master famed for her coin railgun and fierce justice.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%BE%A1%E5%9D%82%E7%BE%8E%E7%90%B4"
+  },
+  {
+    "rawId": 97800000015,
+    "id": 15559361774,
+    "qid": "ACG15",
+    "category": "动漫",
+    "work": "《孤独摇滚！》",
+    "name": "后藤一里",
+    "enName": "Hitori Gotoh",
+    "title": "吉他英雄",
+    "enTitle": "lead guitarist",
+    "place": "下北泽",
+    "enPlace": "Shimokitazawa",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2150,
+    "occCode": 38,
+    "birthMonth": 24061,
+    "birthDetail": 0,
+    "birthDay": 21,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      82,
+      114,
+      96,
+      null,
+      128,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "乐器演奏",
+        114360,
+        120
+      ],
+      [
+        "手指灵活",
+        639740,
+        0
+      ],
+      [
+        "节奏感",
+        1632400,
+        0
+      ],
+      [
+        "作曲",
+        5966000,
+        156
+      ],
+      [
+        "专注力",
+        21660000,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能在学校交到至少一个愿意和我说话的朋友",
+        "I hope to make at least one friend at school who will talk to me."
+      ],
+      [
+        180,
+        "想鼓起勇气和结束乐队一起站上 Livehouse 的舞台",
+        "I want to summon the courage to play live on stage with Kessoku Band."
+      ],
+      [
+        216,
+        "希望能一直弹吉他，不用去应付可怕的社交场合",
+        "I hope I can keep playing guitar without surviving terrifying small talk."
+      ]
+    ],
+    "basis": "出自《孤独摇滚！》，重度社恐却坐拥高超吉他技术的“波奇酱”，是当代动画高人气共鸣角色。",
+    "enBasis": "From Bocchi the Rock!; painfully shy 'Guitar Hero' whose shredding lights up Shimokitazawa.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%AD%A4%E7%8D%A8%E6%90%96%E6%BB%BE%EF%BC%81"
+  },
+  {
+    "rawId": 97800000016,
+    "id": 15559361777,
+    "qid": "ACG16",
+    "category": "动漫",
+    "work": "《间谍过家家》",
+    "name": "阿尼亚·福杰",
+    "enName": "Anya Forger",
+    "title": "读心小学生",
+    "enTitle": "telepathic student",
+    "place": "巴林特",
+    "enPlace": "Berlint",
+    "region": "欧洲",
+    "score": 130,
+    "fameRank": 1950,
+    "occCode": 50,
+    "birthMonth": 24231,
+    "birthDetail": 0,
+    "birthDay": 9,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      84,
+      92,
+      146,
+      null,
+      134,
+      148
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "情绪感知",
+        143040,
+        0
+      ],
+      [
+        "幽默感",
+        531280,
+        0
+      ],
+      [
+        "想象力",
+        2433200,
+        0
+      ],
+      [
+        "乐观",
+        9439200,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想吃很多很多花生，还要和爸爸妈妈一起看间谍动画",
+        "I want tons of peanuts and to watch Spy Wars with Papa and Mama!"
+      ],
+      [
+        78,
+        "想在伊甸学园拿满八颗星星，帮爸爸维护世界和平",
+        "I want to earn eight Stella Stars at Eden Academy to help Papa keep world peace!"
+      ],
+      [
+        84,
+        "希望这个临时拼凑的家永远不要分开",
+        "I hope this makeshift family never ever splits up."
+      ]
+    ],
+    "basis": "出自《间谍过家家》，拥有读心术与丰富颜艺的萌系小学生，最爱花生与世界和平。",
+    "enBasis": "From Spy × Family; telepathic little girl famous for expressive faces, peanuts, and saving world peace.",
+    "source": "https://zh.wikipedia.org/wiki/SPY%C3%97FAMILY%E9%96%93%E8%AB%9C%E5%AE%B6%E5%AE%B6%E9%85%92"
+  },
+  {
+    "rawId": 97800000017,
+    "id": 15559361776,
+    "qid": "ACG17",
+    "category": "小说",
+    "work": "《诡秘之主》",
+    "name": "克莱恩·莫雷蒂",
+    "enName": "Klein Moretti",
+    "title": "愚者先生",
+    "enTitle": "Mr. Fool",
+    "place": "贝克兰德",
+    "enPlace": "Backlund",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 780,
+    "occCode": 41,
+    "birthMonth": 23954,
+    "birthDetail": 0,
+    "birthDay": 4,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      112,
+      166,
+      94,
+      null,
+      126,
+      142
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "谋略",
+        102,
+        120
+      ],
+      [
+        "逻辑推理",
+        372,
+        96
+      ],
+      [
+        "电影表演",
+        1007,
+        180
+      ],
+      [
+        "冷静",
+        4221,
+        0
+      ],
+      [
+        "文献整理",
+        13846,
+        144
+      ],
+      [
+        "细心",
+        29944,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能考上好大学，以后让家里餐桌天天有肉",
+        "I hope to get into a good university and put meat on the table every day."
+      ],
+      [
+        240,
+        "想弄清楚穿越的真相，找到回家的路",
+        "I want to uncover the truth behind my transmigration and find a way home."
+      ],
+      [
+        312,
+        "我们是守护者，也是一群时刻对抗着危险和疯狂的可怜虫",
+        "I want to guard the fragile light of humanity against the looming madness."
+      ]
+    ],
+    "basis": "出自《诡秘之主》，从历史系毕业生一路成为“愚者”，以严谨推理、扮演法与克制温柔著称。",
+    "enBasis": "From Lord of the Mysteries; history graduate turned 'The Fool', famed for deduction and quiet humanity.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%A9%AD%E7%A7%98%E4%B9%8B%E4%B8%BB"
+  },
+  {
+    "rawId": 97800000018,
+    "id": 15559361779,
+    "qid": "ACG18",
+    "category": "小说",
+    "work": "《全职高手》",
+    "name": "叶修",
+    "enName": "Ye Xiu",
+    "title": "荣耀教科书",
+    "enTitle": "Glory esports legend",
+    "place": "兴欣网吧",
+    "enPlace": "Happy Internet Cafe",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 860,
+    "occCode": 8,
+    "birthMonth": 23944,
+    "birthDetail": 0,
+    "birthDay": 29,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      98,
+      162,
+      126,
+      null,
+      118,
+      124
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电子竞技",
+        120,
+        144
+      ],
+      [
+        "谋略",
+        425,
+        120
+      ],
+      [
+        "手眼协调",
+        1303,
+        0
+      ],
+      [
+        "手指灵活",
+        3763,
+        0
+      ],
+      [
+        "领导力",
+        10528,
+        168
+      ],
+      [
+        "冷静",
+        30096,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在网吧里多研究几套别人没见过的连招打法",
+        "I want to figure out combos nobody in the cybercafe has ever seen."
+      ],
+      [
+        204,
+        "不过是从头再来，我要带兴欣重新杀回荣耀之巅",
+        "It's just starting over—I'll lead Team Happy back to the pinnacle of Glory."
+      ],
+      [
+        312,
+        "希望荣耀再玩十年也不会腻",
+        "I hope I can keep playing Glory for another ten years without getting tired."
+      ]
+    ],
+    "basis": "出自《全职高手》，四冠荣耀教科书，精通全职业打法与战术指挥的电竞传奇人物。",
+    "enBasis": "From The King's Avatar; four-time champion and 'Glory Textbook' revered for unmatched esports mastery.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%85%A8%E8%81%B7%E9%AB%98%E6%89%8B"
+  },
+  {
+    "rawId": 97800000019,
+    "id": 15559361778,
+    "qid": "ACG19",
+    "category": "小说",
+    "work": "《刀剑神域》",
+    "name": "桐谷和人",
+    "enName": "Kazuto Kirigaya",
+    "title": "黑色剑士",
+    "enTitle": "Black Swordsman",
+    "place": "艾恩葛朗特",
+    "enPlace": "Aincrad",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 840,
+    "occCode": 17,
+    "birthMonth": 24009,
+    "birthDetail": 0,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      134,
+      146,
+      118,
+      null,
+      130,
+      132
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电子竞技",
+        77,
+        120
+      ],
+      [
+        "编程",
+        358,
+        144
+      ],
+      [
+        "反应速度",
+        973,
+        0
+      ],
+      [
+        "武术",
+        3864,
+        156
+      ],
+      [
+        "专注力",
+        16128,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想自己亲手组装一台性能最强的电脑",
+        "I want to build the fastest custom computer with my own hands."
+      ],
+      [
+        180,
+        "想通关艾恩葛朗特，带着重要的人一起回到现实世界",
+        "I want to clear Aincrad and return to the real world with the ones I love."
+      ],
+      [
+        252,
+        "希望虚拟世界能成为温柔连接人心的桥梁",
+        "I hope virtual worlds become gentle bridges connecting people's hearts."
+      ]
+    ],
+    "basis": "出自《刀剑神域》，轻小说黄金时代最具代表性的主角之一，以二刀流与极速反应闻名。",
+    "enBasis": "From Sword Art Online; iconic Black Swordsman known for lightning reflexes and dual-wielding.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%A1%90%E4%BA%BA"
+  },
+  {
+    "rawId": 97800000020,
+    "id": 15559361781,
+    "qid": "ACG20",
+    "category": "小说",
+    "work": "《凡人修仙传》",
+    "name": "韩立",
+    "enName": "Han Li",
+    "title": "韩老魔",
+    "enTitle": "cautious cultivator",
+    "place": "天南修仙界",
+    "enPlace": "Tiannan Realm",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1320,
+    "occCode": 12,
+    "birthMonth": 23839,
+    "birthDetail": 0,
+    "birthDay": 15,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      148,
+      152,
+      104,
+      null,
+      98,
+      146
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "冷静",
+        1987,
+        0
+      ],
+      [
+        "草药辨识",
+        11352,
+        120
+      ],
+      [
+        "耐心",
+        61200,
+        0
+      ],
+      [
+        "谋略",
+        224910,
+        144
+      ],
+      [
+        "自律",
+        893200,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想多挣些银子寄回山村，让家里过上安稳日子",
+        "I want to earn enough silver for my family back in the village."
+      ],
+      [
+        216,
+        "凡事留三分后手，不求张扬，只求稳稳活下去",
+        "Always keep a backup plan—stay low-key and survive above all."
+      ],
+      [
+        384,
+        "想一步步走完大道长生，看看更高处的风景",
+        "I want to walk the immortal path step by step and see the heights beyond."
+      ]
+    ],
+    "basis": "出自《凡人修仙传》，凡人流开山主角，“韩跑跑”式的极度谨慎、稳健与草药炼丹功底深入人心。",
+    "enBasis": "From A Record of a Mortal's Journey to Immortality; pragmatic cultivator famous for caution and grit.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A0"
+  },
+  {
+    "rawId": 97800000021,
+    "id": 15559361780,
+    "qid": "ACG21",
+    "category": "小说",
+    "work": "《斗破苍穹》",
+    "name": "萧炎",
+    "enName": "Xiao Yan",
+    "title": "炎帝",
+    "enTitle": "Flame Emperor",
+    "place": "乌坦城",
+    "enPlace": "Wutan City",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1150,
+    "occCode": 12,
+    "birthMonth": 23909,
+    "birthDetail": 0,
+    "birthDay": 12,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      154,
+      142,
+      126,
+      null,
+      128,
+      144
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "毅力",
+        2277,
+        0
+      ],
+      [
+        "草药辨识",
+        8797,
+        156
+      ],
+      [
+        "实验设计",
+        37632,
+        168
+      ],
+      [
+        "好胜心",
+        253680,
+        0
+      ],
+      [
+        "爆发力",
+        680240,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想守住天才之名，不让父亲再替我受委屈",
+        "I want to live up to my promise so my father never has to endure scorn for me."
+      ],
+      [
+        192,
+        "三十年河东，三十年河西，莫欺少年穷",
+        "Thirty years east, thirty years west—never underestimate a young man down on his luck."
+      ],
+      [
+        324,
+        "想把萧家和身边在意的人全都护在身后",
+        "I want to shelter my clan and everyone I cherish."
+      ]
+    ],
+    "basis": "出自《斗破苍穹》，以“莫欺少年穷”的逆袭弧光与炼药师天赋成为网文退婚流里程碑。",
+    "enBasis": "From Battle Through the Heavens; alchemist prodigy behind the classic underdog-comeback epic.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9"
+  },
+  {
+    "rawId": 97800000022,
+    "id": 15559361783,
+    "qid": "ACG22",
+    "category": "小说",
+    "work": "《刀剑神域》",
+    "name": "结城明日奈",
+    "enName": "Asuna Yuuki",
+    "title": "闪光副团长",
+    "enTitle": "Lightning Flash",
+    "place": "艾恩葛朗特",
+    "enPlace": "Aincrad",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1240,
+    "occCode": 35,
+    "birthMonth": 24008,
+    "birthDetail": 0,
+    "birthDay": 30,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      130,
+      142,
+      126,
+      null,
+      152,
+      120
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        2270,
+        168
+      ],
+      [
+        "厨艺",
+        12018,
+        144
+      ],
+      [
+        "领导力",
+        40272,
+        180
+      ],
+      [
+        "反应速度",
+        198450,
+        0
+      ],
+      [
+        "照护",
+        951280,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能按自己的想法，而不是父母安排好的轨道生活",
+        "I hope to live life on my own terms rather than a scripted path."
+      ],
+      [
+        192,
+        "想用手中细剑开辟出通往通关的道路",
+        "I want to carve a path to freedom with my rapier."
+      ],
+      [
+        252,
+        "想和最重要的人一起在湖边木屋安静生活",
+        "I want a quiet life in a lakeside cabin with the person I love most."
+      ]
+    ],
+    "basis": "出自《刀剑神域》，兼具血盟骑士团副团长锋芒与温柔厨艺的“闪光”亚丝娜。",
+    "enBasis": "From Sword Art Online; 'The Flash' vice-commander balancing blazing swordsmanship and warmth.",
+    "source": "https://zh.wikipedia.org/wiki/%E4%BA%9E%E7%B5%B2%E5%A8%9C_(%E5%88%80%E5%8A%8D%E7%A5%9E%E5%9F%9F)"
+  },
+  {
+    "rawId": 97800000023,
+    "id": 15559361782,
+    "qid": "ACG23",
+    "category": "小说",
+    "work": "《Re:从零开始的异世界生活》",
+    "name": "蕾姆",
+    "enName": "Rem",
+    "title": "罗兹瓦尔宅女仆",
+    "enTitle": "devoted maid",
+    "place": "露格尼卡",
+    "enPlace": "Lugunica",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1340,
+    "occCode": 50,
+    "birthMonth": 24025,
+    "birthDetail": 0,
+    "birthDay": 2,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      138,
+      118,
+      112,
+      null,
+      148,
+      92
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "照护",
+        2066,
+        120
+      ],
+      [
+        "厨艺",
+        10374,
+        132
+      ],
+      [
+        "武术",
+        56160,
+        144
+      ],
+      [
+        "毅力",
+        267960,
+        0
+      ],
+      [
+        "同理心",
+        1047200,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能像姐姐一样优秀，把宅邸打理得井井有条",
+        "I hope to be as capable as my sister and keep the mansion spotless."
+      ],
+      [
+        192,
+        "如果一切归零，那就让我们从零开始吧",
+        "If everything falls to zero, let's start over from zero together."
+      ],
+      [
+        240,
+        "希望能一直陪伴在英雄身边，见证他笑着抵达终点",
+        "I hope to stay beside my hero and watch him smile at the finish line."
+      ]
+    ],
+    "basis": "出自《Re:从零开始的异世界生活》，以“从零开始”告白封神的温柔坚毅女仆，高人气轻小说角色。",
+    "enBasis": "From Re:ZERO; steadfast maid beloved for her unwavering devotion and 'From Zero' speech.",
+    "source": "https://zh.wikipedia.org/wiki/Re:%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E7%9A%84%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB"
+  },
+  {
+    "rawId": 97800000024,
+    "id": 15559361785,
+    "qid": "ACG24",
+    "category": "小说",
+    "work": "《狼与香辛料》",
+    "name": "赫萝",
+    "enName": "Holo",
+    "title": "贤狼",
+    "enTitle": "Wise Wolf of Yoitsu",
+    "place": "帕斯罗村",
+    "enPlace": "Pasloe",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1850,
+    "occCode": 22,
+    "birthMonth": 23888,
+    "birthDetail": 0,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      122,
+      152,
+      128,
+      null,
+      150,
+      124
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "交易",
+        1723,
+        144
+      ],
+      [
+        "说服力",
+        11428,
+        120
+      ],
+      [
+        "敏锐听力",
+        51840,
+        0
+      ],
+      [
+        "嗅觉辨别",
+        220920,
+        0
+      ],
+      [
+        "幽默感",
+        670560,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想吃上一篮刚摘下来、又脆又甜的蜜渍苹果",
+        "I want a whole basket of crisp, honey-glazed apples."
+      ],
+      [
+        216,
+        "想搭上行商的马车，一路向北回到故乡约伊兹",
+        "I want to ride a merchant's cart all the way north to Yoitsu."
+      ],
+      [
+        348,
+        "不想再一个人守着麦田，想和懂我的傻瓜一起走完漫长旅途",
+        "I don't want to be lonely anymore—I want to share the journey with a clever fool."
+      ]
+    ],
+    "basis": "出自《狼与香辛料》，精通商战话术与人心洞察的“贤狼”，酷爱苹果与美酒。",
+    "enBasis": "From Spice and Wolf; razor-witted 'Wise Wolf' gifted in trade psychology and fond of apples.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%8B%BC%E8%88%87%E8%BE%9B%E9%A6%99%E6%96%99"
+  },
+  {
+    "rawId": 97800000025,
+    "id": 15559361784,
+    "qid": "ACG25",
+    "category": "小说",
+    "work": "《三体》",
+    "name": "罗辑",
+    "enName": "Luo Ji",
+    "title": "执剑人",
+    "enTitle": "Swordholder",
+    "place": "地球联邦",
+    "enPlace": "Earth Federation",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1420,
+    "occCode": 57,
+    "birthMonth": 23788,
+    "birthDetail": 0,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      92,
+      162,
+      86,
+      null,
+      108,
+      124
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "抽象思维",
+        152400,
+        120
+      ],
+      [
+        "谋略",
+        417600,
+        180
+      ],
+      [
+        "冷静",
+        2602600,
+        144
+      ],
+      [
+        "耐心",
+        9021200,
+        0
+      ],
+      [
+        "写作",
+        23864000,
+        156
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想安安静静看看星空，过不用操心的普通日子",
+        "I just want to stargaze quietly and live an untroubled life."
+      ],
+      [
+        264,
+        "想把宇宙社会学的两条公理推演到底",
+        "I want to follow the axioms of cosmic sociology to their conclusion."
+      ],
+      [
+        420,
+        "面壁五十四年，只求替人类守住这片脆弱的威慑平衡",
+        "For fifty-four years I only hope to hold the fragile balance of deterrence."
+      ]
+    ],
+    "basis": "出自《三体》，从玩世不恭的学者蜕变为守护地球半世纪的执剑人，黑暗森林法则的发现者。",
+    "enBasis": "From The Three-Body Problem; sociologist turned Swordholder who deduced the Dark Forest deterrence.",
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E4%BD%93II%EF%BC%9A%E9%BB%91%E6%9A%97%E6%A3%AE%E6%9E%97"
+  },
+  {
+    "rawId": 97800000026,
+    "id": 15559361787,
+    "qid": "ACG26",
+    "category": "小说",
+    "work": "《龙族》",
+    "name": "路明非",
+    "enName": "Lu Mingfei",
+    "title": "S级屠龙者",
+    "enTitle": "S-rank dragon slayer",
+    "place": "卡塞尔学院",
+    "enPlace": "Cassell College",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1920,
+    "occCode": 8,
+    "birthMonth": 23982,
+    "birthDetail": 0,
+    "birthDay": 17,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      104,
+      118,
+      78,
+      null,
+      102,
+      134
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电子竞技",
+        123960,
+        120
+      ],
+      [
+        "幽默感",
+        611900,
+        0
+      ],
+      [
+        "反应速度",
+        2261600,
+        144
+      ],
+      [
+        "同理心",
+        9393600,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能有人在放学下雨的时候记得给我带把伞",
+        "I hope someone remembers to bring me an umbrella when it rains after school."
+      ],
+      [
+        204,
+        "想真正勇敢一次，别再总是缩在角落里当衰仔",
+        "I want to be truly brave once instead of hiding in the corner."
+      ],
+      [
+        264,
+        "希望这次能靠自己把想保护的人留下来",
+        "I hope this time I can keep the people I care about by my own strength."
+      ]
+    ],
+    "basis": "出自《龙族》，嘴贫吐槽却内心敏感温柔的 S 级“衰仔”，承载了一代读者的青春记忆。",
+    "enBasis": "From Dragon Raja; self-deprecating S-rank freshman masking deep loneliness and fierce loyalty.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%BE%8D%E6%97%8F_(%E5%B0%8F%E8%AA%AA)"
+  },
+  {
+    "rawId": 97800000027,
+    "id": 15559361786,
+    "qid": "ACG27",
+    "category": "小说",
+    "work": "《完美世界》",
+    "name": "石昊",
+    "enName": "Shi Hao",
+    "title": "荒天帝",
+    "enTitle": "Emperor Huang",
+    "place": "石村",
+    "enPlace": "Stone Village",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1760,
+    "occCode": 35,
+    "birthMonth": 23931,
+    "birthDetail": 0,
+    "birthDay": 20,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      166,
+      134,
+      104,
+      null,
+      136,
+      136
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "爆发力",
+        140520,
+        0
+      ],
+      [
+        "武术",
+        684980,
+        72
+      ],
+      [
+        "胆量",
+        2283600,
+        0
+      ],
+      [
+        "消化力",
+        7288400,
+        0
+      ],
+      [
+        "毅力",
+        16245000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想喝最香的兽奶，把石村周围的凶兽都尝一遍",
+        "I want the tastiest beast milk and to roast every fierce beast around Stone Village."
+      ],
+      [
+        192,
+        "想一步步打上九天十地，为石村争一口气",
+        "I want to fight my way through the Nine Heavens for Stone Village."
+      ],
+      [
+        312,
+        "哪怕独断万古，也要给后世留下一片太平净土",
+        "Even standing alone across the ages, I will leave a peaceful world behind."
+      ]
+    ],
+    "basis": "出自《完美世界》，从爱喝兽奶的“小不点”一路独断万古成为荒天帝的玄幻代表主角。",
+    "enBasis": "From Perfect World; fearless prodigy who rose from Stone Village to become Emperor Huang.",
+    "source": "https://baike.baidu.com/item/%E7%9F%B3%E6%98%8A/12026604"
+  },
+  {
+    "rawId": 97800000028,
+    "id": 15559361789,
+    "qid": "ACG28",
+    "category": "小说",
+    "work": "《Re:从零开始的异世界生活》",
+    "name": "菜月昴",
+    "enName": "Natsuki Subaru",
+    "title": "死亡回归者",
+    "enTitle": "Return-by-Death knight",
+    "place": "露格尼卡",
+    "enPlace": "Lugunica",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2240,
+    "occCode": 50,
+    "birthMonth": 24015,
+    "birthDetail": 0,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      96,
+      122,
+      86,
+      null,
+      102,
+      76
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "抗压力",
+        153480,
+        0
+      ],
+      [
+        "毅力",
+        457620,
+        0
+      ],
+      [
+        "预判",
+        2090000,
+        192
+      ],
+      [
+        "适应力",
+        7858400,
+        0
+      ],
+      [
+        "缝纫",
+        13756000,
+        144
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能成为像爸爸那样受大家喜欢的厉害大人",
+        "I want to grow up to be someone admired by everyone, just like Dad."
+      ],
+      [
+        192,
+        "就算要死去无数次，也要把所有人都带到美好的明天",
+        "No matter how many times I have to die, I'll bring everyone to a bright tomorrow."
+      ],
+      [
+        252,
+        "希望有一天能坦然地说出自己已经原谅了自己",
+        "I hope one day I can honestly say I have forgiven myself."
+      ]
+    ],
+    "basis": "出自《Re:从零开始的异世界生活》，以凡人之躯承受无数次死亡回归、靠勇气与谋划破局。",
+    "enBasis": "From Re:ZERO; ordinary boy enduring countless loops of Return by Death to save everyone he loves.",
+    "source": "https://zh.wikipedia.org/wiki/Re:%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E7%9A%84%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB"
+  },
+  {
+    "rawId": 97800000029,
+    "id": 15559361788,
+    "qid": "ACG29",
+    "category": "小说",
+    "work": "《为美好的世界献上祝福！》",
+    "name": "惠惠",
+    "enName": "Megumin",
+    "title": "爆裂大魔法师",
+    "enTitle": "Explosion archwizard",
+    "place": "阿克塞尔",
+    "enPlace": "Axel",
+    "region": "欧洲",
+    "score": 130,
+    "fameRank": 2380,
+    "occCode": 14,
+    "birthMonth": 24059,
+    "birthDetail": 0,
+    "birthDay": 4,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      82,
+      132,
+      134,
+      null,
+      136,
+      114
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "专注力",
+        123720,
+        0
+      ],
+      [
+        "想象力",
+        510980,
+        0
+      ],
+      [
+        "爆发力",
+        1687400,
+        144
+      ],
+      [
+        "口才",
+        9439200,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想学会这世上最华丽、最震撼的爆裂魔法",
+        "I want to learn the most dazzling, earth-shaking Explosion magic in existence!"
+      ],
+      [
+        180,
+        "今天也要挑一座合适的空城堡，来一发完美的 Explosion",
+        "Today I'll find the perfect empty castle for one glorious Explosion!"
+      ],
+      [
+        216,
+        "希望每天放完爆裂魔法后，都有队友背我回家",
+        "I hope my party always carries me home after my daily Explosion."
+      ]
+    ],
+    "basis": "出自《为美好的世界献上祝福！》，把全部技能点砸给“每日一发爆裂魔法”的红魔族天才少女。",
+    "enBasis": "From KonoSuba; Crimson Demon archwizard devoted entirely to one glorious Explosion a day.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%82%BA%E7%BE%8E%E5%A5%BD%E7%9A%84%E4%B8%96%E7%95%8C%E7%8D%BB%E4%B8%8A%E7%A5%9D%E7%A6%8F%EF%BC%81"
+  },
+  {
+    "rawId": 97800000030,
+    "id": 15559361791,
+    "qid": "ACG30",
+    "category": "小说",
+    "work": "《青春猪头少年》",
+    "name": "樱岛麻衣",
+    "enName": "Mai Sakurajima",
+    "title": "国民女演员",
+    "enTitle": "actress",
+    "place": "藤泽市",
+    "enPlace": "Fujisawa",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2050,
+    "occCode": 0,
+    "birthMonth": 24023,
+    "birthDetail": 0,
+    "birthDay": 2,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      102,
+      134,
+      122,
+      null,
+      156,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电影表演",
+        102840,
+        96
+      ],
+      [
+        "冷静",
+        683240,
+        120
+      ],
+      [
+        "自律",
+        2538800,
+        96
+      ],
+      [
+        "同理心",
+        7774800,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在镜头前认真演好属于自己的每一个角色",
+        "I want to give my all to every role in front of the camera."
+      ],
+      [
+        192,
+        "希望这个世界上至少有一个人永远不会忘记我",
+        "I hope at least one person in this world never forgets me."
+      ],
+      [
+        252,
+        "想牵着笨蛋的手，在湘南海岸慢慢走下去",
+        "I want to keep walking along the Shonan coast holding that rascal's hand."
+      ]
+    ],
+    "basis": "出自《青春猪头少年系列》，冷静成熟又温柔护短的国民女演员，青春恋爱轻小说高人气女主。",
+    "enBasis": "From Rascal Does Not Dream; poised actress beloved for sharp wit and steadfast warmth.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%9D%92%E6%98%A5%E8%B1%AC%E9%A0%AD%E5%B0%91%E5%B9%B4%E7%B3%BB%E5%88%97"
+  },
+  {
+    "rawId": 97800000031,
+    "id": 15559361790,
+    "qid": "ACG31",
+    "category": "二游",
+    "work": "《原神》",
+    "name": "芙宁娜",
+    "enName": "Furina",
+    "title": "枫丹大明星",
+    "enTitle": "Fontaine stage star",
+    "place": "枫丹廷",
+    "enPlace": "Court of Fontaine",
+    "region": "欧洲",
+    "score": 168,
+    "fameRank": 690,
+    "occCode": 0,
+    "birthMonth": 23961,
+    "birthDetail": 0,
+    "birthDay": 13,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      96,
+      134,
+      116,
+      null,
+      158,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "电影表演",
+        98,
+        72
+      ],
+      [
+        "毅力",
+        309,
+        0
+      ],
+      [
+        "感染力",
+        1239,
+        120
+      ],
+      [
+        "导演",
+        3196,
+        180
+      ],
+      [
+        "抗压力",
+        15190,
+        0
+      ],
+      [
+        "歌唱",
+        45600,
+        144
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想吃一块刚出炉的小蛋糕，再看看歌剧院的灯火",
+        "I want a freshly baked slice of cake and to watch the opera house lights."
+      ],
+      [
+        216,
+        "无论多孤独，也要把这场守护枫丹的戏完美演到最后一幕",
+        "No matter how lonely it gets, I'll play this role flawlessly until the final curtain."
+      ],
+      [
+        312,
+        "终于可以作为普通的自己，自由地去导一部喜欢的剧了",
+        "At last I can live as myself and direct any play I please."
+      ]
+    ],
+    "basis": "出自《原神》，以五百年孤身演出的坚韧与极致戏剧感染力成为人气巅峰的枫丹大明星。",
+    "enBasis": "From Genshin Impact; Fontaine's dazzling star who endured five centuries on stage to save her people.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%8A%99%E5%AF%A7%E5%A8%9C"
+  },
+  {
+    "rawId": 97800000032,
+    "id": 15559361729,
+    "qid": "ACG32",
+    "category": "二游",
+    "work": "《崩坏3》",
+    "name": "琪亚娜·卡斯兰娜",
+    "enName": "Kiana Kaslana",
+    "title": "终焉之律者",
+    "enTitle": "Herrscher of Finality",
+    "place": "圣芙蕾雅学园",
+    "enPlace": "St. Freya High",
+    "region": "欧洲",
+    "score": 168,
+    "fameRank": 940,
+    "occCode": 35,
+    "birthMonth": 23999,
+    "birthDetail": 0,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      158,
+      112,
+      136,
+      null,
+      148,
+      126
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "胆量",
+        73,
+        0
+      ],
+      [
+        "爆发力",
+        267,
+        0
+      ],
+      [
+        "毅力",
+        929,
+        0
+      ],
+      [
+        "武术",
+        5246,
+        144
+      ],
+      [
+        "乐观",
+        14602,
+        0
+      ],
+      [
+        "感染力",
+        32794,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能快点吃到芽衣做的丰盛晚饭，再少考一次补考",
+        "I hope Mei cooks a huge dinner and I skip at least one remedial exam."
+      ],
+      [
+        192,
+        "我要把这个不完美的世界，变成我们所期望的样子",
+        "I will turn this imperfect world into the future we wished for."
+      ],
+      [
+        264,
+        "就算身在月球，也一直守望着地球上的每一位伙伴",
+        "Even from the moon, I'll always watch over everyone back on Earth."
+      ]
+    ],
+    "basis": "出自《崩坏3》，从元气“草履虫”一路扛起世界重担成长为终焉之律者的经典二游主角。",
+    "enBasis": "From Honkai Impact 3rd; spirited Valkyrie who grew into the Herrscher of Finality fighting for all beauty.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%90%AA%E4%BA%9E%E5%A8%9C%C2%B7%E5%8D%A1%E6%96%AF%E8%98%AD%E5%A8%9C"
+  },
+  {
+    "rawId": 97800000033,
+    "id": 15559361728,
+    "qid": "ACG33",
+    "category": "二游",
+    "work": "《明日方舟》",
+    "name": "阿米娅",
+    "enName": "Amiya",
+    "title": "罗德岛公开领袖",
+    "enTitle": "Rhodes Island leader",
+    "place": "罗德岛",
+    "enPlace": "Rhodes Island",
+    "region": "欧洲",
+    "score": 168,
+    "fameRank": 980,
+    "occCode": 47,
+    "birthMonth": 24035,
+    "birthDetail": 0,
+    "birthDay": 23,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      112,
+      148,
+      108,
+      null,
+      142,
+      106
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "同理心",
+        104,
+        0
+      ],
+      [
+        "领导力",
+        291,
+        144
+      ],
+      [
+        "乐器演奏",
+        1474,
+        120
+      ],
+      [
+        "抗压力",
+        4242,
+        120
+      ],
+      [
+        "说服力",
+        10976,
+        156
+      ],
+      [
+        "毅力",
+        46550,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能拉好小提琴，让船上难过的人听见一点安慰",
+        "I hope my violin brings a little comfort to everyone hurting aboard."
+      ],
+      [
+        180,
+        "博士，您还有许多事情需要处理，现在还不能休息哦",
+        "Doctor, we still have a long way to go—we can't give up yet."
+      ],
+      [
+        240,
+        "希望有一天泰拉不再有矿石病带来的偏见与苦难",
+        "I hope Terra one day moves past the suffering and prejudice of Oripathy."
+      ]
+    ],
+    "basis": "出自《明日方舟》，以稚嫩双肩扛起罗德岛希望的公开领袖，温柔坚定且共情力极强。",
+    "enBasis": "From Arknights; compassionate young leader of Rhodes Island carrying Terra's fragile hope.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+  },
+  {
+    "rawId": 97800000034,
+    "id": 15559361731,
+    "qid": "ACG34",
+    "category": "二游",
+    "work": "《原神》",
+    "name": "雷电将军",
+    "enName": "Raiden Shogun",
+    "title": "稻妻雷神",
+    "enTitle": "Electro Archon",
+    "place": "稻妻城",
+    "enPlace": "Inazuma City",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 880,
+    "occCode": 35,
+    "birthMonth": 23861,
+    "birthDetail": 0,
+    "birthDay": 26,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      164,
+      138,
+      96,
+      null,
+      154,
+      114
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        1843,
+        96
+      ],
+      [
+        "爆发力",
+        9804,
+        0
+      ],
+      [
+        "自律",
+        51360,
+        0
+      ],
+      [
+        "冷静",
+        152880,
+        0
+      ],
+      [
+        "领导力",
+        677600,
+        180
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在樱花树下多品尝几串团子牛奶和三彩团子",
+        "I'd love to enjoy Dango Milk and Tricolor Dango beneath the sakura."
+      ],
+      [
+        240,
+        "曾以为静止便是永恒，如今想守护稻妻向前迈步的愿望",
+        "I once mistook stillness for eternity; now I guard Inazuma's step forward."
+      ],
+      [
+        384,
+        "希望能学会做一道至少能端上桌的家常菜",
+        "I hope to learn at least one dish I can actually serve at the table."
+      ]
+    ],
+    "basis": "出自《原神》，执掌雷霆与“无想的一刀”的稻妻神明，威严凛冽又反差嗜甜且不擅下厨。",
+    "enBasis": "From Genshin Impact; Inazuma's Electro Archon famed for the Musou no Hitotachi and love of sweets.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E9%9B%BB%E5%B0%87%E8%BB%8D"
+  },
+  {
+    "rawId": 97800000035,
+    "id": 15559361730,
+    "qid": "ACG35",
+    "category": "二游",
+    "work": "《原神》",
+    "name": "钟离",
+    "enName": "Zhongli",
+    "title": "往生堂客卿",
+    "enTitle": "Liyue consultant",
+    "place": "璃月港",
+    "enPlace": "Liyue Harbor",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 910,
+    "occCode": 29,
+    "birthMonth": 23819,
+    "birthDetail": 0,
+    "birthDay": 31,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      152,
+      158,
+      128,
+      null,
+      150,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "长期记忆",
+        1429,
+        0
+      ],
+      [
+        "协商",
+        9139,
+        120
+      ],
+      [
+        "文献整理",
+        58512,
+        144
+      ],
+      [
+        "武术",
+        170100,
+        96
+      ],
+      [
+        "冷静",
+        821920,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在茶馆里听一段好戏，再细品一盏陈年好茶",
+        "I want to listen to an opera at the teahouse over aged tea."
+      ],
+      [
+        264,
+        "既已定下契约，便要亲眼见证璃月步入属于人的时代",
+        "Having honored the contract, I wish to watch Liyue thrive in the age of humanity."
+      ],
+      [
+        420,
+        "欲买桂花同载酒……只盼下次出门别再忘带摩拉",
+        "Osmanthus wine tastes the same—I just hope I remember my Mora next time."
+      ]
+    ],
+    "basis": "出自《原神》，尘世闲游的岩王帝君，博古通今、重守契约，唯一的弱点是出门常忘带摩拉。",
+    "enBasis": "From Genshin Impact; scholarly Geo Archon walking among mortals—wise in all things except carrying Mora.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%8D%BE%E9%9B%A2_(%E5%8E%9F%E7%A5%9E)"
+  },
+  {
+    "rawId": 97800000036,
+    "id": 15559361733,
+    "qid": "ACG36",
+    "category": "二游",
+    "work": "《崩坏：星穹铁道》",
+    "name": "流萤",
+    "enName": "Firefly",
+    "title": "星核猎手·萨姆",
+    "enTitle": "Stellaron Hunter SAM",
+    "place": "匹诺康尼",
+    "enPlace": "Penacony",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1220,
+    "occCode": 44,
+    "birthMonth": 24029,
+    "birthDetail": 0,
+    "birthDay": 19,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      148,
+      126,
+      114,
+      null,
+      152,
+      102
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "胆量",
+        1523,
+        0
+      ],
+      [
+        "爆发力",
+        7011,
+        144
+      ],
+      [
+        "毅力",
+        41232,
+        0
+      ],
+      [
+        "飞行",
+        163800,
+        168
+      ],
+      [
+        "同理心",
+        911680,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想像普通女孩一样，在阳光下买一块橡木蛋糕卷",
+        "I want to buy an Oak Cake Roll in the sunlight like any ordinary girl."
+      ],
+      [
+        192,
+        "我将点燃大海，也要作为“流萤”而活、作为“流萤”而燃",
+        "I will set the seas ablaze and live genuinely as Firefly."
+      ],
+      [
+        252,
+        "希望能在清醒的现实里，再次一起仰望同一片星空",
+        "I hope we can gaze up at the same starry sky together in waking reality."
+      ]
+    ],
+    "basis": "出自《崩坏：星穹铁道》，驾驶装甲“萨姆”却向往平凡生活的少女，匹诺康尼篇超高人气角色。",
+    "enBasis": "From Honkai: Star Rail; pilot of the SAM armor who cherishes every fleeting moment of ordinary life.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%B5%81%E8%9E%A2_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)"
+  },
+  {
+    "rawId": 97800000037,
+    "id": 15559361732,
+    "qid": "ACG37",
+    "category": "二游",
+    "work": "《崩坏3》",
+    "name": "爱莉希雅",
+    "enName": "Elysia",
+    "title": "真我之律者",
+    "enTitle": "Herrscher of Human: Ego",
+    "place": "往世乐土",
+    "enPlace": "Elysian Realm",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1160,
+    "occCode": 5,
+    "birthMonth": 23962,
+    "birthDetail": 0,
+    "birthDay": 11,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      134,
+      144,
+      152,
+      null,
+      162,
+      132
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "感染力",
+        2281,
+        0
+      ],
+      [
+        "弓术",
+        11770,
+        144
+      ],
+      [
+        "同理心",
+        41328,
+        0
+      ],
+      [
+        "审美力",
+        157290,
+        0
+      ],
+      [
+        "乐观",
+        635360,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想把世间所有可爱又闪亮的东西都收藏进回忆里",
+        "I want to treasure every cute and sparkling thing in this world."
+      ],
+      [
+        216,
+        "愿每一个追逐美好的故事，都能迎来浪漫的结局",
+        "May every story chasing beauty find a truly romantic ending."
+      ],
+      [
+        312,
+        "请记住这朵如飞花般绚烂的少女，以及她深爱的人类呀",
+        "Please remember this blooming maiden and the humanity she loved so dearly."
+      ]
+    ],
+    "basis": "出自《崩坏3》，逐火十三英桀第二位“真我”之铭，以浪漫、温柔与无条件热爱人类深入人心。",
+    "enBasis": "From Honkai Impact 3rd; radiant Flame-Chaser cherished for boundless warmth and love for humanity.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%B4%A9%E5%A3%9E3rd"
+  },
+  {
+    "rawId": 97800000038,
+    "id": 15559361735,
+    "qid": "ACG38",
+    "category": "二游",
+    "work": "《明日方舟》",
+    "name": "凯尔希",
+    "enName": "Kal'tsit",
+    "title": "罗德岛医疗总监",
+    "enTitle": "chief medical officer",
+    "place": "罗德岛",
+    "enPlace": "Rhodes Island",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1540,
+    "occCode": 42,
+    "birthMonth": 23832,
+    "birthDetail": 0,
+    "birthDay": 12,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      118,
+      164,
+      88,
+      null,
+      142,
+      102
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "护理",
+        1420,
+        120
+      ],
+      [
+        "实验设计",
+        9661,
+        144
+      ],
+      [
+        "谋略",
+        44784,
+        168
+      ],
+      [
+        "冷静",
+        163800,
+        0
+      ],
+      [
+        "长期记忆",
+        1104400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想记录下这片大地上每一段不应被遗忘的历史",
+        "I want to record every chapter of this land that must not be forgotten."
+      ],
+      [
+        264,
+        "希望能找到彻底根治矿石病的道路，减少无谓的牺牲",
+        "I hope to find a true cure for Oripathy and end needless sacrifice."
+      ],
+      [
+        408,
+        "哪怕言辞晦涩冗长，也只愿罗德岛能平安渡过长夜",
+        "Even if my words run long, I only wish Rhodes Island survives the long night."
+      ]
+    ],
+    "basis": "出自《明日方舟》，医学、历史与战略全能的罗德岛医疗总监，以冷静克制和标志性“谜语人”长难句著称。",
+    "enBasis": "From Arknights; veteran physician and strategist guiding Rhodes Island through Terra's crises.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+  },
+  {
+    "rawId": 97800000039,
+    "id": 15559361734,
+    "qid": "ACG39",
+    "category": "二游",
+    "work": "《碧蓝档案》",
+    "name": "砂狼白子",
+    "enName": "Shiroko Sunaookami",
+    "title": "对策委员会前锋",
+    "enTitle": "Abydos striker",
+    "place": "基沃托斯",
+    "enPlace": "Kivotos",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1480,
+    "occCode": 8,
+    "birthMonth": 24052,
+    "birthDetail": 0,
+    "birthDay": 16,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      142,
+      118,
+      116,
+      null,
+      144,
+      114
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "耐力",
+        1618,
+        0
+      ],
+      [
+        "反应速度",
+        12036,
+        0
+      ],
+      [
+        "方向感",
+        38736,
+        0
+      ],
+      [
+        "投掷准度",
+        208530,
+        144
+      ],
+      [
+        "冷静",
+        804320,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想骑着公路自行车一口气环游整个基沃托斯",
+        "I want to ride my road bike all the way around Kivotos."
+      ],
+      [
+        180,
+        "嗯……为了帮阿拜多斯还清债务，要不要考虑去抢银行？",
+        "Nn... To pay off Abydos's debt, maybe we should rob a bank?"
+      ],
+      [
+        228,
+        "希望能和老师、还有对策委员会的大家永远守护阿拜多斯",
+        "I hope Sensei and the Foreclosure Task Force protect Abydos forever."
+      ]
+    ],
+    "basis": "出自《碧蓝档案》，图标看板娘，热爱骑行、冷静少言，因经典“抢银行”提案出圈。",
+    "enBasis": "From Blue Archive; cycling-loving Abydos poster girl famed for her deadpan 'rob a bank' plans.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+  },
+  {
+    "rawId": 97800000040,
+    "id": 15559361737,
+    "qid": "ACG40",
+    "category": "二游",
+    "work": "《原神》",
+    "name": "胡桃",
+    "enName": "Hu Tao",
+    "title": "往生堂堂主",
+    "enTitle": "parlor director",
+    "place": "璃月港",
+    "enPlace": "Liyue Harbor",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1180,
+    "occCode": 11,
+    "birthMonth": 24030,
+    "birthDetail": 0,
+    "birthDay": 15,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      122,
+      134,
+      146,
+      null,
+      148,
+      128
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "诗歌",
+        121560,
+        120
+      ],
+      [
+        "幽默感",
+        419340,
+        0
+      ],
+      [
+        "交易",
+        2624600,
+        156
+      ],
+      [
+        "感染力",
+        9180800,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想写一首让整条街的小朋友都跟着唱的打油诗",
+        "I want to write a quirky rhyme the whole street sings along to!"
+      ],
+      [
+        192,
+        "第二碑半价！希望能帮往生堂拉来更多识货的客人",
+        "Half off your second coffin! Hope Wangsheng Parlor gets plenty of smart customers."
+      ],
+      [
+        252,
+        "生老病死皆是常事，只愿生者珍惜当下、逝者安息",
+        "Life and death are natural—may the living cherish today and the departed rest."
+      ]
+    ],
+    "basis": "出自《原神》，古灵精怪又通透豁达的往生堂第七十七代堂主，爱作打油诗与搞怪推销。",
+    "enBasis": "From Genshin Impact; playful 77th Director of Wangsheng Funeral Parlor with sharp poetic wit.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%83%A1%E6%A1%83_(%E5%8E%9F%E7%A5%9E)"
+  },
+  {
+    "rawId": 97800000041,
+    "id": 15559361736,
+    "qid": "ACG41",
+    "category": "二游",
+    "work": "《崩坏：星穹铁道》",
+    "name": "卡芙卡",
+    "enName": "Kafka",
+    "title": "星核猎手",
+    "enTitle": "Stellaron Hunter",
+    "place": "星穹银河",
+    "enPlace": "Astral Galaxy",
+    "region": "欧洲",
+    "score": 130,
+    "fameRank": 1640,
+    "occCode": 38,
+    "birthMonth": 23955,
+    "birthDetail": 0,
+    "birthDay": 18,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      128,
+      146,
+      114,
+      null,
+      152,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "说服力",
+        128280,
+        120
+      ],
+      [
+        "乐器演奏",
+        593340,
+        132
+      ],
+      [
+        "冷静",
+        1735800,
+        0
+      ],
+      [
+        "审美力",
+        7022400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想知道“恐惧”究竟是一种什么样的感觉",
+        "I wonder what feeling fear is actually like."
+      ],
+      [
+        216,
+        "想替自己挑一件剪裁最完美的风衣，再去听场小提琴音乐会",
+        "I want a tailored coat and an evening violin concert."
+      ],
+      [
+        312,
+        "听我说：希望命运的尽头能带来意想不到的改变",
+        "Listen to me: I hope the end of destiny brings the change we seek."
+      ]
+    ],
+    "basis": "出自《崩坏：星穹铁道》，优雅危险的星核猎手，擅长言灵与小提琴，以“听我说”名台词出圈。",
+    "enBasis": "From Honkai: Star Rail; enigmatic Stellaron Hunter known for Spirit Whisper and poise.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E8%8A%99%E5%8D%A1_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)"
+  },
+  {
+    "rawId": 97800000042,
+    "id": 15559361739,
+    "qid": "ACG42",
+    "category": "二游",
+    "work": "《崩坏：星穹铁道》",
+    "name": "三月七",
+    "enName": "March 7th",
+    "title": "星穹列车无名客",
+    "enTitle": "Astral Express Nameless",
+    "place": "星穹列车",
+    "enPlace": "Astral Express",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1720,
+    "occCode": 5,
+    "birthMonth": 24050,
+    "birthDetail": 0,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      116,
+      108,
+      146,
+      null,
+      146,
+      134
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "摄影",
+        151080,
+        120
+      ],
+      [
+        "弓术",
+        563180,
+        156
+      ],
+      [
+        "乐观",
+        2464000,
+        0
+      ],
+      [
+        "幽默感",
+        7136400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想用相机把每一站闪闪发光的风景都拍下来",
+        "I want to snap photos of every sparkling world we visit!"
+      ],
+      [
+        180,
+        "想找回遗失在六相冰里的过去，也要开心活在现在",
+        "I want to uncover my past while enjoying every moment of today."
+      ],
+      [
+        228,
+        "希望能和星穹列车的大家一直开拓到宇宙尽头",
+        "I hope to keep trailblazing with the Astral Express crew forever!"
+      ]
+    ],
+    "basis": "出自《崩坏：星穹铁道》，元气活泼的列车看板娘，爱拍照、爱吐槽，是旅途中的开心果。",
+    "enBasis": "From Honkai: Star Rail; upbeat Astral Express archer and avid photographer.",
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%9C%88%E4%B8%83_(%E5%B4%A9%E5%A3%9E%EF%BC%9A%E6%98%9F%E7%A9%B9%E9%90%B5%E9%81%93)"
+  },
+  {
+    "rawId": 97800000043,
+    "id": 15559361738,
+    "qid": "ACG43",
+    "category": "二游",
+    "work": "《明日方舟》",
+    "name": "银灰",
+    "enName": "SilverAsh",
+    "title": "喀兰贸易董事长",
+    "enTitle": "Karlan Trade CEO",
+    "place": "谢拉格",
+    "enPlace": "Kjerag",
+    "region": "欧洲",
+    "score": 130,
+    "fameRank": 2180,
+    "occCode": 11,
+    "birthMonth": 23929,
+    "birthDetail": 0,
+    "birthDay": 15,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      140,
+      152,
+      98,
+      null,
+      144,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "谋略",
+        104280,
+        144
+      ],
+      [
+        "交易",
+        457620,
+        156
+      ],
+      [
+        "领导力",
+        2063600,
+        168
+      ],
+      [
+        "耐寒",
+        6779200,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在暴风雪中保护好两位妹妹，守住希瓦艾什家",
+        "I want to protect my two sisters through the blizzard and uphold our house."
+      ],
+      [
+        216,
+        "想打破谢拉格的闭塞格局，让故乡在新时代立足",
+        "I want to modernize Kjerag so our homeland can stand strong in a new era."
+      ],
+      [
+        336,
+        "盟友，真银斩已就绪，愿我们的合作双赢长久",
+        "My ally, Truesilver Slash is ready—may our partnership endure."
+      ]
+    ],
+    "basis": "出自《明日方舟》，开服“真银斩”传奇与商业奇才，以冷峻手腕与“盟友”台词深入人心。",
+    "enBasis": "From Arknights; calculating Karlan Trade CEO renowned for Truesilver Slash and grand strategy.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F"
+  },
+  {
+    "rawId": 97800000044,
+    "id": 15559361741,
+    "qid": "ACG44",
+    "category": "二游",
+    "work": "《碧蓝档案》",
+    "name": "小鸟游星野",
+    "enName": "Hoshino Takanashi",
+    "title": "阿拜多斯大叔",
+    "enTitle": "Abydos student council VP",
+    "place": "基沃托斯",
+    "enPlace": "Kivotos",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2020,
+    "occCode": 37,
+    "birthMonth": 24036,
+    "birthDetail": 0,
+    "birthDay": 2,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      144,
+      124,
+      118,
+      null,
+      142,
+      116
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "耐痛",
+        141960,
+        0
+      ],
+      [
+        "冷静",
+        563180,
+        144
+      ],
+      [
+        "照护",
+        1590600,
+        120
+      ],
+      [
+        "垂钓",
+        7554400,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在水族馆里看一整天慢悠悠游来游去的鲸鱼",
+        "I want to spend all day at the aquarium watching whales swim by."
+      ],
+      [
+        180,
+        "呜嘿～大叔我只想在空调房里美美地睡个午觉啊",
+        "Uhe~ This old-timer just wants a cozy nap in the AC."
+      ],
+      [
+        240,
+        "只要我还站在这里，就绝不会让后辈们再独自承担伤痛",
+        "As long as I'm standing, my juniors won't ever shoulder that pain alone."
+      ]
+    ],
+    "basis": "出自《碧蓝档案》，平时自称“大叔”爱摸鱼睡觉、关键时刻独挡千军的阿拜多斯最强前辈。",
+    "enBasis": "From Blue Archive; sleepy self-proclaimed 'old-timer' who fiercely shields her juniors in battle.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%94%9A%E8%97%8D%E6%AA%94%E6%A1%88"
+  },
+  {
+    "rawId": 97800000045,
+    "id": 15559361740,
+    "qid": "ACG45",
+    "category": "二游",
+    "work": "《绝区零》",
+    "name": "星见雅",
+    "enName": "Hoshimi Miyabi",
+    "title": "对空六课课长",
+    "enTitle": "Section 6 Chief",
+    "place": "新艾利都",
+    "enPlace": "New Eridu",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2260,
+    "occCode": 35,
+    "birthMonth": 24029,
+    "birthDetail": 0,
+    "birthDay": 19,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      156,
+      134,
+      112,
+      null,
+      148,
+      120
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        118080,
+        84
+      ],
+      [
+        "专注力",
+        530120,
+        0
+      ],
+      [
+        "爆发力",
+        2351800,
+        0
+      ],
+      [
+        "自律",
+        9386000,
+        96
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想坚持每天挥刀修行，哪怕下雨也要完成今日份锻炼",
+        "I will finish my daily sword training even if it pours rain."
+      ],
+      [
+        192,
+        "以虚狩之刃斩断空洞灾厄，守护新艾利都的安宁",
+        "I will sever Hollow disasters with my blade to protect New Eridu."
+      ],
+      [
+        252,
+        "希望今天修行结束后，能多吃两颗最喜欢的甜瓜",
+        "I hope I get two extra slices of melon after today's training."
+      ]
+    ],
+    "basis": "出自《绝区零》，最年轻的虚狩、对空六课课长，以凌厉拔刀术与“随时随地皆可修行”的呆萌反差闻名。",
+    "enBasis": "From Zenless Zone Zero; youngest Void Hunter combining blinding iaijutsu with quirky training habits.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%B5%95%E5%8D%80%E9%9B%B6"
+  },
+  {
+    "rawId": 97800000046,
+    "id": 15559361743,
+    "qid": "ACG46",
+    "category": "二游",
+    "work": "《鸣潮》",
+    "name": "今汐",
+    "enName": "Jinhsi",
+    "title": "今州令尹",
+    "enTitle": "Jinzhou Magistrate",
+    "place": "今州城",
+    "enPlace": "Jinzhou",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2340,
+    "occCode": 47,
+    "birthMonth": 24040,
+    "birthDetail": 0,
+    "birthDay": 15,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      128,
+      144,
+      118,
+      null,
+      152,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "领导力",
+        122280,
+        144
+      ],
+      [
+        "自律",
+        692520,
+        96
+      ],
+      [
+        "协商",
+        2259400,
+        156
+      ],
+      [
+        "同理心",
+        6520800,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在今州城墙上看看万家灯火与漫天雪色",
+        "I want to watch the warm lantern lights and snowfall over Jinzhou."
+      ],
+      [
+        180,
+        "愿以今州令尹之身，替百姓接下这场关乎存亡的考验",
+        "As Magistrate, I will shoulder this trial for the people of Jinzhou."
+      ],
+      [
+        240,
+        "希望今州岁岁安澜，百姓不必再忧惧鸣式之灾",
+        "I hope Jinzhou enjoys lasting peace, free from the Threnodian's shadow."
+      ]
+    ],
+    "basis": "出自《鸣潮》，温柔端庄却意志如磐的今州令尹，心怀苍生、以岁主共鸣者之力守护今州。",
+    "enBasis": "From Wuthering Waves; graceful yet resolute Magistrate of Jinzhou devoted to her people.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%B3%B4%E6%BD%AE"
+  },
+  {
+    "rawId": 97800000047,
+    "id": 15559361742,
+    "qid": "ACG47",
+    "category": "Galgame",
+    "work": "《Fate/stay night》",
+    "name": "阿尔托莉雅·潘德拉贡",
+    "enName": "Artoria Pendragon",
+    "title": "骑士王",
+    "enTitle": "King of Knights",
+    "place": "冬木市",
+    "enPlace": "Fuyuki City",
+    "region": "欧洲",
+    "score": 168,
+    "fameRank": 520,
+    "occCode": 37,
+    "birthMonth": 23908,
+    "birthDetail": 0,
+    "birthDay": 1,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      158,
+      134,
+      102,
+      null,
+      156,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "武术",
+        93,
+        84
+      ],
+      [
+        "领导力",
+        374,
+        144
+      ],
+      [
+        "自律",
+        1490,
+        0
+      ],
+      [
+        "胆量",
+        3112,
+        0
+      ],
+      [
+        "爆发力",
+        12334,
+        0
+      ],
+      [
+        "消化力",
+        45410,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想握紧手中的剑，成为能带给子民安宁的王",
+        "I want to grip my sword and become a king who brings peace to Britain."
+      ],
+      [
+        216,
+        "试问，你就是我的 Master 吗？",
+        "I ask of you: are you my Master?"
+      ],
+      [
+        336,
+        "希望能再吃一顿士郎亲手做的丰盛家常料理",
+        "I hope to enjoy another hearty homemade meal cooked by Shirou."
+      ]
+    ],
+    "basis": "出自《Fate/stay night》，Galgame 与二次元文化最具代表性的“吾王”Saber，高洁坚毅又热爱美食。",
+    "enBasis": "From Fate/stay night; the iconic King of Knights 'Saber', noble in battle and famously fond of good food.",
+    "source": "https://zh.wikipedia.org/wiki/Saber_(Fate/stay_night)"
+  },
+  {
+    "rawId": 97800000048,
+    "id": 15559361745,
+    "qid": "ACG48",
+    "category": "Galgame",
+    "work": "《命运石之门》",
+    "name": "牧濑红莉栖",
+    "enName": "Kurisu Makise",
+    "title": "天才神经科学家",
+    "enTitle": "neuroscience prodigy",
+    "place": "秋叶原",
+    "enPlace": "Akihabara",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 760,
+    "occCode": 43,
+    "birthMonth": 23982,
+    "birthDetail": 0,
+    "birthDay": 25,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      92,
+      168,
+      114,
+      null,
+      150,
+      112
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "实验设计",
+        78,
+        144
+      ],
+      [
+        "逻辑推理",
+        345,
+        72
+      ],
+      [
+        "抽象思维",
+        1559,
+        96
+      ],
+      [
+        "编程",
+        5284,
+        156
+      ],
+      [
+        "写作",
+        10962,
+        132
+      ],
+      [
+        "冷静",
+        35682,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "希望能写出让父亲也由衷认可的科学论文",
+        "I want to write a paper my father will genuinely be proud of."
+      ],
+      [
+        192,
+        "别叫我助手！不过如果是时间机器实验的话，就勉强帮帮你吧",
+        "Stop calling me Assistant! Fine—I'll help with the time machine experiment."
+      ],
+      [
+        276,
+        "无论跨越哪一条世界线，都希望能与你再次相遇",
+        "No matter which world line we cross, I hope we meet again."
+      ]
+    ],
+    "basis": "出自《命运石之门》，18 岁即在顶级期刊发表论文的傲娇天才科学家，Galgame 界公认神作女主。",
+    "enBasis": "From Steins;Gate; 18-year-old neuroscience prodigy and beloved tsundere co-creator of time leap tech.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%89%A7%E7%80%A8%E7%B4%85%E8%8E%89%E6%A0%96"
+  },
+  {
+    "rawId": 97800000049,
+    "id": 15559361744,
+    "qid": "ACG49",
+    "category": "Galgame",
+    "work": "《CLANNAD》",
+    "name": "古河渚",
+    "enName": "Nagisa Furukawa",
+    "title": "话剧社社长",
+    "enTitle": "drama club founder",
+    "place": "光坂镇",
+    "enPlace": "Hikarizaka",
+    "region": "东亚",
+    "score": 168,
+    "fameRank": 960,
+    "occCode": 0,
+    "birthMonth": 24011,
+    "birthDetail": 0,
+    "birthDay": 24,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      72,
+      108,
+      152,
+      null,
+      138,
+      126
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "同理心",
+        114,
+        0
+      ],
+      [
+        "感染力",
+        408,
+        120
+      ],
+      [
+        "毅力",
+        1001,
+        0
+      ],
+      [
+        "电影表演",
+        4460,
+        180
+      ],
+      [
+        "照护",
+        11312,
+        120
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想和爸爸妈妈一起唱团子大家族的歌",
+        "I want to sing the Dango Daikazoku song with Mom and Dad."
+      ],
+      [
+        192,
+        "想重建学校的话剧社，在舞台上把温暖的故事演给大家看",
+        "I want to revive the drama club and share a warm story on stage."
+      ],
+      [
+        252,
+        "希望这个小小的家庭一直幸福平安地走下去",
+        "I hope our little family stays warm and happy forever."
+      ]
+    ],
+    "basis": "出自《CLANNAD》，体弱却极其坚强的光坂少女，以“团子大家族”与家庭羁绊感动了无数玩家。",
+    "enBasis": "From CLANNAD; gentle yet resilient heroine who embodies family warmth and the Dango Daikazoku.",
+    "source": "https://zh.wikipedia.org/wiki/CLANNAD"
+  },
+  {
+    "rawId": 97800000050,
+    "id": 15559361747,
+    "qid": "ACG50",
+    "category": "Galgame",
+    "work": "《Fate/stay night》",
+    "name": "远坂凛",
+    "enName": "Rin Tohsaka",
+    "title": "宝石魔术师",
+    "enTitle": "jewel magus",
+    "place": "冬木市",
+    "enPlace": "Fuyuki City",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1140,
+    "occCode": 41,
+    "birthMonth": 24013,
+    "birthDetail": 0,
+    "birthDay": 3,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      122,
+      150,
+      118,
+      null,
+      152,
+      96
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "逻辑推理",
+        2266,
+        96
+      ],
+      [
+        "自律",
+        11049,
+        96
+      ],
+      [
+        "厨艺",
+        59952,
+        144
+      ],
+      [
+        "武术",
+        237930,
+        156
+      ],
+      [
+        "首饰制作",
+        958320,
+        168
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想早日成为不负远坂家之名的优秀魔术师",
+        "I want to become a magus worthy of the Tohsaka name."
+      ],
+      [
+        192,
+        "这次圣杯战争绝对不能在关键时刻掉链子！",
+        "I absolutely cannot fumble at the crucial moment in this Holy Grail War!"
+      ],
+      [
+        252,
+        "希望能早点搞懂家里那台该死的蓝光录像机怎么用",
+        "I hope I finally figure out how to operate this cursed Blu-ray recorder."
+      ]
+    ],
+    "basis": "出自《Fate/stay night》，才貌双全的优等生兼宝石魔术师，傲娇属性与关键时刻掉链子的反差极具魅力。",
+    "enBasis": "From Fate/stay night; brilliant jewel magus famous for elegance, sharp wits, and tech-illiteracy.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%81%A0%E5%9D%82%E5%87%9B"
+  },
+  {
+    "rawId": 97800000051,
+    "id": 15559361746,
+    "qid": "ACG51",
+    "category": "Galgame",
+    "work": "《命运石之门》",
+    "name": "冈部伦太郎",
+    "enName": "Rintaro Okabe",
+    "title": "疯狂科学家·凤凰院凶真",
+    "enTitle": "mad scientist",
+    "place": "秋叶原",
+    "enPlace": "Akihabara",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1210,
+    "occCode": 30,
+    "birthMonth": 23987,
+    "birthDetail": 0,
+    "birthDay": 14,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      94,
+      144,
+      96,
+      null,
+      114,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "抗压力",
+        2079,
+        0
+      ],
+      [
+        "毅力",
+        9738,
+        0
+      ],
+      [
+        "实验设计",
+        44592,
+        180
+      ],
+      [
+        "领导力",
+        252420,
+        168
+      ],
+      [
+        "幽默感",
+        924000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在秋叶原建一间只属于伙伴们的秘密未来道具研究所",
+        "I want to build a secret Future Gadget Lab in Akihabara with my friends."
+      ],
+      [
+        204,
+        "欺骗最初的自己，欺骗世界，抵达那条谁也不必牺牲的命运石之门",
+        "Deceive myself, deceive the world, and reach the Steins Gate!"
+      ],
+      [
+        276,
+        "El Psy Kongroo——希望研究所的笑声永远不会停下",
+        "El Psy Kongroo—may the laughter in the lab never fade."
+      ]
+    ],
+    "basis": "出自《命运石之门》，嘴上中二自称“凤凰院凶真”，内心却独自背负无数世界线苦痛守护伙伴。",
+    "enBasis": "From Steins;Gate; self-styled mad scientist 'Hououin Kyouma' who braves countless timelines for his friends.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%91%BD%E9%81%8B%E7%9F%B3%E4%B9%8B%E9%96%80"
+  },
+  {
+    "rawId": 97800000052,
+    "id": 15559361749,
+    "qid": "ACG52",
+    "category": "Galgame",
+    "work": "《千恋＊万花》",
+    "name": "丛雨",
+    "enName": "Murasame",
+    "title": "丛雨丸管理者",
+    "enTitle": "blade guardian spirit",
+    "place": "穗织镇",
+    "enPlace": "Hoori Town",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1660,
+    "occCode": 35,
+    "birthMonth": 23958,
+    "birthDetail": 0,
+    "birthDay": 29,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      126,
+      128,
+      134,
+      null,
+      152,
+      124
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "长期记忆",
+        1870,
+        0
+      ],
+      [
+        "武术",
+        8180,
+        120
+      ],
+      [
+        "幽默感",
+        48432,
+        0
+      ],
+      [
+        "同理心",
+        182070,
+        0
+      ],
+      [
+        "乐观",
+        1088560,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在穗织的温泉街上吃遍所有甜甜的点心",
+        "I want to try every sweet treat along Hoori's hot-spring street."
+      ],
+      [
+        216,
+        "幼刀可是很可靠的，主人有什么烦恼就尽管交给吾辈吧",
+        "I may look small, Master, but you can rely on me whenever trouble strikes!"
+      ],
+      [
+        312,
+        "不再只是刀中的影子，想作为真正活着的人陪在你身旁",
+        "No longer just a spirit of the blade—I want to walk beside you for real."
+      ]
+    ],
+    "basis": "出自柚子社《千恋＊万花》，中文 Galgame 圈国民级人气角色“丛雨”，古风自称“吾辈”且元气可爱。",
+    "enBasis": "From Senren * Banka; spirited guardian of the Murasame blade and fan-favorite Yuzusoft heroine.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+  },
+  {
+    "rawId": 97800000053,
+    "id": 15559361748,
+    "qid": "ACG53",
+    "category": "Galgame",
+    "work": "《白色相簿2》",
+    "name": "冬马和纱",
+    "enName": "Kazusa Touma",
+    "title": "天才钢琴家",
+    "enTitle": "concert pianist",
+    "place": "峰城大附属",
+    "enPlace": "Hojo High",
+    "region": "东亚",
+    "score": 152,
+    "fameRank": 1460,
+    "occCode": 38,
+    "birthMonth": 24004,
+    "birthDetail": 0,
+    "birthDay": 28,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      98,
+      132,
+      86,
+      null,
+      150,
+      88
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "乐器演奏",
+        1323,
+        72
+      ],
+      [
+        "音高辨识",
+        10241,
+        0
+      ],
+      [
+        "和声感",
+        40752,
+        0
+      ],
+      [
+        "作曲",
+        229110,
+        144
+      ],
+      [
+        "专注力",
+        945120,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想弹出一曲只属于自己、不再活在母亲阴影下的钢琴曲",
+        "I want to play piano music that belongs to me alone."
+      ],
+      [
+        192,
+        "为什么你会这么熟练啊……明明是我先来的",
+        "Why are you so used to this... when I was the one who came first?"
+      ],
+      [
+        264,
+        "希望这个冬天降雪的时候，不用再独自坐在琴房里",
+        "I hope when winter snows fall, I won't have to sit alone in the music room."
+      ]
+    ],
+    "basis": "出自《白色相簿2》，孤高却深情的天才钢琴少女，“白学”经典名台词的核心主角之一。",
+    "enBasis": "From White Album 2; fiercely devoted piano prodigy at the heart of visual novel's most famous love triangle.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E7%9B%B8%E7%B0%BF2"
+  },
+  {
+    "rawId": 97800000054,
+    "id": 15559361751,
+    "qid": "ACG54",
+    "category": "Galgame",
+    "work": "《月姬》",
+    "name": "爱尔奎特·布伦史塔德",
+    "enName": "Arcueid Brunestud",
+    "title": "真祖公主",
+    "enTitle": "True Ancestor princess",
+    "place": "三咲市",
+    "enPlace": "Misaki Town",
+    "region": "欧洲",
+    "score": 152,
+    "fameRank": 1560,
+    "occCode": 39,
+    "birthMonth": 23891,
+    "birthDetail": 0,
+    "birthDay": 25,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      168,
+      128,
+      134,
+      null,
+      158,
+      128
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "爆发力",
+        1831,
+        0
+      ],
+      [
+        "愈合力",
+        7002,
+        0
+      ],
+      [
+        "耐力",
+        51168,
+        0
+      ],
+      [
+        "好奇心",
+        231630,
+        0
+      ],
+      [
+        "乐观",
+        1058640,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想去人类的游乐园和商业街，看看外面的世界有多好玩",
+        "I want to visit human amusement parks and see how fun the outside world is."
+      ],
+      [
+        216,
+        "把我分成十七块的家伙，可得好好负起责任来呀",
+        "You'd better take full responsibility for what you did to me!"
+      ],
+      [
+        348,
+        "希望能像普通恋人一样，在满月之下笑着度过平凡夜晚",
+        "I hope to spend an ordinary, smiling night together beneath the full moon."
+      ]
+    ],
+    "basis": "出自型月《月姬》，天真烂漫又战力爆表的真祖之公主，型月世界观的原点级女主。",
+    "enBasis": "From Tsukihime; cheerful yet overwhelmingly powerful True Ancestor princess and Type-Moon icon.",
+    "source": "https://zh.wikipedia.org/wiki/%E6%9C%88%E5%A7%AC"
+  },
+  {
+    "rawId": 97800000055,
+    "id": 15559361750,
+    "qid": "ACG55",
+    "category": "Galgame",
+    "work": "《Fate/stay night》",
+    "name": "卫宫士郎",
+    "enName": "Shirou Emiya",
+    "title": "正义的伙伴",
+    "enTitle": "ally of justice",
+    "place": "冬木市",
+    "enPlace": "Fuyuki City",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1580,
+    "occCode": 30,
+    "birthMonth": 24021,
+    "birthDetail": 0,
+    "birthDay": 20,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 0,
+    "stats": [
+      128,
+      118,
+      108,
+      null,
+      116,
+      104
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "厨艺",
+        108720,
+        108
+      ],
+      [
+        "修补",
+        714560,
+        96
+      ],
+      [
+        "弓术",
+        2481600,
+        144
+      ],
+      [
+        "毅力",
+        9021200,
+        0
+      ],
+      [
+        "锻造",
+        16929000,
+        168
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想继承切嗣的梦想，成为能拯救所有人的正义伙伴",
+        "I want to inherit Kiritsugu's dream and become a hero of justice."
+      ],
+      [
+        192,
+        "就算理想是借来的，我也不后悔走上这条路",
+        "Even if this ideal is borrowed, I won't regret walking this path."
+      ],
+      [
+        252,
+        "今天晚饭做什么好呢，得让大家都吃得饱饱的",
+        "What should I cook for dinner tonight so everyone eats their fill?"
+      ]
+    ],
+    "basis": "出自《Fate/stay night》，“冬木核弹级厨艺”与“正义的伙伴”执念兼具的经典 Galgame 男主。",
+    "enBasis": "From Fate/stay night; determined 'ally of justice' equally legendary for sword projection and home cooking.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%A1%9B%E5%AE%AE%E5%A3%AB%E9%83%8E"
+  },
+  {
+    "rawId": 97800000056,
+    "id": 15559361753,
+    "qid": "ACG56",
+    "category": "Galgame",
+    "work": "《白色相簿2》",
+    "name": "小木曾雪菜",
+    "enName": "Setsuna Ogiso",
+    "title": "学园歌姬",
+    "enTitle": "campus vocalist",
+    "place": "峰城大附属",
+    "enPlace": "Hojo High",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 1840,
+    "occCode": 54,
+    "birthMonth": 24001,
+    "birthDetail": 0,
+    "birthDay": 14,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      96,
+      128,
+      98,
+      null,
+      152,
+      92
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "歌唱",
+        96000,
+        96
+      ],
+      [
+        "感染力",
+        573620,
+        120
+      ],
+      [
+        "情绪感知",
+        1729200,
+        0
+      ],
+      [
+        "合作性",
+        9492400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在学园祭的舞台上，和最好的朋友们一起放声歌唱",
+        "I want to sing my heart out on the school festival stage with my best friends."
+      ],
+      [
+        192,
+        "希望三个人在一起的这份时光，能一直不要结束",
+        "I hope this time with the three of us together never has to end."
+      ],
+      [
+        264,
+        "想唱完那首届不到的恋，再勇敢面对自己的心意",
+        "I want to sing Todokanai Koi to the end and face my feelings bravely."
+      ]
+    ],
+    "basis": "出自《白色相簿2》，歌声动人、渴望留住三人羁绊的峰城大小姐，“白学”另一位灵魂女主。",
+    "enBasis": "From White Album 2; charismatic campus vocalist longing to preserve a fragile bond.",
+    "source": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E7%9B%B8%E7%B0%BF2"
+  },
+  {
+    "rawId": 97800000057,
+    "id": 15559361752,
+    "qid": "ACG57",
+    "category": "Galgame",
+    "work": "《千恋＊万花》",
+    "name": "朝武芳乃",
+    "enName": "Yoshino Tomotake",
+    "title": "穗织巫女",
+    "enTitle": "Hoori shrine maiden",
+    "place": "穗织镇",
+    "enPlace": "Hoori Town",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2420,
+    "occCode": 52,
+    "birthMonth": 24015,
+    "birthDetail": 0,
+    "birthDay": 10,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      108,
+      128,
+      122,
+      null,
+      148,
+      118
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "自律",
+        139800,
+        96
+      ],
+      [
+        "照护",
+        422240,
+        120
+      ],
+      [
+        "厨艺",
+        2574000,
+        144
+      ],
+      [
+        "细心",
+        8162400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想做好穗织神社的每一项仪式，不辜负大家的期待",
+        "I want to fulfill every shrine duty well and live up to everyone's trust."
+      ],
+      [
+        192,
+        "希望能早日解开穗织的诅咒，再卸下重担松一口气",
+        "I hope we lift Hoori's curse soon so I can finally breathe easy."
+      ],
+      [
+        252,
+        "偶尔也想不再端着架子，开开心心去吃顿喜欢的甜点",
+        "Now and then I want to drop the formality and enjoy my favorite sweets."
+      ]
+    ],
+    "basis": "出自柚子社《千恋＊万花》，认真负责又爱逞强害羞的穗织神社巫女，外冷内热的经典形象。",
+    "enBasis": "From Senren * Banka; dutiful shrine maiden hiding a sweet, easily flustered heart.",
+    "source": "https://zh.wikipedia.org/wiki/%E5%8D%83%E6%88%80%EF%BC%8A%E8%90%AC%E8%8A%B1"
+  },
+  {
+    "rawId": 97800000058,
+    "id": 15559361755,
+    "qid": "ACG58",
+    "category": "Galgame",
+    "work": "《Summer Pockets》",
+    "name": "鸣濑白羽",
+    "enName": "Shiroha Naruse",
+    "title": "鸟白岛少女",
+    "enTitle": "Torishirojima heroine",
+    "place": "鸟白岛",
+    "enPlace": "Torishirojima",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2320,
+    "occCode": 50,
+    "birthMonth": 24029,
+    "birthDetail": 0,
+    "birthDay": 18,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      94,
+      122,
+      118,
+      null,
+      148,
+      108
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "预判",
+        147000,
+        144
+      ],
+      [
+        "厨艺",
+        469800,
+        132
+      ],
+      [
+        "游泳",
+        2389200,
+        120
+      ],
+      [
+        "细心",
+        8276400,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想在夏天的泳池边，安静吃一根西瓜味冰棒",
+        "I want to sit quietly by the summer pool with a watermelon popsicle."
+      ],
+      [
+        192,
+        "不想再让预知带来的不安伤害到身边重要的人",
+        "I don't want the unease of my visions to hurt anyone I care about."
+      ],
+      [
+        252,
+        "希望这个盛夏的记忆，能像耀眼的海风一样永远留存",
+        "I hope the memories of this summer shine on forever like the sea breeze."
+      ]
+    ],
+    "basis": "出自 Key 社《Summer Pockets》，外表冷淡实则呆萌怕生的鸟白岛少女，承载着盛夏与亲情的奇迹。",
+    "enBasis": "From Summer Pockets; shy Torishirojima girl at the center of Key's poignant summer tale.",
+    "source": "https://zh.wikipedia.org/wiki/Summer_Pockets"
+  },
+  {
+    "rawId": 97800000059,
+    "id": 15559361754,
+    "qid": "ACG59",
+    "category": "Galgame",
+    "work": "《近月少女的礼仪》",
+    "name": "樱小路露娜",
+    "enName": "Luna Sakurakouji",
+    "title": "天才服装设计师",
+    "enTitle": "fashion designer",
+    "place": "菲利亚学院",
+    "enPlace": "Philia Academy",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2120,
+    "occCode": 25,
+    "birthMonth": 24015,
+    "birthDetail": 0,
+    "birthDay": 22,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      92,
+      146,
+      112,
+      null,
+      156,
+      114
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "审美力",
+        95520,
+        0
+      ],
+      [
+        "缝纫",
+        733700,
+        108
+      ],
+      [
+        "装饰设计",
+        2512400,
+        132
+      ],
+      [
+        "领导力",
+        5548000,
+        168
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想设计出让世界惊艳的礼服，证明自己的才华",
+        "I want to design gowns that dazzle the world and prove my talent."
+      ],
+      [
+        192,
+        "想带着亲手挑选的女仆，一起在时尚界杀出一条路",
+        "I want to conquer the fashion world alongside my handpicked maid."
+      ],
+      [
+        252,
+        "希望能和真正懂我的人，把彼此的梦都缝进未来里",
+        "I hope to stitch a shared future with the one who truly understands me."
+      ]
+    ],
+    "basis": "出自《近月少女的礼仪》，才华横溢又毒舌傲娇的“露娜大人”，中文 Galgame 圈长盛不衰的人气王。",
+    "enBasis": "From Tsuki ni Yorisou Otome no Sahou; sharp-tongued fashion prodigy and perennial fan favorite.",
+    "source": "https://zh.wikipedia.org/wiki/%E8%BF%91%E6%9C%88%E5%B0%91%E5%A5%B3%E7%9A%84%E7%A6%AE%E5%84%80"
+  },
+  {
+    "rawId": 97800000060,
+    "id": 15559361757,
+    "qid": "ACG60",
+    "category": "Galgame",
+    "work": "《魔法使之夜》",
+    "name": "苍崎青子",
+    "enName": "Aoko Aozaki",
+    "title": "第五魔法使",
+    "enTitle": "Fifth Magician",
+    "place": "三咲市",
+    "enPlace": "Misaki Town",
+    "region": "东亚",
+    "score": 130,
+    "fameRank": 2280,
+    "occCode": 41,
+    "birthMonth": 23994,
+    "birthDetail": 0,
+    "birthDay": 7,
+    "deathMonth": null,
+    "deathDetail": 0,
+    "female": 1,
+    "stats": [
+      132,
+      142,
+      124,
+      null,
+      148,
+      122
+    ],
+    "changes": [],
+    "talents": [
+      [
+        "爆发力",
+        101520,
+        144
+      ],
+      [
+        "胆量",
+        553320,
+        0
+      ],
+      [
+        "领导力",
+        2219800,
+        156
+      ],
+      [
+        "好胜心",
+        7714000,
+        0
+      ]
+    ],
+    "wishes": [
+      [
+        72,
+        "想活得自由洒脱，绝不被古板的魔术家规束缚",
+        "I want to live freely without stuffy magecraft rules tying me down."
+      ],
+      [
+        192,
+        "哪怕是刚入门的魔法使，也要用最直接的魔弹轰开前路",
+        "Even as a rookie magician, I'll blast my own path forward!"
+      ],
+      [
+        264,
+        "希望能沿着星辰运转的方向，一路飒爽地旅行到世界尽头",
+        "I hope to travel boldly to the ends of the earth following the stars."
+      ]
+    ],
+    "basis": "出自型月《魔法使之夜》，飒爽直率的第五魔法使，以破坏力惊人的魔弹与自由灵魂著称。",
+    "enBasis": "From Witch on the Holy Night; spirited Fifth Magician known for explosive magic and fierce independence.",
+    "source": "https://zh.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E4%BD%BF%E4%B9%8B%E5%A4%9C"
+  }
+]
