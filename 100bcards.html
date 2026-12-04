@@ -2115,6 +2115,8 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
         if (!object(entry) || ids.has(entry.id)) continue;
         const card = normalizeCard(entry, abilityIndex);
         if (card === null) continue;
+        if (typeof entry.owned === 'boolean') card.owned = entry.owned;
+        if (typeof entry.fav === 'boolean') card.fav = entry.fav;
         cards.push(card);
         ids.add(card.id);
         if (cards.length === MAX_CARDS) break;
@@ -10670,10 +10672,11 @@ function advanceDrama(state,person,queue){
 }
 
 const STORE='human-archive-pixel-2';
-const saveListeners=new Set();
+const saveListeners=new Set(),reloadListeners=new Set();
 let storageIssue=false;
 let hadArchiveSave=false;
 let saveRaw=null;
+let archiveNeedsRepair=false;
 let archiveStale=false,reloadWhenVisible=false,archiveReloading=false,archiveWatchReady=false;
 function validKey(key,registry=customCards){
   if(typeof key!=='string'||!/^\d{1,12}:\d{1,4}$/.test(key))return false;
@@ -10708,7 +10711,17 @@ function load(rawSave,registry=customCards){
     const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(key=>validKey(key,registry)))]:[];
     const nativeKeys=keys.filter(key=>!isCustomKey(key));
     const present=new Set(keys);
-    const favorites=Array.isArray(raw.favorites)?[...new Set(raw.favorites.filter(key=>present.has(key)))]:[];
+    const favorites=new Set(Array.isArray(raw.favorites)?raw.favorites.filter(key=>present.has(key)):[]);
+    if(!checking&&Array.isArray(raw.keys)){
+      for(const card of registry.values()){
+        const key=`${card.id}:${card.age}`;
+        if(card.owned===true&&!present.has(key)){
+          keys.push(key);present.add(key);archiveNeedsRepair=true;
+          if(card.fav===true)favorites.add(key);
+        }
+        if(card.owned!==present.has(key)||card.fav===undefined)archiveNeedsRepair=true;
+      }
+    }
     const validWish=id=>Number.isInteger(id)&&id>=0&&id<WISH_BY_ID.length;
     const cardWishes=Object.fromEntries(Object.entries(raw.cardWishes??{}).filter(([key,id])=>present.has(key)&&validWish(id)&&id>0));
     const wishHistory=Array.isArray(raw.wishHistory)?raw.wishHistory.slice(-RECENT_WISH_LIMIT).map(id=>validWish(id)?id:0):
@@ -10744,7 +10757,7 @@ function load(rawSave,registry=customCards){
       }
     }
     if(!checking)hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
-    return {keys,favorites,wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,nativeKeys),pitySR:readPity(raw.pitySR,.5,nativeKeys),urPity};
+    return {keys,favorites:[...favorites],wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,nativeKeys),pitySR:readPity(raw.pitySR,.5,nativeKeys),urPity};
   }catch(error){
     if(checking)throw error;
     storageIssue=true;
@@ -10764,7 +10777,7 @@ function notifySaved(value){
 }
 function storeSave(){
   try{
-    if(!writeArchiveEntries([[STORE,JSON.stringify(save)]]))return false;
+    if(!persistArchive(save))return false;
     storageIssue=false;
   }
   catch{storageIssue=true;return false;}
@@ -13120,6 +13133,7 @@ function openDialog(title,html,back=null){
     sfx('sheet');
   }
   dialog.scrollTop=0;
+  dialog.dispatchEvent(new Event('hb-dialog-open'));
 }
 function rankPanel(tier,value,place){
   const rarity=RARITIES[tier];
@@ -14660,6 +14674,7 @@ function validateArchive(raw,registry){
 function reloadArchive(){
   if(archiveReloading)return;
   archiveReloading=true;
+  for(const listener of reloadListeners){try{listener();}catch{}}
   location.reload();
 }
 function showStaleArchive(){
@@ -14670,7 +14685,9 @@ function showStaleArchive(){
   const en=LANG==='en';
   dialog.lang=LANG;
   byId('hb-stale-title').textContent=en?'Save updated in another tab':'存档已在其他标签页更新';
-  byId('hb-stale-detail').textContent=en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
+  byId('hb-stale-detail').textContent=byId('hb-editor')
+    ?en?'Reload to continue. Your workshop draft will be kept in this tab.':'刷新后可继续编辑，工坊草稿会保留在此标签页。'
+    :en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
   byId('hb-stale-reload').textContent=en?'Reload':'刷新';
   dialog.showModal();
 }
@@ -14701,31 +14718,67 @@ function watchArchive(){
   document.addEventListener('visibilitychange',isStale);
   addEventListener('pageshow',event=>{if(event.persisted)isStale();});
   archiveWatchReady=true;
-  isStale();
+  if(!isStale()&&archiveNeedsRepair)storeSave();
 }
 function writeArchiveEntries(entries){
   if(isStale())return false;
   const written=[];
+  const expected=new Map([[STORE,saveRaw],[CUSTOM_STORE,customRaw]]);
+  let conflict=false,failed=false;
   try{
     for(const [key,value] of entries){
       const old=localStorage.getItem(key);
+      if(expected.has(key)&&old!==expected.get(key)){conflict=true;break;}
       if(old===value)continue;
       localStorage.setItem(key,value);
-      written.push([key,old]);
+      written.push([key,old,value]);
+      if(expected.has(key))expected.set(key,value);
     }
-  }catch{
+    if(!conflict)conflict=[...expected].some(([key,value])=>localStorage.getItem(key)!==value);
+  }catch{failed=true;}
+  if(conflict||failed){
     let restored=true;
-    for(const [key,old] of written.reverse()){
-      try{if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);}
+    for(const [key,old,value] of written.reverse()){
+      try{
+        // Leave a newer value from another tab in place.
+        if(localStorage.getItem(key)!==value){conflict=true;continue;}
+        if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);
+      }
       catch{restored=false;}
     }
+    if(conflict){markArchiveStale();isStale();}
     if(!restored)throw customError('保存失败，浏览器也未能恢复旧数据。','Storage write and rollback both failed.');
+    if(!failed)return false;
     throw customError('写入失败，请检查浏览器存储空间或设置。','Could not write to browser storage. Check its settings or free space.');
   }
   for(const [key,value] of entries){
     if(key===STORE)saveRaw=value;
     if(key===CUSTOM_STORE)customRaw=value;
   }
+  return true;
+}
+function registryWithOwnership(archive,registry){
+  const keys=new Set(archive.keys),favorites=new Set(archive.favorites);
+  return [...registry.values()].map(card=>{
+    const key=`${card.id}:${card.age}`,owned=keys.has(key);
+    const fav=owned&&favorites.has(key);
+    return card.owned===owned&&card.fav===fav?card:{...card,owned,fav};
+  });
+}
+function persistArchive(archive,registry=customCards,nextId=nextCustomId){
+  const cards=registryWithOwnership(archive,registry),entries=[];
+  const registryChanged=registry!==customCards||cards.some(card=>customCards.get(card.id)!==card);
+  if(registryChanged){
+    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId})]);
+  }
+  entries.push([STORE,JSON.stringify(archive)]);
+  if(!writeArchiveEntries(entries))return false;
+  if(registryChanged){
+    customCards.clear();
+    for(const card of cards)customCards.set(card.id,card);
+  }
+  nextCustomId=nextId;
+  archiveNeedsRepair=false;
   return true;
 }
 function replaceSave(raw,{custom,language}={}){
@@ -14739,7 +14792,6 @@ function replaceSave(raw,{custom,language}={}){
     const {cards}=customCore.normalizeRegistry(custom,ABILITY_INDEX_BY_NAME);
     if(cards.length!==custom.cards.length)throw badBackup();
     registry=new Map(cards.map(card=>[card.id,card]));
-    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom.nextId??nextCustomId)})]);
   }
   if(language!==undefined){
     if(typeof language!=='string'||!/^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(language))throw badBackup();
@@ -14747,6 +14799,10 @@ function replaceSave(raw,{custom,language}={}){
   }
   let loaded;
   try{loaded=load(copy,registry);}catch{throw badBackup();}
+  const cards=registryWithOwnership(loaded,registry);
+  if(custom!==undefined||cards.some(card=>customCards.get(card.id)!==card)){
+    entries.unshift([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom?.nextId??nextCustomId)})]);
+  }
   entries.push([STORE,stored]);
   if(!writeArchiveEntries(entries))throw staleArchiveError();
   notifySaved(loaded);
@@ -14767,10 +14823,8 @@ function commitCustom(id,card){
   if(card)registry.set(id,card);else registry.delete(id);
   const key=card?`${id}:${card.age}`:null;
   const nextSave=migrateCustomKeys(id,key),nextId=Math.max(nextCustomId,id+1);
-  const data=JSON.stringify({v:1,cards:[...registry.values()],nextId});
-  if(!writeArchiveEntries([[CUSTOM_STORE,data],[STORE,JSON.stringify(nextSave)]]))return false;
-  if(card)customCards.set(id,card);else customCards.delete(id);
-  nextCustomId=nextId;save=nextSave;storageIssue=false;
+  if(!persistArchive(nextSave,registry,nextId))return false;
+  save=nextSave;storageIssue=false;
   for(const cache of [binderStats,portraitCache]){
     for(const cachedKey of cache.keys())if(idFromKey(cachedKey)===id)cache.delete(cachedKey);
   }
@@ -14866,6 +14920,11 @@ shareButton.insertAdjacentHTML('afterend','<button type="button" id="hb-edit-car
 window.HB=Object.freeze({
   version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,exportBackup,summarizeSave,
   isStale,getInitialMarket:()=>structuredClone(initialMarket),
+  onBeforeReload(cb){
+    if(typeof cb!=='function')throw new TypeError('onBeforeReload requires a function');
+    reloadListeners.add(cb);
+    return ()=>reloadListeners.delete(cb);
+  },
   onSave(cb){
     if(typeof cb!=='function')throw new TypeError('onSave requires a function');
     saveListeners.add(cb);
@@ -15024,6 +15083,32 @@ const HB = window.HB;
 const tiers = ['N', 'R', 'SR', 'SSR', 'UR'];
 const maxCodeFileBytes = 180 * 1024;
 const maxBackupFileBytes = 42 * 1024 * 1024;
+const draftKey = '100b-workshop-draft-v1';
+let activeDraft;
+
+function readDraft() {
+  try {
+    const draft = JSON.parse(window.sessionStorage.getItem(draftKey));
+    if (draft?.fields && Array.isArray(draft.tags)) return draft;
+  } catch { /* Storage can be unavailable or contain an unreadable draft. */ }
+}
+
+function writeDraft(draft) {
+  try {
+    window.sessionStorage.setItem(draftKey, JSON.stringify(draft));
+  } catch {
+    try {
+      const { source, ...artwork } = draft.artwork;
+      window.sessionStorage.setItem(draftKey, JSON.stringify({ ...draft, artwork }));
+    } catch { /* Keep editing even when session storage is full or disabled. */ }
+  }
+}
+
+function discardDraft() {
+  activeDraft?.stop();
+  activeDraft = undefined;
+  try { window.sessionStorage.removeItem(draftKey); } catch { /* Storage is disabled. */ }
+}
 const chinese = () => HB.language().startsWith('zh');
 const tr = (zh, en) => chinese() ? zh : en;
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch =>
@@ -15181,19 +15266,20 @@ function bindScores(form) {
   for (const row of rows) {
     const range = row.querySelector('input[type=range]');
     const number = row.querySelector('input[type=number]');
-    update(row, range.valueAsNumber);
-    range.addEventListener('input', () => {
-      number.value = range.value;
-      update(row, range.valueAsNumber);
-    });
-    number.addEventListener('input', () => {
+    const updateFromNumber = () => {
       if (number.validity.valid) {
         range.value = number.value;
         update(row, number.valueAsNumber);
       } else {
         row.querySelector('output').textContent = '0–199';
       }
+    };
+    updateFromNumber();
+    range.addEventListener('input', () => {
+      number.value = range.value;
+      update(row, range.valueAsNumber);
     });
+    number.addEventListener('input', updateFromNumber);
   }
   action(form, 'random').addEventListener('click', () => {
     for (const row of rows) {
@@ -15204,7 +15290,7 @@ function bindScores(form) {
   });
 }
 
-function bindTalents(form, existing) {
+function bindTalents(form, existing, draftChanged) {
   const choices = form.querySelector('#hb-talent-choices');
   const selected = form.querySelector('#hb-talents');
   const search = form.querySelector('#hb-talent-search');
@@ -15240,6 +15326,7 @@ function bindTalents(form, existing) {
     const item = event.target.closest('[data-talent-add]');
     if (!item || tags.size >= 9) return;
     tags.set(item.dataset.talentAdd, 0);
+    draftChanged();
     paintChoices();
     paintSelected();
     search.focus();
@@ -15247,11 +15334,13 @@ function bindTalents(form, existing) {
   selected.addEventListener('change', event => {
     const name = event.target.dataset.talentTier;
     if (name) tags.set(name, Number(event.target.value));
+    draftChanged();
   });
   selected.addEventListener('click', event => {
     const item = event.target.closest('[data-talent-remove]');
     if (!item) return;
     tags.delete(item.dataset.talentRemove);
+    draftChanged();
     paintChoices();
     paintSelected();
     search.focus();
@@ -15261,7 +15350,7 @@ function bindTalents(form, existing) {
   return tags;
 }
 
-function bindArtwork(form, savedImage) {
+function bindArtwork(form, savedImage, draftChanged, restored) {
   const controls = form.querySelector('.hb-image-controls');
   const drop = controls.querySelector('#hb-crop');
   const crop = controls.querySelector('#hb-crop-preview');
@@ -15280,6 +15369,9 @@ function bindArtwork(form, savedImage) {
   let panX = 0;
   let panY = 0;
   let drag = null;
+  let sourceData = restored?.source;
+  let resultImage;
+  let lastResult = savedImage;
 
   function paint() {
     const pixelMode = fields.imageMode.value === 'pixel';
@@ -15304,9 +15396,9 @@ function bindArtwork(form, savedImage) {
 
     preview.classList.toggle('hb-pixel-art', pixelMode);
     if (pixelMode) {
-      if (!changed && savedImage?.mode === 'pixel') {
+      if (!changed && resultImage && savedImage?.mode === 'pixel') {
         pixelContext.clearRect(0, 0, pixel.width, pixel.height);
-        pixelContext.drawImage(original, 0, 0);
+        pixelContext.drawImage(resultImage, 0, 0);
       } else {
         const { data } = cropContext.getImageData(0, 0, crop.width, crop.height);
         const output = pixelate(data, crop.width, crop.height, {
@@ -15323,11 +15415,12 @@ function bindArtwork(form, savedImage) {
       preview.height = crop.height;
       previewContext.fillStyle = '#2a2740';
       previewContext.fillRect(0, 0, preview.width, preview.height);
-      previewContext.drawImage(crop, 0, 0);
+      previewContext.drawImage(!changed && resultImage ? resultImage : crop, 0, 0);
     }
   }
 
   function queuePaint() {
+    draftChanged();
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
@@ -15344,7 +15437,7 @@ function bindArtwork(form, savedImage) {
     else drop.removeAttribute('aria-describedby');
   }
 
-  async function loadImage(source, isNew) {
+  async function loadImage(source, isNew, cropState) {
     const current = ++loadNumber;
     const mime = source instanceof Blob ? source.type : '';
     if (isNew && mime && (!mime.startsWith('image/') || mime === 'image/svg+xml')) {
@@ -15358,16 +15451,30 @@ function bindArtwork(form, savedImage) {
       const image = new Image();
       image.src = url;
       await image.decode();
+      let result = !isNew ? image : null;
+      if (cropState && savedImage) {
+        result = new Image();
+        result.src = savedImage.data;
+        await result.decode();
+      }
       if (loadNumber !== current) return;
       original = image;
-      fields.zoom.value = '1';
-      panX = panY = 0;
-      changed = isNew;
+      resultImage = result;
+      fields.zoom.value = cropState?.zoom ?? '1';
+      panX = cropState?.panX ?? 0;
+      panY = cropState?.panY ?? 0;
+      changed = isNew || !savedImage;
+      sourceData = cropState ? source : undefined;
       updateCropControls();
       tell(controls, '');
       queuePaint();
     } catch {
       if (loadNumber === current) {
+        if (cropState && savedImage) {
+          sourceData = undefined;
+          void loadImage(savedImage.data, false);
+          return;
+        }
         tell(controls, tr('无法读取这张图片。', 'Could not read this image.'), true);
       }
     } finally {
@@ -15439,13 +15546,21 @@ function bindArtwork(form, savedImage) {
     loading = false;
     original = null;
     savedImage = null;
+    lastResult = null;
+    resultImage = null;
+    sourceData = undefined;
+    draftChanged();
     updateCropControls();
     tell(controls, '');
   });
-  if (savedImage) void loadImage(savedImage.data, false);
+  paint();
+  if (sourceData) {
+    void loadImage(sourceData, false, { ...restored, zoom: fields.zoom.value });
+  } else if (savedImage) {
+    void loadImage(savedImage.data, false);
+  }
 
-  return () => {
-    if (loading) throw new Error(tr('图片正在读取，请稍后重试。', 'The image is loading. Try again in a moment.'));
+  function read() {
     if (!changed) return savedImage;
     if (!original) return null;
     if (frame) {
@@ -15466,24 +15581,92 @@ function bindArtwork(form, savedImage) {
       throw new Error(tr('无法将图片编码到 80 KB 以内。', 'Could not encode the image within 80 KB.'));
     }
     return { mode, data };
+  }
+
+  return {
+    read() {
+      if (loading) throw new Error(tr('图片正在读取，请稍后重试。', 'The image is loading. Try again in a moment.'));
+      return read();
+    },
+    draft() {
+      try { lastResult = read(); } catch { /* Keep the last usable result. */ }
+      if (original && changed && sourceData === undefined) {
+        try {
+          const resized = document.createElement('canvas');
+          const scale = Math.min(1, 1024 / Math.max(original.naturalWidth, original.naturalHeight));
+          resized.width = Math.max(1, Math.round(original.naturalWidth * scale));
+          resized.height = Math.max(1, Math.round(original.naturalHeight * scale));
+          const context = resized.getContext('2d');
+          context.fillStyle = '#2a2740';
+          context.fillRect(0, 0, resized.width, resized.height);
+          context.drawImage(original, 0, 0, resized.width, resized.height);
+          sourceData = resized.toDataURL('image/jpeg', .85);
+        } catch { sourceData = null; }
+      }
+      return { image: lastResult, source: sourceData, panX: original ? panX : restored?.panX, panY: original ? panY : restored?.panY };
+    },
   };
 }
 
-function openEditor(id) {
-  const existing = id ? HB.custom.get(id) : null;
-  if (id && !existing) return;
+function openEditor(id, restored) {
+  const current = id ? HB.custom.get(id) : null;
+  if (id && !current && !restored) return;
+  const fingerprint = current ? window.HBCustomCore.contentKey(current) : undefined;
+  const saveAsNew = restored && current && restored.fingerprint !== fingerprint;
+  const existing = saveAsNew ? null : current;
   const card = existing ?? {
     name: '', latin: '', female: false, birthYear: 2000, age: 216, life: null,
     role: '', region: '', tier: 0, attr: [50, 50, 50, 50, 50, 50],
     tags: [], wish: '', note: '', image: null,
   };
   const title = existing ? tr('编辑自制卡牌', 'Edit custom card') : tr('自制卡牌工坊', 'Card workshop');
-  const panel = openPanel(title, editorMarkup(card));
+  const savedImage = restored?.artwork ? restored.artwork.image : card.image;
+  const panel = openPanel(title, editorMarkup({ ...card, image: savedImage }));
   const form = panel.querySelector('form');
   const fields = form.elements;
+  const draftFields = [...form.querySelectorAll('input[name], select[name], textarea[name], #hb-talent-search')];
+  const fieldKey = field => field.type === 'radio' ? field.name + ':' + field.value : field.name || field.id;
+  const checkable = field => field.type === 'radio' || field.type === 'checkbox';
+  for (const field of draftFields) {
+    const value = restored?.fields[fieldKey(field)];
+    if (checkable(field) && typeof value === 'boolean') field.checked = value;
+    else if (typeof value === 'string') field.value = value;
+  }
+  let draftTimer;
+  function stopDraftTimer() {
+    clearTimeout(draftTimer);
+    draftTimer = undefined;
+  }
+  function flushDraft() {
+    stopDraftTimer();
+    if (activeDraft?.flush !== flushDraft) return;
+    const fields = Object.fromEntries(draftFields.map(field => [
+      fieldKey(field), checkable(field) ? field.checked : field.value,
+    ]));
+    writeDraft({ id: existing?.id, fingerprint: existing ? fingerprint : undefined,
+      fields, tags: [...tags], artwork: artwork.draft() });
+  }
+  function draftChanged() {
+    if (draftTimer === undefined) draftTimer = setTimeout(flushDraft, 300);
+  }
+  activeDraft?.stop();
+  activeDraft = { flush: flushDraft, stop: stopDraftTimer };
   bindScores(form);
-  const tags = bindTalents(form, card.tags);
-  const readArtwork = bindArtwork(form, card.image);
+  const tags = bindTalents(form, restored?.tags ?? card.tags, draftChanged);
+  const artwork = bindArtwork(form, savedImage, draftChanged, restored?.artwork);
+  if (restored) {
+    let message = tr('已恢复未保存的草稿', 'Recovered your unsaved draft');
+    if (saveAsNew) {
+      message = typeof restored.fingerprint === 'string'
+        ? tr('这张卡已在其他标签页修改，草稿将另存为新卡',
+          'This card was edited in another tab. Your draft will be saved as a new card.')
+        : tr('无法确认原卡版本，草稿将另存为新卡',
+          'The original card version could not be verified. Your draft will be saved as a new card.');
+    }
+    tell(form.querySelector('.hb-editor-footer'), message);
+  }
+  form.addEventListener('input', draftChanged);
+  form.addEventListener('change', draftChanged);
 
   function readCard() {
     const age = fields.ageYears.valueAsNumber * 12 + fields.ageMonths.valueAsNumber;
@@ -15497,7 +15680,7 @@ function openEditor(id) {
       birthYear: fields.birthYear.valueAsNumber, age, life,
       role: fields.role.value, region: fields.region.value, tier: Number(fields.tier.value),
       attr: card.attr.map((_, index) => fields[`attr${index}`].valueAsNumber),
-      tags: [...tags], wish: fields.wish.value, note: fields.note.value, image: readArtwork(),
+      tags: [...tags], wish: fields.wish.value, note: fields.note.value, image: artwork.read(),
     };
   }
 
@@ -15512,18 +15695,28 @@ function openEditor(id) {
     };
   }
 
+  const footer = form.querySelector('.hb-editor-footer');
+  function keepStaleDraft() {
+    if (!HB.isStale()) return false;
+    flushDraft();
+    tell(footer, tr('存档已更新，请刷新。工坊草稿会保留。',
+      'Your save changed. Reload to continue editing this draft.'), true);
+    return true;
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
-    tell(form.querySelector('.hb-editor-footer'), '');
+    tell(footer, '');
+    if (keepStaleDraft()) return;
     try {
       const saved = HB.custom.upsert(readCard());
+      discardDraft();
       HB.closeDialog();
       if (event.submitter?.dataset.hbAction === 'save-show') HB.showCard(saved.id);
     } catch (error) {
-      failure(form.querySelector('.hb-editor-footer'), error);
+      if (!keepStaleDraft()) failure(footer, error);
     }
   });
-  action(form, 'close').addEventListener('click', HB.closeDialog);
+  action(form, 'close').addEventListener('click', () => { discardDraft(); HB.closeDialog(); });
   action(form, 'export').addEventListener('click', () => {
     if (!form.reportValidity()) return;
     try {
@@ -15545,6 +15738,7 @@ function openEditor(id) {
     action(confirm, 'confirm-delete').addEventListener('click', () => {
       try {
         HB.custom.remove(id);
+        discardDraft();
         HB.closeDialog();
       } catch (error) {
         failure(confirm, error);
@@ -15756,6 +15950,11 @@ function openBackup() {
 }
 
 if (HB) {
+  const flushDraft = () => activeDraft?.flush();
+  HB.onBeforeReload(flushDraft);
+  window.addEventListener('pagehide', flushDraft);
+  const dialog = document.querySelector('#dialog');
+  dialog.addEventListener('close', () => { if (!dialog.open && activeDraft) discardDraft(); });
   document.addEventListener('click', event => {
     const element = event.target.closest?.('#hb-workshop, #hb-edit-card, #hb-share-card, #hb-backup');
     if (!element) return;
@@ -15773,6 +15972,8 @@ if (HB) {
     event.preventDefault();
     editor.dispatchEvent(new CustomEvent('hb-paste-image', { detail: pasted }));
   });
+  const draft = readDraft();
+  if (draft) openEditor(draft.id, draft);
 }
 
 })();
@@ -15818,6 +16019,7 @@ if (HB) {
   const staleMessage = () => tr('存档已在其他标签页更新，请刷新。', 'Your save was updated in another tab. Refresh this page.');
   const phaseLabel = value => tr(...statusText[value]);
   const encoder = new TextEncoder();
+  const dialog = document.querySelector('#dialog');
   const toolbar = document.querySelector('.topbar .tools');
   const trophyTitle = document.querySelector('#trophyTitle');
   if (!HB || !toolbar || !trophyTitle) return;
@@ -15923,17 +16125,42 @@ if (HB) {
     return JSON.stringify(data, sortRecord);
   }
 
-  function comparableData(data) {
-    const { market, ...save } = data.save;
-    return stableData({ ...data, save });
+  function comparableMarket(market) {
+    const goldClaimLevel = market?.goldClaimLevel ?? (market?.goldClaims ?? 0) * 10;
+    const baseAt = market?.baseAt ?? 0;
+    const claimed = Array.isArray(market?.claimed) ? [...new Set(market.claimed)].sort((a, b) => a - b) : [];
+    return { goldClaimLevel, baseAt, ...(claimed.length && { slot: market.slot, claimed }) };
   }
 
-  async function matchesBase(hash, data, comparable) {
-    if (await hashData(comparable) === hash) return true;
-    // Older baselines included the market. Try the market from before startup refreshed it.
-    const market = HB.getInitialMarket();
-    const legacy = stableData({ ...data, save: { ...data.save, market } });
-    return legacy !== comparable && await hashData(legacy) === hash;
+  function comparableCustom(custom) {
+    if (!Array.isArray(custom.cards)) return custom;
+    return { ...custom, cards: custom.cards.map(card => {
+      if (!card || typeof card !== 'object') return card;
+      const { owned, fav, ...definition } = card;
+      return definition;
+    }) };
+  }
+
+  function comparableData(data) {
+    const { market, ...save } = data.save;
+    const state = comparableMarket(market);
+    if (state.goldClaimLevel || state.baseAt || state.claimed) save.market = state;
+    return stableData({ ...data, save, custom: comparableCustom(data.custom) });
+  }
+
+  async function matchesBase(base, data, comparable) {
+    if (await hashData(comparable) === base.hash) return true;
+    // Startup can restock the shelf before sync reads the local archive.
+    const startupMarket = HB.getInitialMarket();
+    const currentMarket = comparableMarket(data.save.market);
+    const initialMarket = comparableMarket(startupMarket);
+    const canUseInitial = currentMarket.goldClaimLevel === initialMarket.goldClaimLevel &&
+      currentMarket.baseAt === initialMarket.baseAt &&
+      (stableData(currentMarket) === stableData(initialMarket) ||
+        (!currentMarket.claimed && startupMarket?.slot !== data.save.market?.slot));
+    const initial = canUseInitial ? { ...data, save: { ...data.save, market: startupMarket } } : data;
+    const initialComparable = comparableData(initial);
+    return initialComparable !== comparable && await hashData(initialComparable) === base.hash;
   }
 
   function hashData(serialized) {
@@ -15944,7 +16171,7 @@ if (HB) {
   function readBase() {
     let base;
     try { base = JSON.parse(storageGet(BASE_KEY)); } catch { return null; }
-    return typeof base?.username === 'string' && Number.isSafeInteger(base.rev) && base.rev > 0 &&
+    return base?.format === 2 && typeof base.username === 'string' && Number.isSafeInteger(base.rev) && base.rev > 0 &&
       typeof base.hash === 'string' && /^[0-9a-f]{64}$/.test(base.hash) ? base : null;
   }
 
@@ -15954,10 +16181,11 @@ if (HB) {
     const stored = readBase();
     // A delayed response must not replace a newer baseline another tab just recorded.
     if (stored?.username === username && stored.rev > rev && stored.rev !== observedRev) return;
-    storageSet(BASE_KEY, JSON.stringify({ username, rev, hash }));
+    storageSet(BASE_KEY, JSON.stringify({ username, rev, hash, format: 2 }));
   }
 
   function refreshAccount() {
+    if (session?.choice) return;
     const panel = document.querySelector('#hb-cloud-account');
     if (!panel || !panel.closest('dialog').open) return;
     if (session && panel.dataset.view === 'account') {
@@ -15985,7 +16213,7 @@ if (HB) {
   }
 
   function schedule(delay, current = session) {
-    if (!current || current !== session) return;
+    if (!current || current !== session || current.choice || current.reloading) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
       timer = null;
@@ -16015,7 +16243,31 @@ if (HB) {
     }
   }
 
-  async function loadConflict(current) {
+  function pauseChoice(current, root) {
+    clearTimeout(timer);
+    timer = null;
+    return current.choice = { root };
+  }
+
+  function resumeChoice(current, choice) {
+    if (current.choice !== choice) return;
+    current.choice = null;
+    if (current.rev === null || (current.dirty && !current.blocked) || current.retrying) {
+      schedule(current.retrying ? current.backoff : DEBOUNCE, current);
+    }
+  }
+
+  function choiceIsOpen(current, choice) {
+    return current === session && current.choice === choice &&
+      choice.root?.isConnected && choice.root.closest('dialog').open;
+  }
+
+  function releaseClosedChoice() {
+    const current = session;
+    if (current?.choice?.root && !choiceIsOpen(current, current.choice)) resumeChoice(current, current.choice);
+  }
+
+  async function loadConflict(current, choice) {
     const cloud = await getCloud(current);
     if (current !== session || stopIfStale(current)) return;
     if (!cloud) {
@@ -16026,7 +16278,8 @@ if (HB) {
     }
     current.backoff = 5000;
     showPhase('conflict');
-    if (document.querySelector('#hb-cloud-conflict, #hb-cloud-account')?.closest('dialog')?.open) {
+    if (choice ? choiceIsOpen(current, choice) : !current.choice &&
+        document.querySelector('#hb-cloud-conflict, #hb-cloud-account')?.closest('dialog')?.open) {
       openConflict(current);
     }
   }
@@ -16035,7 +16288,7 @@ if (HB) {
     current.blocked = true;
     current.conflict = cloud ?? { rev: 0, data: null };
     showPhase('conflict');
-    if (document.querySelector('#hb-cloud-account')?.closest('dialog')?.open) openConflict(current);
+    if (!current.choice && document.querySelector('#hb-cloud-account')?.closest('dialog')?.open) openConflict(current);
   }
 
   async function initialize(current) {
@@ -16065,7 +16318,7 @@ if (HB) {
       const remote = comparableData(cloud.data);
       const change = current.change;
       const restored = current.restored;
-      const justRestored = restored?.username === username && restored.rev === cloud.rev &&
+      const justRestored = base?.rev === cloud.rev && restored?.username === username && restored.rev === cloud.rev &&
         restored.savedAt === localTime && !current.dirty;
       if (local === remote || justRestored) {
         const hash = await hashData(local);
@@ -16078,9 +16331,9 @@ if (HB) {
         current.lastSynced = remote;
         current.dirty = true;
       } else {
-        if (base && cloud.rev > base.rev && await matchesBase(base.hash, data, local)) {
+        if (base && cloud.rev > base.rev && await matchesBase(base, data, local)) {
           const hash = await hashData(remote);
-          if (current !== session) return;
+          if (current !== session || current.choice) return;
           if ((current.change === change || comparableData(snapshot()) === local) && !HB.isStale() &&
               storageGet(AUTH_KEY) === current.token) {
             applyCloudSave(current, cloud, hash, storedBase?.rev, true);
@@ -16096,7 +16349,7 @@ if (HB) {
     refreshAccount();
   }
 
-  async function upload(current, baseRev, hidden) {
+  async function upload(current, baseRev, hidden, choice) {
     const data = snapshot();
     const comparable = comparableData(data);
     const change = current.change;
@@ -16129,7 +16382,7 @@ if (HB) {
       current.blocked = true;
       current.conflict = null;
       showPhase('conflict');
-      await loadConflict(current);
+      await loadConflict(current, choice);
     }
   }
 
@@ -16140,8 +16393,16 @@ if (HB) {
     return true;
   }
 
-  async function run(current = session, { hidden = false, force = false, uploadLocal = false } = {}) {
-    if (!current || current !== session || current.running || current.reloading) return;
+  function run(current = session, { hidden = false, force = false, choice } = {}) {
+    if (!current || current !== session || current.running || current.reloading || (current.choice ?? undefined) !== choice) return;
+    const running = runSync(current, { hidden, force, choice }).finally(() => {
+      current.running = null;
+    });
+    current.running = running;
+    return running;
+  }
+
+  async function runSync(current, { hidden, force, choice }) {
     clearTimeout(timer);
     timer = null;
     if (stopIfStale(current)) return;
@@ -16149,15 +16410,14 @@ if (HB) {
       showPhase(current.blocked ? 'conflict' : 'offline');
       return;
     }
-    current.running = true;
     current.retrying = false;
     current.notice = '';
     if (!current.blocked) showPhase('syncing');
     try {
       if (current.rev === null) await initialize(current);
-      if (current !== session || current.reloading || stopIfStale(current)) return;
+      if (current !== session || current.reloading || (current.choice ?? undefined) !== choice || stopIfStale(current)) return;
       if (current.blocked) {
-        if (uploadLocal && current.conflict) await upload(current, current.conflict.rev, hidden);
+        if (choice && current.conflict) await upload(current, current.conflict.rev, hidden, choice);
         else if (!current.conflict) await loadConflict(current);
       } else if (current.lastSynced !== undefined && (current.dirty || force) &&
           comparableData(snapshot()) === current.lastSynced) {
@@ -16166,7 +16426,7 @@ if (HB) {
           current.initialBase = readBase();
           await initialize(current);
         }
-        if (current !== session || current.blocked || current.reloading || phase === 'stale') return;
+        if (current !== session || current.choice || current.blocked || current.reloading || phase === 'stale') return;
         if (current.dirty) await upload(current, current.rev, hidden);
         else showPhase('clean');
       } else if (current.dirty || force) {
@@ -16177,8 +16437,6 @@ if (HB) {
       }
     } catch (error) {
       retry(current, error);
-    } finally {
-      current.running = false;
     }
   }
 
@@ -16190,7 +16448,7 @@ if (HB) {
     storageSet(RESTORED, null, 'sessionStorage');
     session = {
       token, user, meta: null, rev: null, dirty: false, blocked: false, conflict: null,
-      change: 0, running: false, retrying: false, notice: '', backoff: 5000,
+      change: 0, running: null, choice: null, retrying: false, notice: '', backoff: 5000,
       restored, initialBase,
     };
     showPhase('pending');
@@ -16314,6 +16572,7 @@ if (HB) {
     showPhase(phase);
     tell(root, current.notice);
     click(root, 'sync', async () => {
+      if (current.choice) return;
       if (HB.isStale()) {
         stopIfStale(current);
         return tell(root, current.notice, true);
@@ -16324,16 +16583,22 @@ if (HB) {
       tell(root, current.notice || phaseLabel(phase), !!current.notice && phase !== 'clean');
     });
     click(root, 'restore', async event => {
+      if (current.choice || current.reloading) return;
       const control = event.currentTarget;
       control.disabled = true;
+      const choice = pauseChoice(current, root);
       try {
+        await current.running;
+        if (!choiceIsOpen(current, choice) || current.reloading) return;
+        if (!current.user) return tell(root, current.notice || phaseLabel(phase), true);
         const cloud = await getCloud(current);
-        if (current !== session || !root.isConnected || !root.closest('dialog').open) return;
+        if (!choiceIsOpen(current, choice)) return;
         if (cloud) openRestore(current, cloud);
         else tell(root, tr('暂无云存档。', 'There is no cloud save yet.'));
       } catch (error) {
         tell(root, error.message, true);
       } finally {
+        resumeChoice(current, choice);
         control.disabled = false;
       }
     });
@@ -16397,30 +16662,34 @@ if (HB) {
     timer = null;
   }
 
-  async function restore(current, cloud, root) {
-    if (current !== session || current.running || current.reloading) {
-      tell(root, tr('同步正在进行，请稍后重试。', 'Sync is in progress. Try again shortly.'), true);
-      return;
-    }
-    clearTimeout(timer);
-    timer = null;
-    current.running = true;
+  async function restore(current, cloud, choice, conflict, control) {
+    if (!choiceIsOpen(current, choice) || current.reloading || choice.confirming || current.running) return;
+    const root = choice.root;
+    choice.confirming = control.disabled = true;
     try {
+      if (stopIfStale(current)) return tell(root, current.notice, true);
       const observedRev = readBase()?.rev;
       const hash = await hashData(comparableData(cloud.data));
-      if (current === session) {
-        if (stopIfStale(current)) tell(root, current.notice, true);
-        else applyCloudSave(current, cloud, hash, observedRev);
+      if (!choiceIsOpen(current, choice)) return;
+      const latest = await getCloud(current) ?? { rev: 0, data: null };
+      if (!choiceIsOpen(current, choice)) return;
+      if (latest.rev !== cloud.rev) {
+        if (current.blocked) current.conflict = latest;
+        const next = conflict ? openConflict(current) : openRestore(current, latest);
+        tell(next, tr('云存档刚刚更新，请重新确认。', 'The cloud save just changed. Review it again.'), true);
+        return;
       }
+      if (stopIfStale(current)) tell(root, current.notice, true);
+      else if (storageGet(AUTH_KEY) === current.token) applyCloudSave(current, latest, hash, observedRev);
     } catch (error) {
       tell(root, error.message, true);
-      if (!current.blocked && current.dirty) schedule(DEBOUNCE, current);
     } finally {
-      current.running = false;
+      choice.confirming = control.disabled = false;
     }
   }
 
-  function restorePanel(title, current, cloud, actions) {
+  function restorePanel(title, current, cloud, actions, conflict = false) {
+    const choice = pauseChoice(current, null);
     const summaries = '<div class="hb-grid"><section class="hb-section"><h3>' + tr('本地存档', 'Local save') +
       '</h3><p id="hb-cloud-local"></p></section><section class="hb-section"><h3>' + tr('云端存档', 'Cloud save') +
       '</h3><p id="hb-cloud-remote"></p></section></div>';
@@ -16429,10 +16698,11 @@ if (HB) {
       '</p><div class="hb-actions">' +
       button('use-cloud', tr('使用云端（本地将被覆盖）', 'Use cloud save (replaces local save)'), 'hb-primary') +
       actions + button('back', tr('返回', 'Back')) + '</div>', openAccount);
+    choice.root = root;
     describe(root, '#hb-cloud-local', snapshot(), localTime);
     describe(root, '#hb-cloud-remote', cloud.data, cloud.updatedAt);
     root.querySelector('[data-cloud="use-cloud"]').disabled = !cloud.data;
-    click(root, 'use-cloud', () => restore(current, cloud, root));
+    click(root, 'use-cloud', event => restore(current, cloud, choice, conflict, event.currentTarget));
     click(root, 'back', openAccount);
     return root;
   }
@@ -16441,11 +16711,13 @@ if (HB) {
     if (current !== session) return;
     if (!current.conflict) return openAccount();
     const root = restorePanel(tr('选择要保留的存档', 'Choose which save to keep'), current, current.conflict,
-      button('use-local', tr('上传本地（云端将被覆盖）', 'Upload local save (replaces cloud save)')));
+      button('use-local', tr('上传本地（云端将被覆盖）', 'Upload local save (replaces cloud save)')), true);
+    const choice = current.choice;
     click(root, 'use-local', async event => {
+      if (!choiceIsOpen(current, choice) || choice.confirming || current.running) return;
       const control = event.currentTarget;
       control.disabled = true;
-      await run(current, { uploadLocal: true });
+      await run(current, { choice });
       if (current === session && !current.blocked && root.isConnected && root.closest('dialog').open) {
         openAccount();
       } else {
@@ -16453,10 +16725,11 @@ if (HB) {
         control.disabled = false;
       }
     });
+    return root;
   }
 
   function openRestore(current, cloud) {
-    restorePanel(tr('从云端恢复', 'Restore from cloud'), current, cloud, '');
+    return restorePanel(tr('从云端恢复', 'Restore from cloud'), current, cloud, '');
   }
 
   function openDelete(current) {
@@ -16517,6 +16790,8 @@ if (HB) {
 
   badge.addEventListener('click', openAccount);
   trophyEntry.addEventListener('click', () => openBoard());
+  dialog?.addEventListener('hb-dialog-open', releaseClosedChoice);
+  dialog?.addEventListener('close', releaseClosedChoice);
   HB.onSave(markDirty);
   document.addEventListener('langchange', () => {
     trophyEntry.textContent = boardTitle();

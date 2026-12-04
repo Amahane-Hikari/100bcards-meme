@@ -118,10 +118,11 @@ let hadArchiveSave=false;
 function validKey(key){
   if(typeof key!=='string'||!/^\\d{1,12}:\\d{1,4}$/.test(key))return false;
   const [id,age]=key.split(':').map(Number);`,
-    `const saveListeners=new Set();
+    `const saveListeners=new Set(),reloadListeners=new Set();
 let storageIssue=false;
 let hadArchiveSave=false;
 let saveRaw=null;
+let archiveNeedsRepair=false;
 let archiveStale=false,reloadWhenVisible=false,archiveReloading=false,archiveWatchReady=false;
 function validKey(key,registry=customCards){
   if(typeof key!=='string'||!/^\\d{1,12}:\\d{1,4}$/.test(key))return false;
@@ -162,7 +163,17 @@ function validKey(key,registry=customCards){
     const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(key=>validKey(key,registry)))]:[];
     const nativeKeys=keys.filter(key=>!isCustomKey(key));
     const present=new Set(keys);
-    const favorites=Array.isArray(raw.favorites)?[...new Set(raw.favorites.filter(key=>present.has(key)))]:[];
+    const favorites=new Set(Array.isArray(raw.favorites)?raw.favorites.filter(key=>present.has(key)):[]);
+    if(!checking&&Array.isArray(raw.keys)){
+      for(const card of registry.values()){
+        const key=\`\${card.id}:\${card.age}\`;
+        if(card.owned===true&&!present.has(key)){
+          keys.push(key);present.add(key);archiveNeedsRepair=true;
+          if(card.fav===true)favorites.add(key);
+        }
+        if(card.owned!==present.has(key)||card.fav===undefined)archiveNeedsRepair=true;
+      }
+    }
     const validWish=id=>Number.isInteger(id)&&id>=0&&id<WISH_BY_ID.length;
     const cardWishes=Object.fromEntries(Object.entries(raw.cardWishes??{}).filter(([key,id])=>present.has(key)&&validWish(id)&&id>0));
     const wishHistory=Array.isArray(raw.wishHistory)?raw.wishHistory.slice(-RECENT_WISH_LIMIT).map(id=>validWish(id)?id:0):
@@ -187,7 +198,7 @@ function storeSave(){
   try{localStorage.setItem(STORE,JSON.stringify(save));storageIssue=false;}
   catch{storageIssue=true;}`,
     `    if(!checking)hadArchiveSave=typeof raw==='object'&&!Array.isArray(raw);
-    return {keys,favorites,wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,nativeKeys),pitySR:readPity(raw.pitySR,.5,nativeKeys),urPity};
+    return {keys,favorites:[...favorites],wishHistory,cardWishes,pending,draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,nativeKeys),pitySR:readPity(raw.pitySR,.5,nativeKeys),urPity};
   }catch(error){
     if(checking)throw error;
     storageIssue=true;
@@ -207,7 +218,7 @@ function notifySaved(value){
 }
 function storeSave(){
   try{
-    if(!writeArchiveEntries([[STORE,JSON.stringify(save)]]))return false;
+    if(!persistArchive(save))return false;
     storageIssue=false;
   }
   catch{storageIssue=true;return false;}
@@ -423,6 +434,15 @@ byId('favoritesTab').addEventListener('click',()=>{sfx('tick');binderFilter=true
     `    <button type="button" class="about-nav" id="hb-backup"><span class="about-nav-icon">\${icon('file')}</span><span>存档备份</span><span class="about-chevron" aria-hidden="true">›</span></button>
   </nav>\`);`,
   );
+  patch("notify extensions when the shared dialog changes",
+    `  dialog.scrollTop=0;
+}
+function rankPanel(`,
+    `  dialog.scrollTop=0;
+  dialog.dispatchEvent(new Event('hb-dialog-open'));
+}
+function rankPanel(`,
+  );
   patch("expose the workshop bridge",
     `})();
 </script>`,
@@ -451,6 +471,7 @@ function validateArchive(raw,registry){
 function reloadArchive(){
   if(archiveReloading)return;
   archiveReloading=true;
+  for(const listener of reloadListeners){try{listener();}catch{}}
   location.reload();
 }
 function showStaleArchive(){
@@ -461,7 +482,9 @@ function showStaleArchive(){
   const en=LANG==='en';
   dialog.lang=LANG;
   byId('hb-stale-title').textContent=en?'Save updated in another tab':'存档已在其他标签页更新';
-  byId('hb-stale-detail').textContent=en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
+  byId('hb-stale-detail').textContent=byId('hb-editor')
+    ?en?'Reload to continue. Your workshop draft will be kept in this tab.':'刷新后可继续编辑，工坊草稿会保留在此标签页。'
+    :en?'Reload this page to continue with the latest save.':'刷新页面后可从最新存档继续。';
   byId('hb-stale-reload').textContent=en?'Reload':'刷新';
   dialog.showModal();
 }
@@ -492,31 +515,67 @@ function watchArchive(){
   document.addEventListener('visibilitychange',isStale);
   addEventListener('pageshow',event=>{if(event.persisted)isStale();});
   archiveWatchReady=true;
-  isStale();
+  if(!isStale()&&archiveNeedsRepair)storeSave();
 }
 function writeArchiveEntries(entries){
   if(isStale())return false;
   const written=[];
+  const expected=new Map([[STORE,saveRaw],[CUSTOM_STORE,customRaw]]);
+  let conflict=false,failed=false;
   try{
     for(const [key,value] of entries){
       const old=localStorage.getItem(key);
+      if(expected.has(key)&&old!==expected.get(key)){conflict=true;break;}
       if(old===value)continue;
       localStorage.setItem(key,value);
-      written.push([key,old]);
+      written.push([key,old,value]);
+      if(expected.has(key))expected.set(key,value);
     }
-  }catch{
+    if(!conflict)conflict=[...expected].some(([key,value])=>localStorage.getItem(key)!==value);
+  }catch{failed=true;}
+  if(conflict||failed){
     let restored=true;
-    for(const [key,old] of written.reverse()){
-      try{if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);}
+    for(const [key,old,value] of written.reverse()){
+      try{
+        // Leave a newer value from another tab in place.
+        if(localStorage.getItem(key)!==value){conflict=true;continue;}
+        if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);
+      }
       catch{restored=false;}
     }
+    if(conflict){markArchiveStale();isStale();}
     if(!restored)throw customError('保存失败，浏览器也未能恢复旧数据。','Storage write and rollback both failed.');
+    if(!failed)return false;
     throw customError('写入失败，请检查浏览器存储空间或设置。','Could not write to browser storage. Check its settings or free space.');
   }
   for(const [key,value] of entries){
     if(key===STORE)saveRaw=value;
     if(key===CUSTOM_STORE)customRaw=value;
   }
+  return true;
+}
+function registryWithOwnership(archive,registry){
+  const keys=new Set(archive.keys),favorites=new Set(archive.favorites);
+  return [...registry.values()].map(card=>{
+    const key=\`\${card.id}:\${card.age}\`,owned=keys.has(key);
+    const fav=owned&&favorites.has(key);
+    return card.owned===owned&&card.fav===fav?card:{...card,owned,fav};
+  });
+}
+function persistArchive(archive,registry=customCards,nextId=nextCustomId){
+  const cards=registryWithOwnership(archive,registry),entries=[];
+  const registryChanged=registry!==customCards||cards.some(card=>customCards.get(card.id)!==card);
+  if(registryChanged){
+    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId})]);
+  }
+  entries.push([STORE,JSON.stringify(archive)]);
+  if(!writeArchiveEntries(entries))return false;
+  if(registryChanged){
+    customCards.clear();
+    for(const card of cards)customCards.set(card.id,card);
+  }
+  nextCustomId=nextId;
+  archiveNeedsRepair=false;
   return true;
 }
 function replaceSave(raw,{custom,language}={}){
@@ -530,7 +589,6 @@ function replaceSave(raw,{custom,language}={}){
     const {cards}=customCore.normalizeRegistry(custom,ABILITY_INDEX_BY_NAME);
     if(cards.length!==custom.cards.length)throw badBackup();
     registry=new Map(cards.map(card=>[card.id,card]));
-    entries.push([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom.nextId??nextCustomId)})]);
   }
   if(language!==undefined){
     if(!LANGS.some(([code])=>code===language))throw badBackup();
@@ -538,6 +596,10 @@ function replaceSave(raw,{custom,language}={}){
   }
   let loaded;
   try{loaded=load(copy,registry);}catch{throw badBackup();}
+  const cards=registryWithOwnership(loaded,registry);
+  if(custom!==undefined||cards.some(card=>customCards.get(card.id)!==card)){
+    entries.unshift([CUSTOM_STORE,JSON.stringify({v:1,cards,nextId:nextRegistryId(cards,custom?.nextId??nextCustomId)})]);
+  }
   entries.push([STORE,stored]);
   if(!writeArchiveEntries(entries))throw staleArchiveError();
   notifySaved(loaded);
@@ -558,10 +620,8 @@ function commitCustom(id,card){
   if(card)registry.set(id,card);else registry.delete(id);
   const key=card?\`\${id}:\${card.age}\`:null;
   const nextSave=migrateCustomKeys(id,key),nextId=Math.max(nextCustomId,id+1);
-  const data=JSON.stringify({v:1,cards:[...registry.values()],nextId});
-  if(!writeArchiveEntries([[CUSTOM_STORE,data],[STORE,JSON.stringify(nextSave)]]))return false;
-  if(card)customCards.set(id,card);else customCards.delete(id);
-  nextCustomId=nextId;save=nextSave;storageIssue=false;
+  if(!persistArchive(nextSave,registry,nextId))return false;
+  save=nextSave;storageIssue=false;
   for(const cache of [binderStats,portraitCache]){
     for(const cachedKey of cache.keys())if(idFromKey(cachedKey)===id)cache.delete(cachedKey);
   }
@@ -657,6 +717,11 @@ shareButton.insertAdjacentHTML('afterend','<button type="button" id="hb-edit-car
 window.HB=Object.freeze({
   version:'1.0.0',getSave:()=>structuredClone(save),storeSave,replaceSave,openDialog,closeDialog,exportBackup,summarizeSave,
   isStale,getInitialMarket:()=>structuredClone(initialMarket),
+  onBeforeReload(cb){
+    if(typeof cb!=='function')throw new TypeError('onBeforeReload requires a function');
+    reloadListeners.add(cb);
+    return ()=>reloadListeners.delete(cb);
+  },
   onSave(cb){
     if(typeof cb!=='function')throw new TypeError('onSave requires a function');
     saveListeners.add(cb);

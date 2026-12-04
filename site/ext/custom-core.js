@@ -234,6 +234,8 @@
         if (!object(entry) || ids.has(entry.id)) continue;
         const card = normalizeCard(entry, abilityIndex);
         if (card === null) continue;
+        if (typeof entry.owned === 'boolean') card.owned = entry.owned;
+        if (typeof entry.fav === 'boolean') card.fav = entry.fav;
         cards.push(card);
         ids.add(card.id);
         if (cards.length === MAX_CARDS) break;

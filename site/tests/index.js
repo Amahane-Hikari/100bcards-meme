@@ -2,6 +2,7 @@
 import './custom-core.test.cjs';
 import './pixelate.test.js';
 import './archive-bridge.test.js';
+import './workshop-draft.test.js';
 import './api.test.js';
 import './sync.test.js';
 import './strip-locales.test.mjs';

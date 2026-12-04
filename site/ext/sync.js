@@ -38,6 +38,7 @@
   const staleMessage = () => tr('存档已在其他标签页更新，请刷新。', 'Your save was updated in another tab. Refresh this page.');
   const phaseLabel = value => tr(...statusText[value]);
   const encoder = new TextEncoder();
+  const dialog = document.querySelector('#dialog');
   const toolbar = document.querySelector('.topbar .tools');
   const trophyTitle = document.querySelector('#trophyTitle');
   if (!HB || !toolbar || !trophyTitle) return;
@@ -143,17 +144,42 @@
     return JSON.stringify(data, sortRecord);
   }
 
-  function comparableData(data) {
-    const { market, ...save } = data.save;
-    return stableData({ ...data, save });
+  function comparableMarket(market) {
+    const goldClaimLevel = market?.goldClaimLevel ?? (market?.goldClaims ?? 0) * 10;
+    const baseAt = market?.baseAt ?? 0;
+    const claimed = Array.isArray(market?.claimed) ? [...new Set(market.claimed)].sort((a, b) => a - b) : [];
+    return { goldClaimLevel, baseAt, ...(claimed.length && { slot: market.slot, claimed }) };
   }
 
-  async function matchesBase(hash, data, comparable) {
-    if (await hashData(comparable) === hash) return true;
-    // Older baselines included the market. Try the market from before startup refreshed it.
-    const market = HB.getInitialMarket();
-    const legacy = stableData({ ...data, save: { ...data.save, market } });
-    return legacy !== comparable && await hashData(legacy) === hash;
+  function comparableCustom(custom) {
+    if (!Array.isArray(custom.cards)) return custom;
+    return { ...custom, cards: custom.cards.map(card => {
+      if (!card || typeof card !== 'object') return card;
+      const { owned, fav, ...definition } = card;
+      return definition;
+    }) };
+  }
+
+  function comparableData(data) {
+    const { market, ...save } = data.save;
+    const state = comparableMarket(market);
+    if (state.goldClaimLevel || state.baseAt || state.claimed) save.market = state;
+    return stableData({ ...data, save, custom: comparableCustom(data.custom) });
+  }
+
+  async function matchesBase(base, data, comparable) {
+    if (await hashData(comparable) === base.hash) return true;
+    // Startup can restock the shelf before sync reads the local archive.
+    const startupMarket = HB.getInitialMarket();
+    const currentMarket = comparableMarket(data.save.market);
+    const initialMarket = comparableMarket(startupMarket);
+    const canUseInitial = currentMarket.goldClaimLevel === initialMarket.goldClaimLevel &&
+      currentMarket.baseAt === initialMarket.baseAt &&
+      (stableData(currentMarket) === stableData(initialMarket) ||
+        (!currentMarket.claimed && startupMarket?.slot !== data.save.market?.slot));
+    const initial = canUseInitial ? { ...data, save: { ...data.save, market: startupMarket } } : data;
+    const initialComparable = comparableData(initial);
+    return initialComparable !== comparable && await hashData(initialComparable) === base.hash;
   }
 
   function hashData(serialized) {
@@ -164,7 +190,7 @@
   function readBase() {
     let base;
     try { base = JSON.parse(storageGet(BASE_KEY)); } catch { return null; }
-    return typeof base?.username === 'string' && Number.isSafeInteger(base.rev) && base.rev > 0 &&
+    return base?.format === 2 && typeof base.username === 'string' && Number.isSafeInteger(base.rev) && base.rev > 0 &&
       typeof base.hash === 'string' && /^[0-9a-f]{64}$/.test(base.hash) ? base : null;
   }
 
@@ -174,10 +200,11 @@
     const stored = readBase();
     // A delayed response must not replace a newer baseline another tab just recorded.
     if (stored?.username === username && stored.rev > rev && stored.rev !== observedRev) return;
-    storageSet(BASE_KEY, JSON.stringify({ username, rev, hash }));
+    storageSet(BASE_KEY, JSON.stringify({ username, rev, hash, format: 2 }));
   }
 
   function refreshAccount() {
+    if (session?.choice) return;
     const panel = document.querySelector('#hb-cloud-account');
     if (!panel || !panel.closest('dialog').open) return;
     if (session && panel.dataset.view === 'account') {
@@ -205,7 +232,7 @@
   }
 
   function schedule(delay, current = session) {
-    if (!current || current !== session) return;
+    if (!current || current !== session || current.choice || current.reloading) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
       timer = null;
@@ -235,7 +262,31 @@
     }
   }
 
-  async function loadConflict(current) {
+  function pauseChoice(current, root) {
+    clearTimeout(timer);
+    timer = null;
+    return current.choice = { root };
+  }
+
+  function resumeChoice(current, choice) {
+    if (current.choice !== choice) return;
+    current.choice = null;
+    if (current.rev === null || (current.dirty && !current.blocked) || current.retrying) {
+      schedule(current.retrying ? current.backoff : DEBOUNCE, current);
+    }
+  }
+
+  function choiceIsOpen(current, choice) {
+    return current === session && current.choice === choice &&
+      choice.root?.isConnected && choice.root.closest('dialog').open;
+  }
+
+  function releaseClosedChoice() {
+    const current = session;
+    if (current?.choice?.root && !choiceIsOpen(current, current.choice)) resumeChoice(current, current.choice);
+  }
+
+  async function loadConflict(current, choice) {
     const cloud = await getCloud(current);
     if (current !== session || stopIfStale(current)) return;
     if (!cloud) {
@@ -246,7 +297,8 @@
     }
     current.backoff = 5000;
     showPhase('conflict');
-    if (document.querySelector('#hb-cloud-conflict, #hb-cloud-account')?.closest('dialog')?.open) {
+    if (choice ? choiceIsOpen(current, choice) : !current.choice &&
+        document.querySelector('#hb-cloud-conflict, #hb-cloud-account')?.closest('dialog')?.open) {
       openConflict(current);
     }
   }
@@ -255,7 +307,7 @@
     current.blocked = true;
     current.conflict = cloud ?? { rev: 0, data: null };
     showPhase('conflict');
-    if (document.querySelector('#hb-cloud-account')?.closest('dialog')?.open) openConflict(current);
+    if (!current.choice && document.querySelector('#hb-cloud-account')?.closest('dialog')?.open) openConflict(current);
   }
 
   async function initialize(current) {
@@ -285,7 +337,7 @@
       const remote = comparableData(cloud.data);
       const change = current.change;
       const restored = current.restored;
-      const justRestored = restored?.username === username && restored.rev === cloud.rev &&
+      const justRestored = base?.rev === cloud.rev && restored?.username === username && restored.rev === cloud.rev &&
         restored.savedAt === localTime && !current.dirty;
       if (local === remote || justRestored) {
         const hash = await hashData(local);
@@ -298,9 +350,9 @@
         current.lastSynced = remote;
         current.dirty = true;
       } else {
-        if (base && cloud.rev > base.rev && await matchesBase(base.hash, data, local)) {
+        if (base && cloud.rev > base.rev && await matchesBase(base, data, local)) {
           const hash = await hashData(remote);
-          if (current !== session) return;
+          if (current !== session || current.choice) return;
           if ((current.change === change || comparableData(snapshot()) === local) && !HB.isStale() &&
               storageGet(AUTH_KEY) === current.token) {
             applyCloudSave(current, cloud, hash, storedBase?.rev, true);
@@ -316,7 +368,7 @@
     refreshAccount();
   }
 
-  async function upload(current, baseRev, hidden) {
+  async function upload(current, baseRev, hidden, choice) {
     const data = snapshot();
     const comparable = comparableData(data);
     const change = current.change;
@@ -349,7 +401,7 @@
       current.blocked = true;
       current.conflict = null;
       showPhase('conflict');
-      await loadConflict(current);
+      await loadConflict(current, choice);
     }
   }
 
@@ -360,8 +412,16 @@
     return true;
   }
 
-  async function run(current = session, { hidden = false, force = false, uploadLocal = false } = {}) {
-    if (!current || current !== session || current.running || current.reloading) return;
+  function run(current = session, { hidden = false, force = false, choice } = {}) {
+    if (!current || current !== session || current.running || current.reloading || (current.choice ?? undefined) !== choice) return;
+    const running = runSync(current, { hidden, force, choice }).finally(() => {
+      current.running = null;
+    });
+    current.running = running;
+    return running;
+  }
+
+  async function runSync(current, { hidden, force, choice }) {
     clearTimeout(timer);
     timer = null;
     if (stopIfStale(current)) return;
@@ -369,15 +429,14 @@
       showPhase(current.blocked ? 'conflict' : 'offline');
       return;
     }
-    current.running = true;
     current.retrying = false;
     current.notice = '';
     if (!current.blocked) showPhase('syncing');
     try {
       if (current.rev === null) await initialize(current);
-      if (current !== session || current.reloading || stopIfStale(current)) return;
+      if (current !== session || current.reloading || (current.choice ?? undefined) !== choice || stopIfStale(current)) return;
       if (current.blocked) {
-        if (uploadLocal && current.conflict) await upload(current, current.conflict.rev, hidden);
+        if (choice && current.conflict) await upload(current, current.conflict.rev, hidden, choice);
         else if (!current.conflict) await loadConflict(current);
       } else if (current.lastSynced !== undefined && (current.dirty || force) &&
           comparableData(snapshot()) === current.lastSynced) {
@@ -386,7 +445,7 @@
           current.initialBase = readBase();
           await initialize(current);
         }
-        if (current !== session || current.blocked || current.reloading || phase === 'stale') return;
+        if (current !== session || current.choice || current.blocked || current.reloading || phase === 'stale') return;
         if (current.dirty) await upload(current, current.rev, hidden);
         else showPhase('clean');
       } else if (current.dirty || force) {
@@ -397,8 +456,6 @@
       }
     } catch (error) {
       retry(current, error);
-    } finally {
-      current.running = false;
     }
   }
 
@@ -410,7 +467,7 @@
     storageSet(RESTORED, null, 'sessionStorage');
     session = {
       token, user, meta: null, rev: null, dirty: false, blocked: false, conflict: null,
-      change: 0, running: false, retrying: false, notice: '', backoff: 5000,
+      change: 0, running: null, choice: null, retrying: false, notice: '', backoff: 5000,
       restored, initialBase,
     };
     showPhase('pending');
@@ -534,6 +591,7 @@
     showPhase(phase);
     tell(root, current.notice);
     click(root, 'sync', async () => {
+      if (current.choice) return;
       if (HB.isStale()) {
         stopIfStale(current);
         return tell(root, current.notice, true);
@@ -544,16 +602,22 @@
       tell(root, current.notice || phaseLabel(phase), !!current.notice && phase !== 'clean');
     });
     click(root, 'restore', async event => {
+      if (current.choice || current.reloading) return;
       const control = event.currentTarget;
       control.disabled = true;
+      const choice = pauseChoice(current, root);
       try {
+        await current.running;
+        if (!choiceIsOpen(current, choice) || current.reloading) return;
+        if (!current.user) return tell(root, current.notice || phaseLabel(phase), true);
         const cloud = await getCloud(current);
-        if (current !== session || !root.isConnected || !root.closest('dialog').open) return;
+        if (!choiceIsOpen(current, choice)) return;
         if (cloud) openRestore(current, cloud);
         else tell(root, tr('暂无云存档。', 'There is no cloud save yet.'));
       } catch (error) {
         tell(root, error.message, true);
       } finally {
+        resumeChoice(current, choice);
         control.disabled = false;
       }
     });
@@ -617,30 +681,34 @@
     timer = null;
   }
 
-  async function restore(current, cloud, root) {
-    if (current !== session || current.running || current.reloading) {
-      tell(root, tr('同步正在进行，请稍后重试。', 'Sync is in progress. Try again shortly.'), true);
-      return;
-    }
-    clearTimeout(timer);
-    timer = null;
-    current.running = true;
+  async function restore(current, cloud, choice, conflict, control) {
+    if (!choiceIsOpen(current, choice) || current.reloading || choice.confirming || current.running) return;
+    const root = choice.root;
+    choice.confirming = control.disabled = true;
     try {
+      if (stopIfStale(current)) return tell(root, current.notice, true);
       const observedRev = readBase()?.rev;
       const hash = await hashData(comparableData(cloud.data));
-      if (current === session) {
-        if (stopIfStale(current)) tell(root, current.notice, true);
-        else applyCloudSave(current, cloud, hash, observedRev);
+      if (!choiceIsOpen(current, choice)) return;
+      const latest = await getCloud(current) ?? { rev: 0, data: null };
+      if (!choiceIsOpen(current, choice)) return;
+      if (latest.rev !== cloud.rev) {
+        if (current.blocked) current.conflict = latest;
+        const next = conflict ? openConflict(current) : openRestore(current, latest);
+        tell(next, tr('云存档刚刚更新，请重新确认。', 'The cloud save just changed. Review it again.'), true);
+        return;
       }
+      if (stopIfStale(current)) tell(root, current.notice, true);
+      else if (storageGet(AUTH_KEY) === current.token) applyCloudSave(current, latest, hash, observedRev);
     } catch (error) {
       tell(root, error.message, true);
-      if (!current.blocked && current.dirty) schedule(DEBOUNCE, current);
     } finally {
-      current.running = false;
+      choice.confirming = control.disabled = false;
     }
   }
 
-  function restorePanel(title, current, cloud, actions) {
+  function restorePanel(title, current, cloud, actions, conflict = false) {
+    const choice = pauseChoice(current, null);
     const summaries = '<div class="hb-grid"><section class="hb-section"><h3>' + tr('本地存档', 'Local save') +
       '</h3><p id="hb-cloud-local"></p></section><section class="hb-section"><h3>' + tr('云端存档', 'Cloud save') +
       '</h3><p id="hb-cloud-remote"></p></section></div>';
@@ -649,10 +717,11 @@
       '</p><div class="hb-actions">' +
       button('use-cloud', tr('使用云端（本地将被覆盖）', 'Use cloud save (replaces local save)'), 'hb-primary') +
       actions + button('back', tr('返回', 'Back')) + '</div>', openAccount);
+    choice.root = root;
     describe(root, '#hb-cloud-local', snapshot(), localTime);
     describe(root, '#hb-cloud-remote', cloud.data, cloud.updatedAt);
     root.querySelector('[data-cloud="use-cloud"]').disabled = !cloud.data;
-    click(root, 'use-cloud', () => restore(current, cloud, root));
+    click(root, 'use-cloud', event => restore(current, cloud, choice, conflict, event.currentTarget));
     click(root, 'back', openAccount);
     return root;
   }
@@ -661,11 +730,13 @@
     if (current !== session) return;
     if (!current.conflict) return openAccount();
     const root = restorePanel(tr('选择要保留的存档', 'Choose which save to keep'), current, current.conflict,
-      button('use-local', tr('上传本地（云端将被覆盖）', 'Upload local save (replaces cloud save)')));
+      button('use-local', tr('上传本地（云端将被覆盖）', 'Upload local save (replaces cloud save)')), true);
+    const choice = current.choice;
     click(root, 'use-local', async event => {
+      if (!choiceIsOpen(current, choice) || choice.confirming || current.running) return;
       const control = event.currentTarget;
       control.disabled = true;
-      await run(current, { uploadLocal: true });
+      await run(current, { choice });
       if (current === session && !current.blocked && root.isConnected && root.closest('dialog').open) {
         openAccount();
       } else {
@@ -673,10 +744,11 @@
         control.disabled = false;
       }
     });
+    return root;
   }
 
   function openRestore(current, cloud) {
-    restorePanel(tr('从云端恢复', 'Restore from cloud'), current, cloud, '');
+    return restorePanel(tr('从云端恢复', 'Restore from cloud'), current, cloud, '');
   }
 
   function openDelete(current) {
@@ -737,6 +809,8 @@
 
   badge.addEventListener('click', openAccount);
   trophyEntry.addEventListener('click', () => openBoard());
+  dialog?.addEventListener('hb-dialog-open', releaseClosedChoice);
+  dialog?.addEventListener('close', releaseClosedChoice);
   HB.onSave(markDirty);
   document.addEventListener('langchange', () => {
     trophyEntry.textContent = boardTitle();

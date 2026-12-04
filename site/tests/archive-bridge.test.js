@@ -42,8 +42,14 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 
 function openArchive(seed=new Map(),archiveLanguage='en'){
   let blockedKey=null,reloads=0,writes=0;
+  let beforeRead,afterRead;
   const localStorage={
-    getItem:key=>seed.get(key)??null,
+    getItem(key){
+      beforeRead?.(key);
+      const value=seed.get(key)??null;
+      afterRead?.(key);
+      return value;
+    },
     setItem(key,value){
       writes++;
       if(key===blockedKey)throw new Error('QuotaExceededError');
@@ -70,6 +76,7 @@ function openArchive(seed=new Map(),archiveLanguage='en'){
   return {
     archive:program.runInContext(ctx),seed,elements,dialog,block:key=>{blockedKey=key;},
     reloaded:()=>reloads>0,reloads:()=>reloads,writes:()=>writes,
+    onRead({before,after}){beforeRead=before;afterRead=after;},
     storageEvent(key,storageArea=localStorage){
       windowEvents.dispatchEvent(Object.assign(new Event('storage'),{key,storageArea}));
     },
@@ -180,6 +187,46 @@ test('restores legacy backup locales with English and simplified Chinese fallbac
 const validOffers=['base:1','cnRare:3','asia:5','mega:10','goldFamous:1','meme:1'];
 const oldOffer=(pack)=>({cards:['1:20'],queue:[],pack});
 
+test('round-trips distinct R and SR pity state through load and storeSave',()=>{
+  const pity={off:true,boost:0},pitySR={off:false,boost:0.14};
+  const seed=new Map([[STORE,JSON.stringify({keys:['1:20'],pity,pitySR})]]);
+  const {archive}=openArchive(seed);
+  assert.deepEqual(plain(archive.save().pity),pity);
+  assert.deepEqual(plain(archive.save().pitySR),pitySR);
+  assert.equal(archive.storeSave(),true);
+  const reloaded=openArchive(seed).archive;
+  assert.deepEqual(plain(reloaded.save().pity),pity);
+  assert.deepEqual(plain(reloaded.save().pitySR),pitySR);
+});
+
+test('round-trips every persisted field of a populated archive',()=>{
+  const {archive:fixture}=openArchive();
+  const key='1:20',famousKey=`${fixture.memes[0]}:240`;
+  const {wishId}=fixture.loadPerson(famousKey);
+  // Use canonical values so load has no reason to reroll drama or migrate a pending pack.
+  // baseLimited is always true in a current save. This harness reads market before shelf restock.
+  const saved={
+    keys:[key],favorites:[key],wishHistory:[1],cardWishes:{[key]:2},
+    pending:{cards:[famousKey],queue:[famousKey],name:'预抽卡',wishId,pack:'meme:1',rest:[]},
+    draws:42,sound:false,guideSeen:true,drama:{left:[2,3],targets:[7,9],queue:[famousKey]},
+    packs:{'base:1':3,'meme:1':4,'asia:5':2},currentPack:'meme:1',
+    market:{slot:'5m#44',offers:validOffers,claimed:[1,4],goldClaimLevel:20,baseAt:2000},
+    gifted:[key],pastLives:{[key]:'旧名'},nameOverrides:{[key]:'新名'},
+    freeUsed:['gold:1'],giftDay:{day:'2026-12-04',count:2},
+    trophy:{seen:{market:1},n:{gifts:2},kinds:['base','meme'],day:'2026-12-04'},
+    level:{lv:24,charge:2,tints:[2,4]},
+    parked:{'asia:5':{cards:['2:21'],queue:[famousKey],name:'暂存卡',wishId:3,pack:'asia:5',
+      rest:[{key:'3:22',wishId:4,queue:[famousKey],tier:1}]}},
+    baseLimited:true,chests:5,pity:{off:true,boost:0},pitySR:{off:false,boost:0.14},urPity:37,
+  };
+  const seed=new Map([[STORE,JSON.stringify(saved)]]);
+  const {archive}=openArchive(seed);
+  const loaded=plain(archive.save());
+  assert.deepEqual(loaded,saved);
+  assert.equal(archive.storeSave(),true);
+  assert.deepEqual(plain(openArchive(seed).archive.save()),loaded);
+});
+
 test('rejects noncanonical pack identifiers before any backup or cloud restore write',()=>{
   const {archive,seed,writes,reloaded}=openArchive(new Map([[STORE,JSON.stringify({keys:['1:20']})]]));
   const original=[...seed];
@@ -266,9 +313,87 @@ test('blocks stale workshop, ordinary save, and restore writes before the storag
   assert.equal(old.reloaded(),true);
 });
 
+test('rejects an interleaved save after the first stale check and preserves the winning card',()=>{
+  const shared=new Map();
+  const first=openArchive(shared),second=openArchive(shared);
+  first.archive.save().keys.push('1:20');
+  second.archive.save().keys.push('2:20');
+  first.onRead({after(key){
+    if(key!==CUSTOM)return;
+    first.onRead({});
+    assert.equal(second.archive.storeSave(),true);
+  }});
+  assert.equal(first.archive.storeSave(),false);
+  assert.equal(first.dialog.open,true);
+  assert.deepEqual(JSON.parse(shared.get(STORE)).keys,['2:20']);
+});
+
+test('rolls back only its own registry write when the main save changes mid-batch',()=>{
+  const latest=openArchive();
+  const external=JSON.stringify({keys:['2:20']});
+  latest.onRead({before(key){
+    if(key!==STORE||!latest.seed.has(CUSTOM))return;
+    latest.onRead({});
+    latest.seed.set(STORE,external);
+  }});
+  assert.throws(()=>latest.archive.upsertCustom(draft),/updated in another tab/);
+  assert.equal(latest.seed.has(CUSTOM),false);
+  assert.equal(latest.seed.get(STORE),external);
+});
+
+test('recovers two guest custom cards, artwork and favorites after old-version filtering',()=>{
+  const {archive,seed}=openArchive();
+  const image={mode:'pixel',data:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAAAsCAYAAAD7Gp9tAAAAJUlEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAeBk57AABGZZ7lQAAAABJRU5ErkJggg=='};
+  const first=archive.upsertCustom({...draft,image});
+  const second=archive.upsertCustom({...draft,name:'第二张'});
+  const keys=[first,second].map(({id,age})=>`${id}:${age}`);
+  archive.save().keys.unshift('1:20');
+  archive.save().favorites.push(keys[0]);
+  assert.equal(archive.storeSave(),true);
+  const oldSave=JSON.parse(seed.get(STORE));
+  oldSave.keys=['1:20'];oldSave.favorites=[];
+  seed.set(STORE,JSON.stringify(oldSave));
+  const recovered=openArchive(seed);
+  assert.deepEqual(plain(recovered.archive.save().keys),['1:20',...keys]);
+  assert.deepEqual(plain(recovered.archive.save().favorites),[keys[0]]);
+  assert.deepEqual(JSON.parse(seed.get(STORE)).keys,['1:20',...keys]);
+  assert.deepEqual(JSON.parse(seed.get(CUSTOM)).cards[0].image,image);
+  assert.equal(recovered.archive.HB.custom.remove(first.id),true);
+  const reloaded=openArchive(seed).archive;
+  assert.deepEqual(plain(reloaded.save().keys),['1:20',keys[1]]);
+  assert.deepEqual(plain(reloaded.save().favorites),[]);
+  assert.equal(reloaded.HB.custom.get(first.id),null);
+});
+
+test('keeps an old-version unfavorite when the custom card key survives',()=>{
+  const key=`${ID}:1463`;
+  const {archive,seed}=openArchive(new Map([
+    [CUSTOM,JSON.stringify({v:1,cards:[{...card,owned:true,fav:true}]})],
+    [STORE,JSON.stringify({keys:[key],favorites:[]})],
+  ]));
+  assert.deepEqual(plain(archive.save().keys),[key]);
+  assert.deepEqual(plain(archive.save().favorites),[]);
+  assert.equal(JSON.parse(seed.get(CUSTOM)).cards[0].fav,true);
+  assert.equal(archive.storeSave(),true);
+  assert.equal(JSON.parse(seed.get(CUSTOM)).cards[0].fav,false);
+  assert.deepEqual(plain(openArchive(seed).archive.save().favorites),[]);
+});
+
+test('derives ownership for legacy definitions from the paired archive',()=>{
+  const key=`${ID}:1463`;
+  const {archive,seed}=openArchive(new Map([
+    [CUSTOM,JSON.stringify({v:1,cards:[card,{...card,id:ID+1}]})],
+    [STORE,JSON.stringify({keys:[key],favorites:[key]})],
+  ]));
+  assert.deepEqual(plain(archive.save().keys),[key]);
+  assert.deepEqual(JSON.parse(seed.get(CUSTOM)).cards.map(({owned,fav})=>[owned,fav]),[[true,true],[false,false]]);
+});
+
 test('invalidates on external registry events and reloads a hidden stale archive once when visible',()=>{
   const shared=new Map();
   const old=openArchive(shared,'zh');
+  let preserved=0;
+  old.archive.HB.onBeforeReload(()=>preserved++);
   old.setHidden(true);
   old.storageEvent('unrelated');
   old.storageEvent(CUSTOM,{});
@@ -284,6 +409,7 @@ test('invalidates on external registry events and reloads a hidden stale archive
   old.setHidden(true);
   old.setHidden(false);
   assert.equal(old.reloads(),1);
+  assert.equal(preserved,1);
   assert.equal(old.dialog.open,false);
 });
 

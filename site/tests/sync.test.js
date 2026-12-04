@@ -18,7 +18,7 @@ const updatedAt = '2026-12-04T00:00:00Z';
 const cloudAt = (rev, data) => ({ rev, data, updatedAt });
 const saveHash = name => createHash('sha256').update(JSON.stringify({ name, image: null })).digest('hex');
 const beforeHash = saveHash('{"custom":{"cards":[],"v":1},"lang":"zh","save":{"keys":["1:20"]},"v":1}');
-const base = { username: 'player', rev: 1, hash: beforeHash };
+const base = { username: 'player', rev: 1, hash: beforeHash, format: 2 };
 
 function storage(entries) {
   const values = new Map(entries);
@@ -49,6 +49,7 @@ function openGame({
 } = {}) {
   const document = new EventTarget();
   const window = new EventTarget();
+  const modal = Object.assign(new EventTarget(), { open: false });
   const badge = control();
   const trophyEntry = control();
   const elements = [badge, trophyEntry];
@@ -60,9 +61,11 @@ function openGame({
   let dialog;
   const uploads = [];
   const events = [];
+  let reads = 0;
   document.hidden = false;
   document.createElement = () => elements.shift() ?? control();
   document.querySelector = selector => {
+    if (selector === '#dialog') return modal;
     if (['.topbar .tools', '#trophyTitle', '#dialogTitle'].includes(selector)) return control();
     if (dialog && selector.split(', ').some(part => dialog.html.includes('id="' + part.slice(1) + '"'))) {
       return selector.startsWith('#hb-cloud-phase') ? dialog.root.querySelector(selector) : dialog.root;
@@ -90,8 +93,11 @@ function openGame({
       if (options.method === 'PUT') {
         const upload = { ...JSON.parse(options.body), keepalive: options.keepalive };
         uploads.push(upload);
-        return put ? put(upload, reply) : reply(200, { rev: upload.baseRev + 1, updatedAt });
+        const response = put ? await put(upload, reply) : reply(200, { rev: upload.baseRev + 1, updatedAt });
+        if (response.ok) cloud = { ...await response.json(), data: upload.data };
+        return response;
       }
+      reads++;
       return cloud ? reply(200, cloud) : reply(404, { error: { code: 'NO_SAVE' } });
     },
   };
@@ -105,7 +111,7 @@ function openGame({
       openDialog(title, html) {
         if (dialog) dialog.root.isConnected = false;
         const nodes = new Map();
-        const modal = { open: true };
+        modal.open = true;
         dialog = {
           title, html, root: {
             ...control(), closest: () => modal,
@@ -115,13 +121,15 @@ function openGame({
             },
           },
         };
+        modal.dispatchEvent(new Event('hb-dialog-open'));
       },
-      closeDialog() { dialog.root.isConnected = false; },
+      closeDialog() { modal.open = false; modal.dispatchEvent(new Event('close')); },
       exportBackup() { events.push('backup'); },
       replaceSave(save, { custom, language }) {
         events.push('replace');
         assert.deepEqual({ v: 1, save, custom, lang: language }, cloud.data);
         if (replaceError) throw replaceError;
+        local = { v: 1, save, custom, lang: language };
         saveChanged();
       },
     },
@@ -129,6 +137,10 @@ function openGame({
   runInNewContext(customCore + '\nwindow.HBCustomCore = HBCustomCore;\n' + source, ctx);
   return {
     badge, trophyEntry, document, window, localStorage, sessionStorage, uploads, events,
+    closeDialog: window.HB.closeDialog,
+    get local() { return local; },
+    get cloud() { return cloud; },
+    get reads() { return reads; },
     get dialog() { return dialog; },
     setCloud(value) { cloud = value; },
     baseline: () => JSON.parse(localStorage.getItem(BASE)),
@@ -167,8 +179,8 @@ test('equal snapshots refresh the baseline even when object key order differs', 
 });
 
 test('market-only differences share a baseline and never trigger an automatic upload', async () => {
-  const local = { ...before, save: { ...before.save, market: { offers: ['base:1'], taken: [] } } };
-  const remote = { ...before, save: { ...before.save, market: { offers: ['gold:1'], taken: [0] } } };
+  const local = withMarket({ slot: '5m#1', offers: ['base:1'] });
+  const remote = withMarket({ slot: '5m#2', offers: ['gold:1'] });
   const game = openGame({ local, cloud: cloudAt(1, remote) });
   await settle();
   assert.equal(game.badge.dataset.state, 'clean');
@@ -180,21 +192,73 @@ test('market-only differences share a baseline and never trigger an automatic up
   assert.deepEqual(game.uploads, []);
 });
 
-test('a new shelf still allows cloud-only restore with both old and new baselines', async () => {
-  const oldMarket = { offers: ['base:1'] };
-  const local = { ...before, save: { ...before.save, market: { offers: ['gold:1'] } } };
+function withMarket(market) {
+  return { ...before, save: { ...before.save, market: { goldClaimLevel: 0, baseAt: 0, claimed: [], ...market } } };
+}
+
+test('market rewards, cooldowns and claimed shelf positions count as local progress', async () => {
+  for (const [local, remote] of [
+    [withMarket({ goldClaimLevel: 10 }), withMarket({ goldClaimLevel: 0 })],
+    [withMarket({ baseAt: 2000 }), withMarket({ baseAt: 1000 })],
+    [withMarket({ slot: '5m#1', claimed: [1] }), withMarket({ slot: '5m#1', claimed: [0] })],
+  ]) {
+    const game = openGame({ local, cloud: cloudAt(1, remote), baseline: base });
+    await settle();
+    assert.deepEqual(game.uploads.map(({ data }) => data.save.market), [local.save.market]);
+    assert.deepEqual(game.events, []);
+  }
+});
+
+const legacyBase = { username: base.username, rev: base.rev, hash: base.hash };
+
+for (const [name, rev, local, remote] of [
+  ['the same revision has different market claims', 1,
+    withMarket({ slot: '5m#1', claimed: [1] }), withMarket({ goldClaimLevel: 10 })],
+  ['the remote revision advanced and the local market is at defaults', 2,
+    withMarket({}), withMarket({ goldClaimLevel: 10 })],
+]) {
+  test(`a legacy baseline stays in conflict when ${name}`, async () => {
+    const cloud = cloudAt(rev, remote);
+    const game = openGame({ local, cloud, baseline: legacyBase });
+    await settle();
+    assert.equal(game.badge.dataset.state, 'conflict');
+    await game.badge.dispatch('click');
+    await game.clickCloud('sync');
+    assert.match(game.dialog.html, /hb-cloud-conflict/);
+    game.fireTimer();
+    game.window.dispatchEvent(new Event('pagehide'));
+    await settle();
+    assert.deepEqual(game.events, []);
+    assert.deepEqual(game.uploads, []);
+    assert.deepEqual(game.local, local);
+    assert.deepEqual(game.cloud, cloud);
+    assert.deepEqual(game.baseline(), legacyBase);
+  });
+}
+
+test('equal snapshots replace a legacy baseline with format 2', async () => {
+  const game = openGame({ baseline: legacyBase });
+  await settle();
+  assert.equal(game.badge.dataset.state, 'clean');
+  assert.deepEqual(game.baseline(), base);
+  assert.deepEqual(game.uploads, []);
+  assert.deepEqual(game.events, []);
+});
+
+test('a new shelf still allows cloud-only restore with a format 2 baseline', async () => {
+  const oldMarket = { slot: '5m#1', offers: ['base:1'], claimed: [1], goldClaimLevel: 10 };
+  const local = withMarket({ slot: '5m#2', offers: ['gold:1'], goldClaimLevel: 10 });
   const remote = { ...after, save: { ...after.save, market: oldMarket } };
   const cloud = cloudAt(2, remote);
-  const legacyHash = saveHash('{"custom":{"cards":[],"v":1},"lang":"zh","save":{"keys":["1:20"],"market":{"offers":["base:1"]}},"v":1}');
-  for (const baseline of [base, { ...base, hash: legacyHash }]) {
-    const game = openGame({ local, cloud, baseline, initialMarket: oldMarket });
-    await settle();
-    assert.deepEqual(game.events, ['backup', 'replace']);
-    assert.deepEqual(game.uploads, []);
-    assert.equal(game.baseline().rev, 2);
-  }
+  const hash = saveHash('{"custom":{"cards":[],"v":1},"lang":"zh","save":{"keys":["1:20"],"market":{"baseAt":0,"claimed":[1],"goldClaimLevel":10,"slot":"5m#1"}},"v":1}');
+  const baseline = { ...base, hash };
+  const game = openGame({ local, cloud, baseline, initialMarket: oldMarket });
+  await settle();
+  assert.deepEqual(game.events, ['backup', 'replace']);
+  assert.deepEqual(game.uploads, []);
+  assert.equal(game.baseline().rev, 2);
   const edited = { ...local, save: { ...local.save, keys: ['1:20', '3:22'] } };
-  const divergent = openGame({ local: edited, cloud, baseline: base });
+  const divergent = openGame({ local: edited, cloud, baseline, initialMarket: oldMarket });
   await settle();
   assert.equal(divergent.badge.dataset.state, 'conflict');
   assert.deepEqual(divergent.events, []);
@@ -268,6 +332,7 @@ test('cloud-only changes back up and restore the save, then show the update afte
   assert.deepEqual(reloaded.baseline(), {
     username: 'player', rev: 2,
     hash: saveHash('{"custom":{"cards":[],"v":1},"lang":"zh","save":{"keys":["1:20","2:21"],"level":{"lv":1}},"v":1}'),
+    format: 2,
   });
   assert.deepEqual(reloaded.events, []);
   assert.deepEqual(reloaded.uploads, []);
@@ -419,6 +484,106 @@ test('failed restore leaves the previous baseline and clears the restore marker'
   assert.deepEqual(game.baseline(), base);
   assert.equal(game.sessionStorage.getItem(RESTORED), null);
   assert.deepEqual(game.uploads, []);
+});
+
+test('restore preview survives timer expiry and reload without advancing cloud revision', async () => {
+  const game = openGame();
+  await settle();
+  await game.badge.dispatch('click');
+  game.edit(after);
+  const account = game.dialog.root;
+  const restore = game.clickCloud('restore');
+  await account.querySelector('[data-cloud="sync"]').dispatch('click');
+  await restore;
+  game.fireTimer();
+  game.document.hidden = true;
+  game.document.dispatchEvent(new Event('visibilitychange'));
+  game.window.dispatchEvent(new Event('pagehide'));
+  await settle();
+  assert.deepEqual(game.uploads, []);
+  await game.clickCloud('use-cloud');
+  assert.deepEqual(game.local, before);
+  assert.deepEqual(game.events, ['backup', 'replace']);
+  const reloaded = openGame({ local: game.local, cloud: game.cloud,
+    localStorage: game.localStorage, sessionStorage: game.sessionStorage });
+  await settle();
+  assert.deepEqual(reloaded.local, before);
+  assert.deepEqual(reloaded.uploads, []);
+  assert.equal(reloaded.cloud.rev, 1);
+});
+
+test('changed cloud revision redisplays both restore and conflict choices before writing', async () => {
+  for (const conflict of [false, true]) {
+    const game = openGame(conflict ? { local: after, cloud: cloudAt(2, before) } : {});
+    await settle();
+    await game.badge.dispatch('click');
+    await game.clickCloud(conflict ? 'sync' : 'restore');
+    const oldPanel = game.dialog.root;
+    const newer = { ...before, save: { keys: ['3:22', '4:23', '5:24'] } };
+    game.setCloud(cloudAt(3, newer));
+    game.window.dispatchEvent(new Event('pagehide'));
+    await game.clickCloud('use-cloud');
+    assert.deepEqual(game.events, []);
+    assert.deepEqual(game.uploads, []);
+    assert.notEqual(game.dialog.root, oldPanel);
+    assert.match(game.dialog.root.querySelector('.hb-status').textContent, /刚刚更新/);
+    assert.match(game.dialog.root.querySelector('#hb-cloud-remote').textContent, /3 张卡/);
+    await game.clickCloud('use-cloud');
+    assert.deepEqual(game.local, newer);
+  }
+});
+
+test('closing or backing out of a restore preview reschedules edits made while paused', async () => {
+  for (const cancel of [game => game.closeDialog(), game => game.clickCloud('back')]) {
+    const game = openGame();
+    await settle();
+    await game.badge.dispatch('click');
+    await game.clickCloud('restore');
+    game.edit(after);
+    game.fireTimer();
+    await settle();
+    assert.deepEqual(game.uploads, []);
+    await cancel(game);
+    game.fireTimer();
+    await settle();
+    assert.equal(game.uploads.length, 1);
+  }
+});
+
+test('restore preview waits for an in-flight upload before requesting cloud data', async () => {
+  let finish;
+  const game = openGame({
+    put: (_upload, reply) => new Promise(resolve => { finish = () => resolve(reply(200, { rev: 2, updatedAt })); }),
+  });
+  await settle();
+  game.edit(after);
+  game.fireTimer();
+  await game.badge.dispatch('click');
+  const reads = game.reads;
+  const preview = game.clickCloud('restore');
+  await settle();
+  assert.equal(game.reads, reads);
+  finish();
+  await preview;
+  assert.equal(game.reads, reads + 1);
+  assert.match(game.dialog.root.querySelector('#hb-cloud-remote').textContent, /2 张卡/);
+});
+
+test('conflict pause permits only the explicitly chosen upload', async () => {
+  const game = openGame({ local: after, cloud: cloudAt(2, before) });
+  await settle();
+  await game.badge.dispatch('click');
+  await game.clickCloud('sync');
+  game.edit({ ...after, lang: 'en' });
+  game.fireTimer();
+  game.window.dispatchEvent(new Event('pagehide'));
+  await settle();
+  assert.deepEqual(game.uploads, []);
+  await game.clickCloud('use-local');
+  assert.equal(game.uploads.length, 1);
+  assert.equal(game.uploads[0].baseRev, 2);
+  assert.deepEqual(game.uploads[0].data, game.local);
+  assert.equal(game.cloud.rev, 3);
 });
 
 test('pagehide flushes dirty saves with keepalive below 60 KB and avoids a duplicate visibility flush', async () => {
